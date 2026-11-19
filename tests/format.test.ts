@@ -66,3 +66,15 @@ describe('Datum & Zeit', () => {
     expect(truncate('Ein sehr langer Titel', 10)).toBe('Ein sehr…');
   });
 });
+
+describe('Kurzform Terminzeit', () => {
+  const now = new Date('2026-11-19T12:00:00+01:00'); // Donnerstag
+  it('heute/morgen/Wochentag/ganztägig', async () => {
+    const { formatShortWhen } = await import('../shared/src/format');
+    expect(formatShortWhen(new Date('2026-11-19T18:30:00+01:00'), false, now)).toBe('18:30');
+    expect(formatShortWhen(new Date('2026-11-20T09:00:00+01:00'), false, now)).toBe('Morgen 09:00');
+    expect(formatShortWhen(new Date('2026-11-21T19:00:00+01:00'), false, now)).toBe('Sa 19:00');
+    expect(formatShortWhen(new Date('2026-11-19T00:00:00+01:00'), true, now)).toBe('Heute');
+    expect(formatShortWhen(new Date('2026-11-22T00:00:00+01:00'), true, now)).toBe('So');
+  });
+});

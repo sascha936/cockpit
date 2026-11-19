@@ -128,3 +128,11 @@ export function formatDeadline(d: Date, now: Date): string {
 export function truncate(s: string, max: number): string {
   return s.length <= max ? s : s.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
 }
+
+/** Kurzform für kleine Widgets: "18:30" (heute), "Morgen 9:00", "Fr 19:00", "Sa ganzt." */
+export function formatShortWhen(start: Date, allDay: boolean, now: Date): string {
+  const diff = dayDiff(now, start);
+  const day = diff === 0 ? '' : diff === 1 ? 'Morgen' : WEEKDAYS[start.getDay()];
+  if (allDay) return diff === 0 ? 'Heute' : day;
+  return `${day ? day + ' ' : ''}${formatTime(start)}`;
+}
