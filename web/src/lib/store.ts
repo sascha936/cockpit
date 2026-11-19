@@ -75,7 +75,8 @@ export function defaultLocal(): LocalData {
     doneIds: [],
     holdings: [],
     usdToEur: 0.92,
-    showTradingView: true,
+    // In der claude.ai-Vorschau sind fremde Skripte gesperrt → TradingView dort standardmäßig aus
+    showTradingView: !import.meta.env.VITE_PREVIEW,
     notifyOnOpen: false,
   };
 }
