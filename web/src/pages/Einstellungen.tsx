@@ -20,6 +20,16 @@ import { currentProvider } from '../lib/market';
 import { isStandalone, notificationsSupported, requestNotifyPermission } from '../lib/notify';
 import { getState, resetAll, setState, updateConfig, updateLocal, updateSecrets, useAppState } from '../lib/store';
 
+const SCRIPTS: [string, string][] = [
+  ['lib', 'gemeinsame Bibliothek (Pflicht)'],
+  ['setup', 'Einrichtung, Key'],
+  ['termine-widget', 'Termine-Widget'],
+  ['aufgaben', 'Aufgaben & Erinnerungen'],
+  ['aktien-widget', 'Aktien-Widget'],
+  ['aktien', 'Aktien-Liste mit News'],
+  ['export-termine', 'Termine → Web-App'],
+];
+
 const OFFSET_CHOICES = [10080, 4320, 2880, 1440, 720, 180, 60, 30];
 
 function Num({ label, value, onChange, min, max, step = 1, hint }: { label: string; value: number; onChange: (n: number) => void; min: number; max: number; step?: number; hint?: string }) {
@@ -598,6 +608,18 @@ export function EinstellungenPage() {
       </Section>
       <Section title="📲 Für Scriptable kopieren">
         <ScriptableExport />
+      </Section>
+      <Section title="🧩 Scriptable-Skripte holen">
+        <p className="small">
+          Jede Datei öffnen → <b>Teilen</b> → <b>In Dateien sichern</b> → Ordner <b>iCloud Drive › Scriptable</b>, Dateiendung auf <b>.js</b> ändern.
+          Oder: Text kopieren, in Scriptable mit „+“ ein neues Skript anlegen, einfügen und genau so benennen.
+        </p>
+        {SCRIPTS.map(([n, d]) => (
+          <div key={n} className="spread" style={{ padding: '6px 0' }}>
+            <span className="grow"><b>{n}</b> <span className="sub small">{d}</span></span>
+            <a className="btn small" href={`./scriptable/${n}.txt`} target="_blank" rel="noopener">Öffnen</a>
+          </div>
+        ))}
       </Section>
       <Section title="💾 Export, Import & Zurücksetzen">
         <BackupSettings />

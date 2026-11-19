@@ -1,6 +1,20 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readdirSync, readFileSync } from 'node:fs';
+
+/** Legt die Scriptable-Skripte zum Herunterladen unter /scriptable/ in den Build. */
+function scriptableFiles() {
+  return {
+    name: 'scriptable-files',
+    generateBundle(this: { emitFile: (f: { type: 'asset'; fileName: string; source: string }) => void }) {
+      for (const f of readdirSync('scriptable').filter((x) => x.endsWith('.js'))) {
+        // als .txt, damit Safari den Text anzeigt statt ihn auszuführen
+        this.emitFile({ type: 'asset', fileName: `scriptable/${f.replace(/\.js$/, '.txt')}`, source: readFileSync(`scriptable/${f}`, 'utf8') });
+      }
+    },
+  };
+}
 
 // Relativer Basis-Pfad: läuft unter https://NAME.github.io/REPO/ ohne Anpassung.
 export default defineConfig({
@@ -11,6 +25,7 @@ export default defineConfig({
   server: { host: true },
   plugins: [
     react(),
+    scriptableFiles(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,
@@ -34,6 +49,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        globIgnores: ['scriptable/**'],
         navigateFallback: 'index.html',
         // Fremde Daten (Kurse, TradingView, Google) nie im Service Worker zwischenspeichern
         runtimeCaching: [],

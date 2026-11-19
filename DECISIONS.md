@@ -18,3 +18,11 @@ Format: Entscheidung – Begründung.
 14. **Ordner in Scriptable:** `config.json` liegt in `Scriptable/Cockpit/` (iCloud, sonst lokal), Cache-Dateien daneben.
 15. **Basis-Pfad der Web-App** ist relativ (`./`), damit sie unter `https://NAME.github.io/REPO/` ohne Anpassung läuft. Navigation ohne Router (Tabs), daher keine 404-Probleme auf GitHub Pages.
 16. **Icons** werden per Skript aus einer SVG erzeugt (Chromium/Playwright im Build-Container), PNGs liegen im Repo, damit der GitHub-Build sie nicht neu erzeugen muss.
+17. **Scriptable-Skripte zum Herunterladen in der Web-App** (`/scriptable/*.txt`, beim Build erzeugt) – so geht die Installation ganz ohne Computer. Endung `.txt`, damit Safari den Text anzeigt; in der Dateien-App auf `.js` umbenennen.
+18. **Erkennung „aus Kurzbefehle gestartet“** über `config.runsFromShortcut`/`runsWithSiri`/`!runsInApp`: dann läuft `aufgaben` ohne Oberfläche, plant neu und schickt eine Zusammenfassung.
+19. **Höchstens 60 geplante Erinnerungen** (iOS-Grenze 64 pro App); Demo-Termine bekommen nie Erinnerungen.
+20. **Abhaken ist pro Teil getrennt** (Web-App und Scriptable haben je eigene lokale Daten; eine Synchronisation bräuchte einen Server).
+21. **COUNT bei monatlichen Serien**: ungültige Tage (z. B. 31.02.) zählen nicht mit – entspricht RFC 5545.
+22. **Kauf/Verkauf-Erkennung im CSV**: „Verkauf“ wird vor „Kauf“ geprüft (sonst würde „Verkauf“ als Kauf zählen – Fehler im Test gefunden und behoben). Dividenden/Gebühren werden ignoriert.
+23. **Rauchtest** (`tools/smoke.mjs`) nutzt das vorinstallierte Playwright und läuft nicht im GitHub-Workflow (dort nur Unit-Tests + Build), damit der Workflow schlank und kostenlos bleibt.
+24. **GitHub Pages braucht ein öffentliches Repository** im kostenlosen Tarif. Das Repo enthält nur Code. Alternative ohne Veröffentlichung: `npm run build` und `dist/` auf einem anderen kostenlosen Static-Host – nicht vorbereitet, weil nicht verlangt.
