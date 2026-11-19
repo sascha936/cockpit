@@ -9,9 +9,10 @@
     "build": "npm run build:scriptable && tsc --noEmit -p tsconfig.json && vite build",
     "build:scriptable": "node tools/build-scriptable.mjs",
     "preview": "vite preview",
-    "test": "npm run build:scriptable && vitest run",
+    "test": "npm run build:scriptable && TZ=Europe/Berlin vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "icons": "node tools/make-icons.mjs"
+    "icons": "node tools/make-icons.mjs",
+    "smoke": "node tools/smoke.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
@@ -28,5 +29,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
