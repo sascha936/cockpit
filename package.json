@@ -1,0 +1,32 @@
+{
+  "name": "iphone-cockpit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Termine, Aufgaben und Aktien fürs iPhone – Web-App (PWA) + Scriptable-Skripte",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:scriptable && tsc --noEmit -p tsconfig.json && vite build",
+    "build:scriptable": "node tools/build-scriptable.mjs",
+    "preview": "vite preview",
+    "test": "npm run build:scriptable && vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

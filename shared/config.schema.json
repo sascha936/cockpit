@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/iphone-cockpit/config.schema.json",
+  "title": "iPhone-Cockpit Konfiguration",
+  "description": "Gemeinsame Konfiguration für Web-App und Scriptable. Enthält nie Bestände oder API-Keys.",
+  "type": "object",
+  "required": ["version", "general", "calendars", "keywords", "rules", "reminders", "stocks", "watchlist"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "const": 1, "description": "Schema-Version" },
+    "general": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theme", "refreshMinutes", "daysAhead", "keywordLeadHours"],
+      "properties": {
+        "theme": { "enum": ["auto", "hell", "dunkel"] },
+        "refreshMinutes": { "type": "number", "minimum": 5, "maximum": 1440, "description": "Aktualisierungsintervall in Minuten" },
+        "daysAhead": { "type": "number", "minimum": 1, "maximum": 90, "description": "Termine für so viele Tage im Voraus" },
+        "keywordLeadHours": { "type": "number", "minimum": 0, "maximum": 720, "description": "Frist bei Schlüsselwort ohne Datum: Stunden vor Terminbeginn" }
+      }
+    },
+    "calendars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["include"],
+      "properties": {
+        "include": { "type": "array", "items": { "type": "string" }, "description": "Kalendernamen (Scriptable). Leer = alle." }
+      }
+    },
+    "keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+    "reminders": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offsetsMinutes", "dailyTime"],
+      "properties": {
+        "offsetsMinutes": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 86400 }, "description": "Minuten vor der Frist, z. B. [2880,1440,180]" },
+        "dailyTime": { "$ref": "#/$defs/time" }
+      }
+    },
+    "stocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "newsPerStock", "newsDays", "defaultThresholdPercent"],
+      "properties": {
+        "provider": { "enum": ["mock", "finnhub", "alphavantage"] },
+        "newsPerStock": { "type": "number", "minimum": 1, "maximum": 5 },
+        "newsDays": { "type": "number", "minimum": 1, "maximum": 30 },
+        "defaultThresholdPercent": { "type": "number", "minimum": 0.1, "maximum": 100 }
+      }
+    },
+    "watchlist": { "type": "array", "items": { "$ref": "#/$defs/watchItem" } },
+    "tasks": {
+      "type": "array",
+      "description": "Optional: offene manuelle Aufgaben (nur wenn beim Export gewählt)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "deadline": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "time": { "type": "string", "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "contains", "matchIn", "action", "daysBefore", "hoursBefore", "enabled"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "contains": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "matchIn": { "enum": ["titel", "titel+notizen"] },
+        "action": { "type": "string" },
+        "daysBefore": { "type": "number", "minimum": 0, "maximum": 365 },
+        "hoursBefore": { "type": "number", "minimum": 0, "maximum": 552 },
+        "atTime": { "$ref": "#/$defs/time" },
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "watchItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "name", "important"],
+      "properties": {
+        "symbol": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "tvSymbol": { "type": "string" },
+        "isin": { "type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$" },
+        "important": { "type": "boolean" },
+        "thresholdPercent": { "type": "number", "minimum": 0.1, "maximum": 100 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    }
+  }
+}

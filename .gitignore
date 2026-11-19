@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.env
+.env.*
+# persönliche Daten nie einchecken
+*.private.json
+meine-*.csv
