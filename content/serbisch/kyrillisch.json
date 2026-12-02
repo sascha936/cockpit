@@ -1,0 +1,42 @@
+{
+  "titel": "Kyrillische Schrift",
+  "gruppen": [
+    { "titel": "Gleich wie im Deutschen", "buchstaben": ["А", "Е", "К", "М", "О", "Т", "Ј"] },
+    { "titel": "Sehen gleich aus, klingen anders", "buchstaben": ["В", "Н", "Р", "С", "Х", "У"] },
+    { "titel": "Neue Formen 1", "buchstaben": ["Б", "Г", "Д", "З", "И", "Л", "П"] },
+    { "titel": "Neue Formen 2", "buchstaben": ["Ф", "Ц", "Ш", "Ж", "Ч", "Ћ"] },
+    { "titel": "Serbische Besonderheiten", "buchstaben": ["Ђ", "Џ", "Љ", "Њ"] }
+  ],
+  "buchstaben": [
+    { "cyr": "А", "lat": "a", "aussprache": "a wie in „Mann“", "wort": { "sr": "auto", "cyr": "ауто", "de": "Auto" } },
+    { "cyr": "Е", "lat": "e", "aussprache": "e, offen wie in „Bett“", "wort": { "sr": "sestra", "cyr": "сестра", "de": "Schwester" } },
+    { "cyr": "К", "lat": "k", "aussprache": "k, ohne Hauchlaut", "wort": { "sr": "kafa", "cyr": "кафа", "de": "Kaffee" } },
+    { "cyr": "М", "lat": "m", "aussprache": "m", "wort": { "sr": "mama", "cyr": "мама", "de": "Mama" } },
+    { "cyr": "О", "lat": "o", "aussprache": "o, offen wie in „Post“", "wort": { "sr": "more", "cyr": "море", "de": "Meer" } },
+    { "cyr": "Т", "lat": "t", "aussprache": "t, ohne Hauchlaut", "wort": { "sr": "tata", "cyr": "тата", "de": "Papa" } },
+    { "cyr": "Ј", "lat": "j", "aussprache": "j wie in „ja“", "wort": { "sr": "jaje", "cyr": "јаје", "de": "Ei" } },
+    { "cyr": "В", "lat": "v", "aussprache": "w wie in „Wasser“", "wort": { "sr": "voda", "cyr": "вода", "de": "Wasser" } },
+    { "cyr": "Н", "lat": "n", "aussprache": "n", "wort": { "sr": "ne", "cyr": "не", "de": "nein" } },
+    { "cyr": "Р", "lat": "r", "aussprache": "gerolltes r", "wort": { "sr": "riba", "cyr": "риба", "de": "Fisch" } },
+    { "cyr": "С", "lat": "s", "aussprache": "scharfes s wie in „Tasse“", "wort": { "sr": "sok", "cyr": "сок", "de": "Saft" } },
+    { "cyr": "Х", "lat": "h", "aussprache": "ch wie in „Bach“", "wort": { "sr": "hleb", "cyr": "хлеб", "de": "Brot" } },
+    { "cyr": "У", "lat": "u", "aussprache": "u wie in „gut“", "wort": { "sr": "ulica", "cyr": "улица", "de": "Straße" } },
+    { "cyr": "Б", "lat": "b", "aussprache": "b", "wort": { "sr": "brat", "cyr": "брат", "de": "Bruder" } },
+    { "cyr": "Г", "lat": "g", "aussprache": "g wie in „Garten“", "wort": { "sr": "grad", "cyr": "град", "de": "Stadt" } },
+    { "cyr": "Д", "lat": "d", "aussprache": "d", "wort": { "sr": "dan", "cyr": "дан", "de": "Tag" } },
+    { "cyr": "З", "lat": "z", "aussprache": "stimmhaftes s wie in „Sonne“", "wort": { "sr": "zima", "cyr": "зима", "de": "Winter" } },
+    { "cyr": "И", "lat": "i", "aussprache": "i wie in „Liebe“, aber kurz", "wort": { "sr": "ime", "cyr": "име", "de": "Name" } },
+    { "cyr": "Л", "lat": "l", "aussprache": "l, eher dunkel", "wort": { "sr": "leto", "cyr": "лето", "de": "Sommer" } },
+    { "cyr": "П", "lat": "p", "aussprache": "p, ohne Hauchlaut", "wort": { "sr": "pivo", "cyr": "пиво", "de": "Bier" } },
+    { "cyr": "Ф", "lat": "f", "aussprache": "f", "wort": { "sr": "film", "cyr": "филм", "de": "Film" } },
+    { "cyr": "Ц", "lat": "c", "aussprache": "z wie in „Zeit“", "wort": { "sr": "cena", "cyr": "цена", "de": "Preis" } },
+    { "cyr": "Ш", "lat": "š", "aussprache": "sch wie in „Schule“", "wort": { "sr": "škola", "cyr": "школа", "de": "Schule" } },
+    { "cyr": "Ж", "lat": "ž", "aussprache": "stimmhaftes sch wie in „Garage“", "wort": { "sr": "žena", "cyr": "жена", "de": "Frau" } },
+    { "cyr": "Ч", "lat": "č", "aussprache": "hartes tsch wie in „Matsch“", "wort": { "sr": "čaj", "cyr": "чај", "de": "Tee" } },
+    { "cyr": "Ћ", "lat": "ć", "aussprache": "weiches tsch, Zunge vorne an den Zähnen", "wort": { "sr": "kuća", "cyr": "кућа", "de": "Haus" } },
+    { "cyr": "Ђ", "lat": "đ", "aussprache": "weiches dsch", "wort": { "sr": "đak", "cyr": "ђак", "de": "Schüler" } },
+    { "cyr": "Џ", "lat": "dž", "aussprache": "hartes dsch wie in „Dschungel“", "wort": { "sr": "džep", "cyr": "џеп", "de": "Hosentasche" } },
+    { "cyr": "Љ", "lat": "lj", "aussprache": "lj in einem Laut, wie „gli“ in italienisch „figlio“", "wort": { "sr": "ljubav", "cyr": "љубав", "de": "Liebe" } },
+    { "cyr": "Њ", "lat": "nj", "aussprache": "nj in einem Laut, wie „gn“ in „Champagner“", "wort": { "sr": "njiva", "cyr": "њива", "de": "Acker" } }
+  ]
+}

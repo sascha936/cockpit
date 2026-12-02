@@ -1,0 +1,761 @@
+{
+  "id": "e01",
+  "nr": 1,
+  "titel": "Begrüßung und Vorstellen",
+  "beschreibung": "Grüßen, sich vorstellen, nachfragen, wenn man etwas nicht versteht.",
+  "eintraege": [
+    {
+      "id": "e01-zdravo",
+      "sr": "zdravo",
+      "cyr": "здраво",
+      "de": "hallo",
+      "aussprache": "sdrawo",
+      "bsp": {
+        "sr": "Zdravo, Marko!",
+        "cyr": "Здраво, Марко!",
+        "de": "Hallo, Marko!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-cao",
+      "sr": "ćao",
+      "cyr": "ћао",
+      "de": "hallo|tschüss",
+      "aussprache": "tjao",
+      "bsp": {
+        "sr": "Ćao, vidimo se sutra.",
+        "cyr": "Ћао, видимо се сутра.",
+        "de": "Tschüss, wir sehen uns morgen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Informell, zur Begrüßung und zum Abschied."
+    },
+    {
+      "id": "e01-dobar-dan",
+      "sr": "dobar dan",
+      "cyr": "добар дан",
+      "de": "guten Tag",
+      "aussprache": "dobar dan",
+      "bsp": {
+        "sr": "Dobar dan, kako ste?",
+        "cyr": "Добар дан, како сте?",
+        "de": "Guten Tag, wie geht es Ihnen?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Sun"
+    },
+    {
+      "id": "e01-dobro-jutro",
+      "sr": "dobro jutro",
+      "cyr": "добро јутро",
+      "de": "guten Morgen",
+      "aussprache": "dobro jutro",
+      "bsp": {
+        "sr": "Dobro jutro, mama!",
+        "cyr": "Добро јутро, мама!",
+        "de": "Guten Morgen, Mama!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Sunrise"
+    },
+    {
+      "id": "e01-dobro-vece",
+      "sr": "dobro veče",
+      "cyr": "добро вече",
+      "de": "guten Abend",
+      "aussprache": "dobro wetsche",
+      "bsp": {
+        "sr": "Dobro veče svima!",
+        "cyr": "Добро вече свима!",
+        "de": "Guten Abend allerseits!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Sunset"
+    },
+    {
+      "id": "e01-laku-noc",
+      "sr": "laku noć",
+      "cyr": "лаку ноћ",
+      "de": "gute Nacht",
+      "aussprache": "laku notj",
+      "bsp": {
+        "sr": "Laku noć, lepo spavaj.",
+        "cyr": "Лаку ноћ, лепо спавај.",
+        "de": "Gute Nacht, schlaf gut."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Moon"
+    },
+    {
+      "id": "e01-dovidjenja",
+      "sr": "doviđenja",
+      "cyr": "довиђења",
+      "de": "auf Wiedersehen",
+      "aussprache": "dowidjenja",
+      "bsp": {
+        "sr": "Hvala i doviđenja!",
+        "cyr": "Хвала и довиђења!",
+        "de": "Danke und auf Wiedersehen!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-vidimo-se",
+      "sr": "vidimo se",
+      "cyr": "видимо се",
+      "de": "wir sehen uns|bis bald",
+      "aussprache": "widimo sse",
+      "bsp": {
+        "sr": "Vidimo se u subotu.",
+        "cyr": "Видимо се у суботу.",
+        "de": "Wir sehen uns am Samstag."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-hvala",
+      "sr": "hvala",
+      "cyr": "хвала",
+      "de": "danke",
+      "aussprache": "chwala",
+      "bsp": {
+        "sr": "Hvala na pomoći.",
+        "cyr": "Хвала на помоћи.",
+        "de": "Danke für die Hilfe."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "hvala na + Lokativ: hvala na pomoći"
+    },
+    {
+      "id": "e01-hvala-lepo",
+      "sr": "hvala lepo",
+      "cyr": "хвала лепо",
+      "de": "vielen Dank|danke schön",
+      "aussprache": "chwala lepo",
+      "bsp": {
+        "sr": "Hvala lepo, baš je ukusno.",
+        "cyr": "Хвала лепо, баш је укусно.",
+        "de": "Vielen Dank, es ist wirklich lecker."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-molim",
+      "sr": "molim",
+      "cyr": "молим",
+      "de": "bitte|gern geschehen",
+      "aussprache": "molim",
+      "bsp": {
+        "sr": "Hvala! – Molim.",
+        "cyr": "Хвала! – Молим.",
+        "de": "Danke! – Bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Auch als Antwort auf „hvala“ und als Nachfrage „Wie bitte?“."
+    },
+    {
+      "id": "e01-izvinite",
+      "sr": "izvinite",
+      "cyr": "извините",
+      "de": "Entschuldigung|entschuldigen Sie",
+      "aussprache": "iswinite",
+      "bsp": {
+        "sr": "Izvinite, gde je stanica?",
+        "cyr": "Извините, где је станица?",
+        "de": "Entschuldigung, wo ist die Haltestelle?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Höflich (Sie). Zu Freunden: izvini."
+    },
+    {
+      "id": "e01-kako-si",
+      "sr": "kako si?",
+      "cyr": "како си?",
+      "de": "wie geht es dir?|wie geht's?",
+      "aussprache": "kako ssi",
+      "bsp": {
+        "sr": "Ćao Ana, kako si?",
+        "cyr": "Ћао Ана, како си?",
+        "de": "Hallo Ana, wie geht es dir?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-kako-ste",
+      "sr": "kako ste?",
+      "cyr": "како сте?",
+      "de": "wie geht es Ihnen?",
+      "aussprache": "kako sste",
+      "bsp": {
+        "sr": "Dobar dan, gospođo, kako ste?",
+        "cyr": "Добар дан, госпођо, како сте?",
+        "de": "Guten Tag, wie geht es Ihnen?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-dobro-sam",
+      "sr": "dobro sam",
+      "cyr": "добро сам",
+      "de": "mir geht es gut|mir geht's gut",
+      "aussprache": "dobro ssam",
+      "bsp": {
+        "sr": "Dobro sam, hvala. A ti?",
+        "cyr": "Добро сам, хвала. А ти?",
+        "de": "Mir geht's gut, danke. Und dir?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-nije-lose",
+      "sr": "nije loše",
+      "cyr": "није лоше",
+      "de": "nicht schlecht",
+      "aussprache": "nije losche",
+      "bsp": {
+        "sr": "Kako je na poslu? – Nije loše.",
+        "cyr": "Како је на послу? – Није лоше.",
+        "de": "Wie ist es bei der Arbeit? – Nicht schlecht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-umoran-sam",
+      "sr": "umoran sam",
+      "cyr": "уморан сам",
+      "de": "ich bin müde",
+      "aussprache": "umoran ssam",
+      "bsp": {
+        "sr": "Danas sam baš umoran.",
+        "cyr": "Данас сам баш уморан.",
+        "de": "Heute bin ich echt müde."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen sagen: umorna sam."
+    },
+    {
+      "id": "e01-zovem-se",
+      "sr": "zovem se",
+      "cyr": "зовем се",
+      "de": "ich heiße",
+      "aussprache": "sowem sse",
+      "bsp": {
+        "sr": "Zovem se Jan.",
+        "cyr": "Зовем се Јан.",
+        "de": "Ich heiße Jan."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-kako-se-zoves",
+      "sr": "kako se zoveš?",
+      "cyr": "како се зовеш?",
+      "de": "wie heißt du?",
+      "aussprache": "kako sse sowesch",
+      "bsp": {
+        "sr": "Ja sam Ana, a kako se ti zoveš?",
+        "cyr": "Ја сам Ана, а како се ти зовеш?",
+        "de": "Ich bin Ana, und wie heißt du?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-drago-mi-je",
+      "sr": "drago mi je",
+      "cyr": "драго ми је",
+      "de": "freut mich",
+      "aussprache": "drago mi je",
+      "bsp": {
+        "sr": "Drago mi je, ja sam Petar.",
+        "cyr": "Драго ми је, ја сам Петар.",
+        "de": "Freut mich, ich bin Petar."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-ja-sam",
+      "sr": "ja sam",
+      "cyr": "ја сам",
+      "de": "ich bin",
+      "aussprache": "ja ssam",
+      "bsp": {
+        "sr": "Ja sam iz Nemačke.",
+        "cyr": "Ја сам из Немачке.",
+        "de": "Ich bin aus Deutschland."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-odakle-si",
+      "sr": "odakle si?",
+      "cyr": "одакле си?",
+      "de": "woher kommst du?|woher bist du?",
+      "aussprache": "odakle ssi",
+      "bsp": {
+        "sr": "Odakle si? – Iz Beograda.",
+        "cyr": "Одакле си? – Из Београда.",
+        "de": "Woher kommst du? – Aus Belgrad."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-nemacka",
+      "sr": "Nemačka",
+      "cyr": "Немачка",
+      "de": "Deutschland",
+      "aussprache": "nematschka",
+      "bsp": {
+        "sr": "Živim u Nemačkoj.",
+        "cyr": "Живим у Немачкој.",
+        "de": "Ich wohne in Deutschland."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "MapPin",
+      "hinweis": "u Nemačkoj = in Deutschland (Lokativ), iz Nemačke = aus Deutschland (Genitiv)"
+    },
+    {
+      "id": "e01-nemac",
+      "sr": "Nemac",
+      "cyr": "Немац",
+      "de": "Deutscher",
+      "aussprache": "nemaz",
+      "bsp": {
+        "sr": "Ja sam Nemac, ali učim srpski.",
+        "cyr": "Ја сам Немац, али учим српски.",
+        "de": "Ich bin Deutscher, aber ich lerne Serbisch."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich: Nemica."
+    },
+    {
+      "id": "e01-zivim-u",
+      "sr": "živim u",
+      "cyr": "живим у",
+      "de": "ich wohne in|ich lebe in",
+      "aussprache": "zhiwim u",
+      "bsp": {
+        "sr": "Živim u Minhenu.",
+        "cyr": "Живим у Минхену.",
+        "de": "Ich wohne in München."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Danach Lokativ: u Minhenu, u Berlinu."
+    },
+    {
+      "id": "e01-da",
+      "sr": "da",
+      "cyr": "да",
+      "de": "ja",
+      "aussprache": "da",
+      "bsp": {
+        "sr": "Da, razumem.",
+        "cyr": "Да, разумем.",
+        "de": "Ja, ich verstehe."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-ne",
+      "sr": "ne",
+      "cyr": "не",
+      "de": "nein|nicht",
+      "aussprache": "ne",
+      "bsp": {
+        "sr": "Ne, hvala.",
+        "cyr": "Не, хвала.",
+        "de": "Nein, danke."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-ne-razumem",
+      "sr": "ne razumem",
+      "cyr": "не разумем",
+      "de": "ich verstehe nicht",
+      "aussprache": "ne rasumem",
+      "bsp": {
+        "sr": "Izvinite, ne razumem.",
+        "cyr": "Извините, не разумем.",
+        "de": "Entschuldigung, ich verstehe nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-polako",
+      "sr": "polako, molim vas",
+      "cyr": "полако, молим вас",
+      "de": "langsam, bitte|bitte langsam",
+      "aussprache": "polako molim wass",
+      "bsp": {
+        "sr": "Govorite polako, molim vas.",
+        "cyr": "Говорите полако, молим вас.",
+        "de": "Sprechen Sie bitte langsam."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-ponovite",
+      "sr": "možete li da ponovite?",
+      "cyr": "можете ли да поновите?",
+      "de": "können Sie das wiederholen?|können Sie wiederholen?",
+      "aussprache": "mozhete li da ponowite",
+      "bsp": {
+        "sr": "Izvinite, možete li da ponovite?",
+        "cyr": "Извините, можете ли да поновите?",
+        "de": "Entschuldigung, können Sie das wiederholen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e01-govoris-engleski",
+      "sr": "govoriš li engleski?",
+      "cyr": "говориш ли енглески?",
+      "de": "sprichst du Englisch?",
+      "aussprache": "goworisch li englesski",
+      "bsp": {
+        "sr": "Govoriš li engleski ili nemački?",
+        "cyr": "Говориш ли енглески или немачки?",
+        "de": "Sprichst du Englisch oder Deutsch?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e01-malo",
+      "sr": "malo",
+      "cyr": "мало",
+      "de": "ein bisschen|wenig",
+      "aussprache": "malo",
+      "bsp": {
+        "sr": "Govorim malo srpski.",
+        "cyr": "Говорим мало српски.",
+        "de": "Ich spreche ein bisschen Serbisch."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-ucim-srpski",
+      "sr": "učim srpski",
+      "cyr": "учим српски",
+      "de": "ich lerne Serbisch",
+      "aussprache": "utschim ssrpsski",
+      "bsp": {
+        "sr": "Učim srpski zbog prijatelja.",
+        "cyr": "Учим српски због пријатеља.",
+        "de": "Ich lerne Serbisch wegen meiner Freunde."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-kako-se-kaze",
+      "sr": "kako se kaže na srpskom?",
+      "cyr": "како се каже на српском?",
+      "de": "wie sagt man das auf Serbisch?",
+      "aussprache": "kako sse kazhe na ssrpsskom",
+      "bsp": {
+        "sr": "Kako se kaže „danke“ na srpskom?",
+        "cyr": "Како се каже „данке“ на српском?",
+        "de": "Wie sagt man „danke“ auf Serbisch?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e01-sta-znaci",
+      "sr": "šta znači to?",
+      "cyr": "шта значи то?",
+      "de": "was bedeutet das?",
+      "aussprache": "schta snatschi to",
+      "bsp": {
+        "sr": "Šta znači „polako“?",
+        "cyr": "Шта значи „полако“?",
+        "de": "Was bedeutet „polako“?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e01-izvolite",
+      "sr": "izvolite",
+      "cyr": "изволите",
+      "de": "bitte schön|bitte sehr",
+      "aussprache": "iswolite",
+      "bsp": {
+        "sr": "Izvolite, sedite.",
+        "cyr": "Изволите, седите.",
+        "de": "Bitte, setzen Sie sich."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Beim Anbieten, Überreichen oder Hereinbitten."
+    },
+    {
+      "id": "e01-nema-problema",
+      "sr": "nema problema",
+      "cyr": "нема проблема",
+      "de": "kein Problem",
+      "aussprache": "nema problema",
+      "bsp": {
+        "sr": "Kasnim pet minuta. – Nema problema.",
+        "cyr": "Касним пет минута. – Нема проблема.",
+        "de": "Ich komme fünf Minuten später. – Kein Problem."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e01-naravno",
+      "sr": "naravno",
+      "cyr": "наравно",
+      "de": "natürlich|klar",
+      "aussprache": "narawno",
+      "bsp": {
+        "sr": "Naravno, rado.",
+        "cyr": "Наравно, радо.",
+        "de": "Natürlich, gern."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e01-prijatno",
+      "sr": "prijatno",
+      "cyr": "пријатно",
+      "de": "guten Appetit|schönen Tag noch",
+      "aussprache": "prijatno",
+      "bsp": {
+        "sr": "Prijatno! – Hvala, takođe.",
+        "cyr": "Пријатно! – Хвала, такође.",
+        "de": "Guten Appetit! – Danke, gleichfalls."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Beim Essen: Guten Appetit. Beim Abschied im Geschäft: Einen schönen Tag."
+    },
+    {
+      "id": "e01-takodje",
+      "sr": "takođe",
+      "cyr": "такође",
+      "de": "gleichfalls|ebenfalls",
+      "aussprache": "takodje",
+      "bsp": {
+        "sr": "Srećan put! – Hvala, takođe.",
+        "cyr": "Срећан пут! – Хвала, такође.",
+        "de": "Gute Reise! – Danke, gleichfalls."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e01-l1",
+      "titel": "Grüßen",
+      "eintraege": [
+        "e01-zdravo",
+        "e01-cao",
+        "e01-dobar-dan",
+        "e01-dobro-jutro",
+        "e01-dobro-vece",
+        "e01-laku-noc"
+      ]
+    },
+    {
+      "id": "e01-l2",
+      "titel": "Danke und Abschied",
+      "eintraege": [
+        "e01-dovidjenja",
+        "e01-vidimo-se",
+        "e01-hvala",
+        "e01-hvala-lepo",
+        "e01-molim",
+        "e01-izvinite"
+      ]
+    },
+    {
+      "id": "e01-l3",
+      "titel": "Wie geht's?",
+      "eintraege": [
+        "e01-kako-si",
+        "e01-kako-ste",
+        "e01-dobro-sam",
+        "e01-nije-lose",
+        "e01-umoran-sam"
+      ]
+    },
+    {
+      "id": "e01-l4",
+      "titel": "Sich vorstellen",
+      "eintraege": [
+        "e01-zovem-se",
+        "e01-kako-se-zoves",
+        "e01-drago-mi-je",
+        "e01-ja-sam"
+      ]
+    },
+    {
+      "id": "e01-l5",
+      "titel": "Herkunft",
+      "eintraege": [
+        "e01-odakle-si",
+        "e01-nemacka",
+        "e01-nemac",
+        "e01-zivim-u",
+        "e01-da",
+        "e01-ne"
+      ]
+    },
+    {
+      "id": "e01-l6",
+      "titel": "Nachfragen",
+      "eintraege": [
+        "e01-ne-razumem",
+        "e01-polako",
+        "e01-ponovite",
+        "e01-govoris-engleski",
+        "e01-malo",
+        "e01-ucim-srpski"
+      ]
+    },
+    {
+      "id": "e01-l7",
+      "titel": "Höflich bleiben",
+      "eintraege": [
+        "e01-kako-se-kaze",
+        "e01-sta-znaci",
+        "e01-izvolite",
+        "e01-nema-problema",
+        "e01-naravno",
+        "e01-prijatno",
+        "e01-takodje"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e01-d1",
+      "titel": "Kennenlernen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Zdravo! Ja sam Milica.",
+          "de": "Hallo! Ich bin Milica.",
+          "cyr": "Здраво! Ја сам Милица."
+        },
+        {
+          "wer": "ich",
+          "sr": "Zdravo, drago mi je. Ja sam Jan.",
+          "de": "Hallo, freut mich. Ich bin Jan.",
+          "falsch": [
+            "Laku noć, ja sam Jan.",
+            "Hvala, ne razumem."
+          ],
+          "cyr": "Здраво, драго ми је. Ја сам Јан."
+        },
+        {
+          "wer": "a",
+          "sr": "Odakle si?",
+          "de": "Woher kommst du?",
+          "cyr": "Одакле си?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ja sam iz Nemačke.",
+          "de": "Ich bin aus Deutschland.",
+          "falsch": [
+            "Ja sam dobro.",
+            "Zovem se Nemačka."
+          ],
+          "cyr": "Ја сам из Немачке."
+        },
+        {
+          "wer": "a",
+          "sr": "Super! Govoriš li srpski?",
+          "de": "Super! Sprichst du Serbisch?",
+          "cyr": "Супер! Говориш ли српски?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Malo. Učim srpski.",
+          "de": "Ein bisschen. Ich lerne Serbisch.",
+          "falsch": [
+            "Da, ja sam Nemac.",
+            "Izvolite, sedite."
+          ],
+          "cyr": "Мало. Учим српски."
+        }
+      ]
+    },
+    {
+      "id": "e01-d2",
+      "titel": "Am Morgen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobro jutro! Kako ste?",
+          "de": "Guten Morgen! Wie geht es Ihnen?",
+          "cyr": "Добро јутро! Како сте?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Dobro sam, hvala. A vi?",
+          "de": "Mir geht es gut, danke. Und Ihnen?",
+          "falsch": [
+            "Laku noć, hvala.",
+            "Zovem se dobro."
+          ],
+          "cyr": "Добро сам, хвала. А ви?"
+        },
+        {
+          "wer": "a",
+          "sr": "Nije loše, hvala. Prijatno!",
+          "de": "Nicht schlecht, danke. Einen schönen Tag!",
+          "cyr": "Није лоше, хвала. Пријатно!"
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala, takođe. Doviđenja!",
+          "de": "Danke, gleichfalls. Auf Wiedersehen!",
+          "falsch": [
+            "Dobro jutro!",
+            "Kako se zovete?"
+          ],
+          "cyr": "Хвала, такође. Довиђења!"
+        }
+      ]
+    }
+  ]
+}

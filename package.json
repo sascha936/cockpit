@@ -12,7 +12,8 @@
     "test": "npm run build:scriptable && TZ=Europe/Berlin vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "icons": "node tools/make-icons.mjs",
-    "smoke": "node tools/smoke.mjs"
+    "smoke": "node tools/smoke.mjs",
+    "lernen:anreichern": "node tools/lernen-anreichern.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
