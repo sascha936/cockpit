@@ -1,4 +1,4 @@
-# ✅ Was du selbst tun musst
+# Was du selbst tun musst
 
 Alles ist vorbereitet. Die App startet leer und zeigt auf jeder Seite, was noch fehlt. Diese Schritte kann nur ich nicht für dich erledigen. Alles ist **kostenlos**, du musst **nirgends Zahlungsdaten** eingeben.
 
@@ -81,7 +81,7 @@ Nur nötig, wenn du Termine **direkt in der Web-App** aus Google holen willst. D
 8. Web-App → **Einstellungen → 📅 Kalender** → Client-ID einfügen → **Mit Google verbinden** → anmelden. Google warnt „App nicht verifiziert“ → **Weiter** (es ist deine eigene App).
 9. Danach erscheinen deine Google-Kalender zur Auswahl.
 
-Hinweis: Die Anmeldung gilt ca. 1 Stunde. Die geladenen Termine bleiben aber gespeichert; zum Aktualisieren einfach **Termine → ↻ Aktualisieren**.
+Hinweis: Die Anmeldung gilt ca. 1 Stunde. Die geladenen Termine bleiben aber gespeichert; zum Aktualisieren unter **Termine** oben rechts auf das Aktualisieren-Symbol tippen.
 
 ## 6. Kleinigkeiten
 
