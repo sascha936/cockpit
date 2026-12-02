@@ -78,7 +78,7 @@ Nur nötig, wenn du Termine **direkt in der Web-App** aus Google holen willst. D
    - Anwendungstyp: **Webanwendung**
    - **Autorisierte JavaScript-Quellen**: `https://DEINNAME.github.io` (ohne `/cockpit` und ohne Schrägstrich am Ende)
    - **Erstellen** → die **Client-ID** (endet auf `.apps.googleusercontent.com`) kopieren. Ein „Client-Secret“ brauchst du **nicht**.
-8. Web-App → **Einstellungen → 📅 Kalender** → Client-ID einfügen → **Mit Google verbinden** → anmelden. Google warnt „App nicht verifiziert“ → **Weiter** (es ist deine eigene App).
+8. Web-App → **Einstellungen → Kalender** → Client-ID einfügen → **Verbinden** → anmelden. Google warnt „App nicht verifiziert“ → **Weiter** (es ist deine eigene App).
 9. Danach erscheinen deine Google-Kalender zur Auswahl.
 
 Hinweis: Die Anmeldung gilt ca. 1 Stunde. Die geladenen Termine bleiben aber gespeichert; zum Aktualisieren unter **Termine** oben rechts auf das Aktualisieren-Symbol tippen.
