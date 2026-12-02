@@ -2,7 +2,7 @@
 
 ## Serbisch lernen – Stand 02.12.2026
 - Recherche: `LERN_NOTES.md`. Entscheidungen: `DECISIONS.md` Nr. 36–46. Prüfliste: `LERN_PRUEFLISTE.md`.
-- **Inhalte**: 12 Einheiten, 340 Einträge, 69 Lektionen, 16 Dialoge, Kyrillisch-Modul (30 Buchstaben, 5 Gruppen), 5 Phrasenpakete, 22 Partnerfragen, Checks nach 1/3/6 Monaten.
+- **Inhalte**: 12 Einheiten, 340 Einträge, 66 Lektionen, 16 Dialoge, Kyrillisch-Modul (30 Buchstaben, 5 Gruppen), 5 Phrasenpakete, 22 Partnerfragen, Checks nach 1/3/6 Monaten.
 - **Übungstypen**: Karte, Auswahl (beide Richtungen, mit Bildern), Paare, Hören (Auswahl), Diktat, Wortbausteine (beide Richtungen), Lückentext, Sprechen (übersetzen und nachsprechen, mit Erkennung oder Aufnahme), Dialog.
 - **Tests**: 183 Unit-Tests grün (davon 27 für das Lernmodul: Umschrift, Aussprache, Wiederholung, Antwortprüfung, Aufgaben-Generator, Struktur aller Inhalte). Rauchtest `tools/smoke-lernen.mjs`: komplette Lektion im iPhone-Format ohne Fehler. Rauchtest der restlichen App weiterhin 10/10.
 - **Nicht auf dem iPhone geprüft**: Sprachausgabe-Stimmen, Mikrofon-Aufnahme, Spracherkennung in Safari.

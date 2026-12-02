@@ -51,4 +51,4 @@ Format: Entscheidung – Begründung.
 43. **Bilder für Auswahlaufgaben**: dieselben Linien-Icons wie in der App (Lucide), nur bei konkreten Begriffen. Keine Fotos oder Illustrationen.
 44. **Lern-Erinnerung über Scriptable** (`config.lernen.erinnerung`, täglich wiederholend). Die Web-App kann ohne Server keine geplanten Mitteilungen senden.
 45. **Lernfortschritt** liegt in `localStorage` (`cockpit.lernen.v1`) und ist Teil der vollständigen Sicherung. Keine Synchronisierung (bräuchte einen Server); übertragen per Sicherung.
-46. **Inhaltsumfang**: 12 Einheiten mit 22–40 Einträgen und 5–7 Lektionen (insgesamt 340 Einträge, 69 Lektionen, 16 Dialoge), 30 kyrillische Buchstaben, 5 Phrasenpakete, 22 Partnerfragen, 3 Checks. Unsichere Einträge sind mit `needs_review` markiert und in `LERN_PRUEFLISTE.md` gesammelt.
+46. **Inhaltsumfang**: 12 Einheiten mit 22–40 Einträgen und 5–7 Lektionen (insgesamt 340 Einträge, 66 Lektionen, 16 Dialoge), 30 kyrillische Buchstaben, 5 Phrasenpakete, 22 Partnerfragen, 3 Checks. Unsichere Einträge sind mit `needs_review` markiert und in `LERN_PRUEFLISTE.md` gesammelt.
