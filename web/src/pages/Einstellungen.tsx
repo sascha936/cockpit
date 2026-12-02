@@ -35,6 +35,7 @@ import { copyText, downloadFile, readFileText } from '../lib/clipboard';
 import { disconnectGoogle, hasValidToken, listCalendars, type GoogleCalendarInfo } from '../lib/google';
 import { chartProvider, currentProvider } from '../lib/market';
 import { isStandalone, notificationsSupported, requestNotifyPermission } from '../lib/notify';
+import { ersetzeLernState, lernState } from '../lernen/store';
 import { getState, resetAll, setState, updateConfig, updateLocal, updateSecrets, useAppState } from '../lib/store';
 
 type Sub = 'watchlist' | 'kalender' | 'stichwoerter' | 'regeln' | 'erinnerungen' | 'daten' | 'scriptable' | 'sicherung' | 'info';
@@ -799,7 +800,7 @@ function SicherungPage(_p: { openData: () => void }) {
           className="row"
           onClick={() => {
             const { secrets: _s, marketCache: _m, portfolioCache: _p, detailCache: _d, ...rest } = getState();
-            downloadFile(`cockpit-sicherung-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ format: 'cockpit-sicherung', version: 1, ...rest }, null, 2));
+            downloadFile(`cockpit-sicherung-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ format: 'cockpit-sicherung', version: 1, ...rest, lernen: lernState() }, null, 2));
           }}
         >
           <span className="row-main row-title">Vollständige Sicherung herunterladen</span>
@@ -821,6 +822,7 @@ function SicherungPage(_p: { openData: () => void }) {
                   if (!confirm('Sicherung laden? Die Daten auf diesem Gerät werden ersetzt.')) return;
                   updateConfig(() => j.config);
                   updateLocal((l) => ({ ...l, ...j.local }));
+                  if (j.lernen) ersetzeLernState(j.lernen);
                   snack('Sicherung geladen');
                   return;
                 }

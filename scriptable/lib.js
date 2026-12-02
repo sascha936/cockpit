@@ -327,6 +327,10 @@ function validateConfig(input) {
     },
     watchlist: [...uniq.values()]
   };
+  if (isObj(raw.lernen)) {
+    const t = raw.lernen.erinnerung;
+    config.lernen = { erinnerung: typeof t === "string" && TIME_RE.test(t) ? t : null };
+  }
   if (Array.isArray(raw.tasks)) {
     config.tasks = raw.tasks.filter(isObj).filter((t) => typeof t.title === "string" && t.title).map((t, i) => ({
       id: typeof t.id === "string" ? t.id : `aufgabe-${i}`,
@@ -360,6 +364,7 @@ function toScriptableConfig(c, opts = {}) {
     stocks: { ...c.stocks },
     watchlist: c.watchlist.map((x) => ({ ...x }))
   };
+  if (c.lernen) out.lernen = { ...c.lernen };
   if (opts.includeTasks && opts.includeTasks.length) out.tasks = opts.includeTasks.map((t) => ({ ...t }));
   return out;
 }

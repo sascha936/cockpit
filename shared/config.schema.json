@@ -52,6 +52,13 @@
       }
     },
     "watchlist": { "type": "array", "items": { "$ref": "#/$defs/watchItem" } },
+    "lernen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["erinnerung"],
+      "description": "Serbisch lernen: Uhrzeit der täglichen Erinnerung (Scriptable), null = keine",
+      "properties": { "erinnerung": { "anyOf": [{ "$ref": "#/$defs/time" }, { "type": "null" }] } }
+    },
     "tasks": {
       "type": "array",
       "description": "Optional: offene manuelle Aufgaben (nur wenn beim Export gewählt)",

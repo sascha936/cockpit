@@ -161,10 +161,23 @@ describe('Aufgaben', () => {
     expect(a.some((x) => x.art === 'sprechen' || x.art === 'hoeren')).toBe(false);
     expect(a[a.length - 1].art).toBe('dialog');
   });
+  it('Paare sind eindeutig', () => {
+    for (let n = 0; n < 30; n++)
+      for (const l of u.lektionen)
+        for (const x of lektionAufgaben(u, l, pool, [], seededRng(n)))
+          if (x.art === 'paare') {
+            expect(new Set(x.paare.map((p) => p.de.toLowerCase())).size).toBe(x.paare.length);
+            expect(x.paare.length).toBeGreaterThanOrEqual(3);
+          }
+  });
   it('Lückentext nur, wenn Wort im Satz vorkommt', () => {
     for (let s = 0; s < 20; s++)
       for (const x of lektionAufgaben(u, u.lektionen[s % u.lektionen.length], pool, [], seededRng(s)))
-        if (x.art === 'luecke') expect(x.vor + x.loesung + x.nach).toBe(x.satzSr);
+        if (x.art === 'luecke') {
+          expect(x.vor + x.loesung + x.nach).toBe(x.satzSr);
+          const gross = x.loesung[0] !== x.loesung[0].toLowerCase();
+          for (const o of x.optionen) expect(o[0] !== o[0].toLowerCase(), o).toBe(gross);
+        }
   });
   it('Einheitentest und Wiederholung', () => {
     const t = testAufgaben(u, pool, seededRng(3));

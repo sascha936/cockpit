@@ -86,6 +86,8 @@ export interface CockpitConfig {
   watchlist: WatchItem[];
   /** Optional: offene manuelle Aufgaben (nur wenn beim Export gewählt) */
   tasks?: ManualTaskExport[];
+  /** Serbisch lernen: tägliche Erinnerung (Scriptable) */
+  lernen?: { erinnerung: string | null };
 }
 
 export const DEFAULT_KEYWORDS = [
@@ -305,6 +307,10 @@ export function validateConfig(input: unknown): ValidationResult {
     },
     watchlist: [...uniq.values()],
   };
+  if (isObj(raw.lernen)) {
+    const t = raw.lernen.erinnerung;
+    config.lernen = { erinnerung: typeof t === 'string' && TIME_RE.test(t) ? t : null };
+  }
   if (Array.isArray(raw.tasks)) {
     config.tasks = raw.tasks
       .filter(isObj)
@@ -351,6 +357,7 @@ export function toScriptableConfig(
     stocks: { ...c.stocks },
     watchlist: c.watchlist.map((x) => ({ ...x })),
   };
+  if (c.lernen) out.lernen = { ...c.lernen };
   if (opts.includeTasks && opts.includeTasks.length) out.tasks = opts.includeTasks.map((t) => ({ ...t }));
   return out;
 }

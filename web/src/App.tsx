@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, ChartLine, ListChecks, Settings } from 'lucide-react';
+import { CalendarDays, ChartLine, Languages, ListChecks, Settings } from 'lucide-react';
 import { urgentItems } from '../../shared/src/index';
 import { SnackbarProvider } from './components/ui';
 import { useActionItems, useNow } from './lib/derived';
@@ -9,13 +9,15 @@ import { TerminePage } from './pages/Termine';
 import { AufgabenPage } from './pages/Aufgaben';
 import { AktienPage } from './pages/Aktien';
 import { EinstellungenPage } from './pages/Einstellungen';
+import { LernenPage } from './lernen/LernenPage';
 
-export type Tab = 'termine' | 'aufgaben' | 'aktien' | 'einstellungen';
+export type Tab = 'termine' | 'aufgaben' | 'aktien' | 'lernen' | 'einstellungen';
 
 const TABS: { id: Tab; label: string; Icon: typeof CalendarDays }[] = [
   { id: 'termine', label: 'Termine', Icon: CalendarDays },
   { id: 'aufgaben', label: 'Aufgaben', Icon: ListChecks },
   { id: 'aktien', label: 'Aktien', Icon: ChartLine },
+  { id: 'lernen', label: 'Lernen', Icon: Languages },
   { id: 'einstellungen', label: 'Einstellungen', Icon: Settings },
 ];
 
@@ -69,6 +71,7 @@ export function App() {
         {tab === 'termine' && <TerminePage go={setTab} />}
         {tab === 'aufgaben' && <AufgabenPage />}
         {tab === 'aktien' && <AktienPage go={setTab} />}
+        {tab === 'lernen' && <LernenPage />}
         {tab === 'einstellungen' && <EinstellungenPage />}
       </main>
       <nav className="tabbar" aria-label="Hauptnavigation">

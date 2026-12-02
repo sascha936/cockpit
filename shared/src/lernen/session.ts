@@ -71,7 +71,13 @@ export function auswahl(e: Eintrag, pool: Eintrag[], richtung: 'sr-de' | 'de-sr'
 }
 
 export function paare(es: Eintrag[], rng: Rng): Aufgabe {
-  const sel = mischen(es, rng).slice(0, 5);
+  // nur eindeutige Paare: keine doppelten Übersetzungen oder serbischen Texte
+  const sel: Eintrag[] = [];
+  for (const e of mischen(es, rng)) {
+    if (sel.some((x) => deText(x).toLowerCase() === deText(e).toLowerCase() || x.sr.toLowerCase() === e.sr.toLowerCase())) continue;
+    sel.push(e);
+    if (sel.length === 5) break;
+  }
   return { art: 'paare', key: key('p'), items: sel.map((x) => x.id), paare: sel.map((x) => ({ id: x.id, sr: x.sr, de: deText(x) })) };
 }
 
@@ -115,8 +121,11 @@ export function luecke(e: Eintrag, pool: Eintrag[], rng: Rng): Aufgabe | null {
   const idx = satz.toLowerCase().indexOf(wort.toLowerCase());
   if (idx < 0 || !wort) return null;
   const original = satz.slice(idx, idx + wort.length);
+  // Groß-/Kleinschreibung der Ablenker an die Lösung anpassen, damit sie nichts verrät
+  const gross = original[0] !== original[0].toLowerCase();
+  const form = (x: string) => (gross ? x.charAt(0).toUpperCase() + x.slice(1) : x.charAt(0).toLowerCase() + x.slice(1));
   const falsch = andere(pool, e, 3, rng)
-    .map((x) => x.sr.replace(/[?!.,]/g, '').trim())
+    .map((x) => form(x.sr.replace(/[?!.,]/g, '').trim()))
     .filter((x) => x.toLowerCase() !== wort.toLowerCase());
   return {
     art: 'luecke',
@@ -168,7 +177,8 @@ export function lektionAufgaben(
   }
   // 2. Erkennen und Bilden gemischt
   const mitte: Aufgabe[] = [];
-  if (neu.length >= 3) mitte.push(paare(neu, rng));
+  const paarKandidaten = new Set(neu.map((e) => deText(e).toLowerCase()));
+  if (paarKandidaten.size >= 3) mitte.push(paare(neu, rng));
   for (const e of neu) {
     const varianten: (Aufgabe | null)[] = [auswahl(e, pool, 'de-sr', rng)];
     if (opt.hoeren) varianten.push(hoeren(e, pool, rng));
