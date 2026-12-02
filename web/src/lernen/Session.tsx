@@ -685,6 +685,7 @@ export function Session({
         )}
       </div>
 
+      {(rm || a.art === 'karte' || einfach) && (
       <div className={`lesson-foot${rm ? (rm.richtig ? ' ok' : ' nok') : ''}`}>
         {rm && (
           <div className="feedback" role="status">
@@ -711,6 +712,7 @@ export function Session({
           </button>
         ) : null}
       </div>
+      )}
 
       {frageAbbruch && (
         <>

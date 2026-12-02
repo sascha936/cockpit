@@ -4,7 +4,7 @@ Ein kostenloses System aus zwei Teilen:
 
 | Teil | Was es ist | Wofür |
 |---|---|---|
-| **Web-App** | Eine Webseite, die du zum Home-Bildschirm hinzufügst und die sich wie eine App anfühlt | Ansehen und Verwalten: Termine, „Noch zu erledigen“, Aktien & News, Einstellungen, Depot |
+| **Web-App** | Eine Webseite, die du zum Home-Bildschirm hinzufügst und die sich wie eine App anfühlt | Ansehen und Verwalten: Termine, Aufgaben, Aktien & News, Depot, Serbisch lernen, Einstellungen |
 | **Scriptable-Skripte** | Kleine Programme für die kostenlose App *Scriptable* | Echte Widgets (Home- und Sperrbildschirm), direkter Zugriff auf den iPhone-Kalender, zuverlässige Erinnerungen |
 
 Beide Teile nutzen dieselbe Konfiguration. Du änderst alles in der Web-App und überträgst es mit einem Knopf nach Scriptable.
@@ -28,6 +28,7 @@ Beide Teile nutzen dieselbe Konfiguration. Du änderst alles in der Web-App und 
 10. [Grenzen von iOS (ehrlich)](#10-grenzen-von-ios-ehrlich)
 11. [Datenschutz](#11-datenschutz)
 12. [Für Entwickler](#12-für-entwickler)
+13. [Serbisch lernen](#13-serbisch-lernen)
 
 ---
 
@@ -221,3 +222,34 @@ npm run build
 - `tools/smoke.mjs` – Rauchtest der gebauten Web-App im iPhone-Format (braucht Playwright/Chromium).
 - `.github/workflows/deploy.yml` – Build + Tests + Veröffentlichung auf GitHub Pages.
 - Neue Datenquelle: `StockProvider` in `shared/src/stocks.ts` implementieren und in `createProvider` eintragen.
+
+## 13. Serbisch lernen
+
+Reiter **Lernen**: ein Lernpfad mit 12 Einheiten (Begrüßung, Zahlen, Familie, Essen, Einkaufen, Weg, Zeit, Smalltalk, Arbeit, Telefonieren, Meinungen, Vergangenheit/Zukunft). Der Schwerpunkt liegt auf Sprechen und Verstehen. Hintergrund und Vorbilder stehen in `LERN_NOTES.md`.
+
+**So lernst du**
+1. Oben auf **Weiterlernen** tippen. Eine Lektion dauert 3–5 Minuten: neue Wörter kennenlernen, erkennen, bilden, sprechen.
+2. Falsch beantwortete Aufgaben kommen am Ende der Lektion noch einmal.
+3. Am Ende jeder Einheit gibt es einen Test. Wer schon etwas kann, darf ihn vorziehen; ab 80 % ist die nächste Einheit frei.
+4. **Wiederholen** übt alle fälligen und schwachen Wörter (Wiederholung mit wachsenden Abständen: 1, 2, 4, 8 … Tage).
+5. Zu Beginn empfohlen: **Kyrillische Schrift** (5 kurze Gruppen). Unter Lern-Einstellungen lässt sich die Anzeige auf Kyrillisch umstellen.
+
+**Sprechen**
+- Sprechübungen funktionieren immer so: deutschen Satz sehen, laut auf Serbisch sagen, dann **Lösung zeigen** und anhören, ehrlich bewerten („Konnte ich“ / „Noch nicht“).
+- **Aufnehmen**: die eigene Stimme aufnehmen und direkt mit der Vorlage vergleichen.
+- **Sprechen** (automatische Erkennung) erscheint nur, wo das Gerät es erlaubt. In der App auf dem Home-Bildschirm sperrt iOS die Spracherkennung, in Safari funktioniert sie (mit Internet).
+- Keine serbische Stimme auf dem iPhone? Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › **Kroatisch** laden. Die App nimmt automatisch eine serbische, kroatische oder bosnische Stimme.
+
+**Für echte Gespräche**
+- **Gespräch vorbereiten**: Phrasenpakete (Kennenlernen, Essen gehen, Einladungen, Smalltalk, Nachfragen). Mit „Deutsch zuerst“ erst selbst überlegen, dann aufdecken.
+- **Mit Partner üben**: zufällige Fragen an deine Gesprächspartner, mit Antwortbeispielen zum Verstehen.
+- **Eigene Notizen**: Wörter und Sätze aus echten Gesprächen eintragen; sie kommen in die Wiederholung.
+- **Fortschritts-Check** nach 1, 3 und 6 Monaten: kurze Sprechaufgaben, am besten mit einem Zuhörer.
+
+**Tägliche Erinnerung**: Lern-Einstellungen › Erinnerung › Uhrzeit wählen, dann Einstellungen › Scriptable › „Für Scriptable kopieren“ und in Scriptable `setup` übernehmen. Das Skript `aufgaben` plant die Erinnerung (auch über die tägliche Automation).
+
+**Inhalte erweitern**: Alle Wörter und Sätze liegen als JSON in `content/serbisch/` (eine Datei pro Einheit, dazu `kyrillisch.json`, `gespraech.json`, `partner.json`, `checks.json`). Neue Einträge brauchen nur `id`, `sr` (lateinisch), `de`, `typ` und `bsp` (Beispielsatz). Danach:
+```bash
+npm run lernen:anreichern
+```
+Das ergänzt Kyrillisch, Aussprachehilfe und Audio-Referenz, prüft die Struktur und aktualisiert `LERN_PRUEFLISTE.md`.

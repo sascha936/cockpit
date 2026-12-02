@@ -73,6 +73,29 @@ for (const name of ['gespraech.json', 'partner.json', 'checks.json']) {
   console.log(`${name}: angereichert`);
 }
 
+// Prüfliste für Gesprächspartner
+{
+  const zeilen = ['# Prüfliste Serbisch', '', 'Automatisch erzeugt von `npm run lernen:anreichern`. Einträge mit `needs_review` bitte mit Muttersprachlern prüfen und danach in der JSON-Datei das Feld entfernen.', ''];
+  for (const f of readdirSync(join(DIR, 'einheiten')).filter((x) => x.endsWith('.json')).sort()) {
+    const u = JSON.parse(readFileSync(join(DIR, 'einheiten', f), 'utf8'));
+    const offen = u.eintraege.filter((e) => e.needs_review);
+    if (!offen.length) continue;
+    zeilen.push(`## ${u.nr}. ${u.titel}`, '', '| Serbisch | Deutsch | Beispiel | Hinweis |', '|---|---|---|---|');
+    for (const e of offen) zeilen.push(`| ${e.sr} | ${e.de.replace(/\|/g, ' / ')} | ${e.bsp.sr} – ${e.bsp.de} | ${e.hinweis ?? ''} |`);
+    zeilen.push('');
+  }
+  for (const [name, feld] of [['gespraech.json', 'pakete'], ['partner.json', 'fragen']]) {
+    try {
+      const d = JSON.parse(readFileSync(join(DIR, name), 'utf8'));
+      const offen = feld === 'pakete' ? d.pakete.flatMap((p) => p.phrasen.filter((x) => x.needs_review).map((x) => `| ${x.sr} | ${x.de} | ${p.titel} |`)) : d.fragen.filter((q) => q.needs_review).map((q) => `| ${q.frage.sr} | ${q.frage.de} | ${q.thema} |`);
+      if (offen.length) zeilen.push(`## ${name}`, '', '| Serbisch | Deutsch | Bereich |', '|---|---|---|', ...offen, '');
+    } catch {
+      /* Datei fehlt */
+    }
+  }
+  writeFileSync('LERN_PRUEFLISTE.md', zeilen.join('\n') + '\n');
+}
+
 console.log(`\nZu prüfen (needs_review): ${review}`);
 if (fehler.length) {
   console.error('\nFEHLER:\n' + fehler.join('\n'));

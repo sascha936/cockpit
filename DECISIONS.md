@@ -39,3 +39,16 @@ Format: Entscheidung – Begründung.
 33. **Konfiguration Version 2** (neues Feld `stocks.chartProvider`, Datenquelle `mock` entfällt). Ältere Konfigurationen werden automatisch migriert.
 34. **Vorschau auf claude.ai** wird außerhalb des Repos gebaut (Scratchpad), damit die Beispieldaten nicht im Projekt landen.
 35. **Nicht gepusht:** Das Redesign liegt als lokaler Commit vor. Die Live-Seite auf GitHub Pages wird erst nach einem Push aktualisiert.
+
+## Serbisch lernen
+36. **Eigener Reiter „Lernen“**, Inhalte als JSON in `content/serbisch/`, Logik in `shared/src/lernen/` (getestet), Oberfläche in `web/src/lernen/`. Der Bereich wird erst beim Öffnen geladen (eigenes Bundle), offline durch den Service Worker verfügbar.
+37. **Kyrillisch und Aussprachehilfe werden erzeugt** (`npm run lernen:anreichern`), nicht von Hand gepflegt. Die Umschrift lateinisch→kyrillisch ist im Serbischen eindeutig (Ausnahmeliste für nj/dž als zwei Laute). Die Aussprachehilfe ist regelbasiert; Betonung wird nicht markiert (Regel: nie auf der letzten Silbe). Einzelne Einträge können mit `aussprache_manuell` überschrieben werden.
+38. **Wiederholung**: Leitner-System mit 8 Stufen (0/1/2/4/8/16/32/64 Tage), falsch = zwei Stufen zurück und nach 10 Minuten wieder fällig. Fälligkeit auf 4 Uhr morgens gerundet.
+39. **Punkte**: Lektion 10, Wiederholung 5, Test 20 (nicht bestanden 5), Kyrillisch-Gruppe 5, Check 10. Tagesziel 10/20/30/50. Serie = Tage mit mindestens einer abgeschlossenen Übung. Keine Herzen/Leben, kein Konfetti, keine Ranglisten.
+40. **Freischaltung**: Einheit n ist frei, wenn alle Lektionen von n−1 erledigt sind oder der Test von n−1 bestanden ist (Test darf vorgezogen werden, 80 % nötig). Lektionen innerhalb einer Einheit nacheinander.
+41. **Sprechübungen ohne Abhängigkeit von der Spracherkennung**: Antizipation (erst sagen, dann Lösung hören) plus Selbsteinschätzung; zusätzlich Aufnahme und Vergleich. Automatische Erkennung nur, wenn `SpeechRecognition` vorhanden ist (nicht in iOS-Home-Bildschirm-Apps). Bewertet werden erkannte Wörter, nicht die Betonung.
+42. **Sprachausgabe**: Systemstimme (sr → hr → bs). Keine kostenpflichtige TTS-API. Pro Eintrag kann statt "tts" ein Pfad zu einer Audiodatei hinterlegt werden (z. B. Aufnahmen von Gesprächspartnern).
+43. **Bilder für Auswahlaufgaben**: dieselben Linien-Icons wie in der App (Lucide), nur bei konkreten Begriffen. Keine Fotos oder Illustrationen.
+44. **Lern-Erinnerung über Scriptable** (`config.lernen.erinnerung`, täglich wiederholend). Die Web-App kann ohne Server keine geplanten Mitteilungen senden.
+45. **Lernfortschritt** liegt in `localStorage` (`cockpit.lernen.v1`) und ist Teil der vollständigen Sicherung. Keine Synchronisierung (bräuchte einen Server); übertragen per Sicherung.
+46. **Inhaltsumfang**: 12 Einheiten mit 22–40 Einträgen und 5–7 Lektionen (insgesamt 340 Einträge, 69 Lektionen, 16 Dialoge), 30 kyrillische Buchstaben, 5 Phrasenpakete, 22 Partnerfragen, 3 Checks. Unsichere Einträge sind mit `needs_review` markiert und in `LERN_PRUEFLISTE.md` gesammelt.

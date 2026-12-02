@@ -83,7 +83,15 @@ Nur nötig, wenn du Termine **direkt in der Web-App** aus Google holen willst. D
 
 Hinweis: Die Anmeldung gilt ca. 1 Stunde. Die geladenen Termine bleiben aber gespeichert; zum Aktualisieren unter **Termine** oben rechts auf das Aktualisieren-Symbol tippen.
 
-## 6. Kleinigkeiten
+## 6. Serbisch lernen einrichten (ca. 5 Minuten)
+
+1. **Stimme laden** (für die Sprachausgabe): iPhone-Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › **Kroatisch** (falls angeboten auch Serbisch) laden. Danach in der App: Lernen › Einstellungen (Symbol oben rechts) › **Probe anhören**.
+2. **Mikrofon erlauben**, wenn die App beim ersten „Aufnehmen“ fragt.
+3. **Erinnerung**: Lernen › Einstellungen › Erinnerung › Uhrzeit wählen. Dann Einstellungen › Scriptable › **Für Scriptable kopieren** und in Scriptable `setup` › „Aus Zwischenablage übernehmen“. Vorher die Scriptable-Skripte neu laden (Einstellungen › Scriptable › Skripte), weil `aufgaben` und `lib` geändert wurden.
+4. **Inhalte prüfen lassen**: `LERN_PRUEFLISTE.md` mit deinen Gesprächspartnern durchgehen. Alle Inhalte sind von mir geschrieben und sorgfältig, aber nicht von Muttersprachlern geprüft. Am wichtigsten: die Beispielsätze und die Hinweise zur Grammatik.
+5. Für automatische Spracherkennung die App-Adresse in **Safari** öffnen (nicht vom Home-Bildschirm). Achtung: Safari hat einen eigenen Speicher, der Lernfortschritt dort ist getrennt. Übertragen geht über Einstellungen › Sichern und wiederherstellen.
+
+## 7. Kleinigkeiten
 
 - In der Web-App unter **Einstellungen → Watchlist** deine Aktien eintragen und „wichtig“ markieren. Für die TradingView-Widgets bei Bedarf das TradingView-Symbol ergänzen (z. B. `XETR:SAP`).
 - Unter **Einstellungen → Regeln** deine Regeln anlegen (z. B. Fußball, Elternabend, Verein).
