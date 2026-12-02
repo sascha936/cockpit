@@ -1,0 +1,391 @@
+{
+  "id": "e34",
+  "nr": 34,
+  "stufe": "B1",
+  "titel": "Redewendungen",
+  "beschreibung": "Typische Ausdrücke, die man im Alltag ständig hört.",
+  "eintraege": [
+    {
+      "id": "e34-nema-sanse",
+      "sr": "nema šanse",
+      "cyr": "нема шансе",
+      "de": "keine Chance|auf keinen Fall",
+      "aussprache": "nema schansse",
+      "bsp": {
+        "sr": "Da li ćeš stići? – Nema šanse.",
+        "cyr": "Да ли ћеш стићи? – Нема шансе.",
+        "de": "Schaffst du es? – Keine Chance."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-ajde",
+      "sr": "ajde",
+      "cyr": "ајде",
+      "de": "na komm|los",
+      "aussprache": "ajde",
+      "bsp": {
+        "sr": "Ajde, požuri!",
+        "cyr": "Ајде, пожури!",
+        "de": "Los, beeil dich!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Umgangssprachlich für hajde."
+    },
+    {
+      "id": "e34-bre",
+      "sr": "bre",
+      "cyr": "бре",
+      "de": "Mensch (Füllwort)",
+      "aussprache": "bre",
+      "bsp": {
+        "sr": "Ma daj, bre!",
+        "cyr": "Ма дај, бре!",
+        "de": "Ach komm schon, Mensch!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Sehr umgangssprachlich, verstärkt die Aussage. Nur unter Freunden.",
+      "needs_review": true
+    },
+    {
+      "id": "e34-ma-daj",
+      "sr": "ma daj!",
+      "cyr": "ма дај!",
+      "de": "ach komm!|ach was!",
+      "aussprache": "ma daj",
+      "bsp": {
+        "sr": "Ma daj, ne verujem ti!",
+        "cyr": "Ма дај, не верујем ти!",
+        "de": "Ach komm, das glaube ich dir nicht!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-nema-frke",
+      "sr": "nema frke",
+      "cyr": "нема фрке",
+      "de": "kein Stress|kein Problem",
+      "aussprache": "nema frke",
+      "bsp": {
+        "sr": "Kasnim malo. – Nema frke.",
+        "cyr": "Касним мало. – Нема фрке.",
+        "de": "Ich bin etwas spät dran. – Kein Stress."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e34-vazi",
+      "sr": "važi",
+      "cyr": "важи",
+      "de": "okay|abgemacht",
+      "aussprache": "wazhi",
+      "bsp": {
+        "sr": "Vidimo se u osam? – Važi.",
+        "cyr": "Видимо се у осам? – Важи.",
+        "de": "Sehen wir uns um acht? – Okay."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e34-bas-me-briga",
+      "sr": "baš me briga",
+      "cyr": "баш ме брига",
+      "de": "das ist mir völlig egal",
+      "aussprache": "basch me briga",
+      "bsp": {
+        "sr": "Šta će drugi da kažu? Baš me briga.",
+        "cyr": "Шта ће други да кажу? Баш ме брига.",
+        "de": "Was die anderen sagen? Das ist mir völlig egal."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-polako-ide",
+      "sr": "ide nekako",
+      "cyr": "иде некако",
+      "de": "es geht so|irgendwie geht es",
+      "aussprache": "ide nekako",
+      "bsp": {
+        "sr": "Kako ide posao? – Ide nekako.",
+        "cyr": "Како иде посао? – Иде некако.",
+        "de": "Wie läuft die Arbeit? – Es geht so."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-svaka-cast",
+      "sr": "svaka čast!",
+      "cyr": "свака част!",
+      "de": "Respekt!|alle Achtung!",
+      "aussprache": "sswaka tschasst",
+      "bsp": {
+        "sr": "Naučio si srpski za godinu dana? Svaka čast!",
+        "cyr": "Научио си српски за годину дана? Свака част!",
+        "de": "Du hast in einem Jahr Serbisch gelernt? Respekt!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-sve-pet",
+      "sr": "sve pet",
+      "cyr": "све пет",
+      "de": "alles bestens",
+      "aussprache": "sswe pet",
+      "bsp": {
+        "sr": "Kako je bilo? – Sve pet!",
+        "cyr": "Како је било? – Све пет!",
+        "de": "Wie war’s? – Alles bestens!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Fünf ist die beste Schulnote."
+    },
+    {
+      "id": "e34-gde-si",
+      "sr": "gde si, šta radiš?",
+      "cyr": "где си, шта радиш?",
+      "de": "wie geht’s, was machst du so?",
+      "aussprache": "gde ssi schta radisch",
+      "bsp": {
+        "sr": "Gde si, šta radiš? Dugo se nismo čuli.",
+        "cyr": "Где си, шта радиш? Дуго се нисмо чули.",
+        "de": "Wie geht’s, was machst du so? Wir haben lange nichts voneinander gehört."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Lockere Begrüßung, keine Frage nach dem Ort."
+    },
+    {
+      "id": "e34-pitaj-boga",
+      "sr": "pitaj Boga",
+      "cyr": "питај Бога",
+      "de": "weiß der Himmel",
+      "aussprache": "pitaj boga",
+      "bsp": {
+        "sr": "Gde je Marko? – Pitaj Boga.",
+        "cyr": "Где је Марко? – Питај Бога.",
+        "de": "Wo ist Marko? – Weiß der Himmel."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-ne-lupaj",
+      "sr": "ne lupaj",
+      "cyr": "не лупај",
+      "de": "red keinen Unsinn",
+      "aussprache": "ne lupaj",
+      "bsp": {
+        "sr": "Ne lupaj, to nije tačno.",
+        "cyr": "Не лупај, то није тачно.",
+        "de": "Red keinen Unsinn, das stimmt nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Umgangssprachlich, nur unter Freunden."
+    },
+    {
+      "id": "e34-ziv-bio",
+      "sr": "živ bio!",
+      "cyr": "жив био!",
+      "de": "danke! (wörtlich: mögest du leben)",
+      "aussprache": "zhiw bio",
+      "bsp": {
+        "sr": "Hvala ti, živ bio!",
+        "cyr": "Хвала ти, жив био!",
+        "de": "Vielen Dank dir!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Herzlicher Dank, auch: Gesundheit nach dem Niesen. Zu einer Frau: živa bila."
+    },
+    {
+      "id": "e34-na-zdravlje-hvala",
+      "sr": "na zdravlje",
+      "cyr": "на здравље",
+      "de": "gern geschehen (beim Bedanken fürs Essen)",
+      "aussprache": "na sdrawlje",
+      "bsp": {
+        "sr": "Hvala na ručku! – Na zdravlje!",
+        "cyr": "Хвала на ручку! – На здравље!",
+        "de": "Danke für das Mittagessen! – Gern geschehen!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e34-nema-na-cemu",
+      "sr": "nema na čemu",
+      "cyr": "нема на чему",
+      "de": "keine Ursache",
+      "aussprache": "nema na tschemu",
+      "bsp": {
+        "sr": "Hvala ti puno! – Nema na čemu.",
+        "cyr": "Хвала ти пуно! – Нема на чему.",
+        "de": "Vielen Dank! – Keine Ursache."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-kao-od-sale",
+      "sr": "kao od šale",
+      "cyr": "као од шале",
+      "de": "kinderleicht",
+      "aussprache": "kao od schale",
+      "bsp": {
+        "sr": "Ispit je prošao kao od šale.",
+        "cyr": "Испит је прошао као од шале.",
+        "de": "Die Prüfung war kinderleicht."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e34-pada-mi-na-pamet",
+      "sr": "ne pada mi na pamet",
+      "cyr": "не пада ми на памет",
+      "de": "das fällt mir nicht ein|kommt nicht infrage",
+      "aussprache": "ne pada mi na pamet",
+      "bsp": {
+        "sr": "Da radim vikendom? Ne pada mi na pamet!",
+        "cyr": "Да радим викендом? Не пада ми на памет!",
+        "de": "Am Wochenende arbeiten? Kommt nicht infrage!"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e34-vidi-ti-to",
+      "sr": "vidi ti to!",
+      "cyr": "види ти то!",
+      "de": "sieh mal einer an!",
+      "aussprache": "widi ti to",
+      "bsp": {
+        "sr": "Vidi ti to, novi auto!",
+        "cyr": "Види ти то, нови ауто!",
+        "de": "Sieh mal einer an, ein neues Auto!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e34-sve-u-svemu",
+      "sr": "sve u svemu",
+      "cyr": "све у свему",
+      "de": "alles in allem",
+      "aussprache": "sswe u sswemu",
+      "bsp": {
+        "sr": "Sve u svemu, bio je dobar dan.",
+        "cyr": "Све у свему, био је добар дан.",
+        "de": "Alles in allem war es ein guter Tag."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e34-l1",
+      "titel": "Locker reagieren",
+      "eintraege": [
+        "e34-ajde",
+        "e34-vazi",
+        "e34-ma-daj",
+        "e34-bre"
+      ]
+    },
+    {
+      "id": "e34-l2",
+      "titel": "Danke und bitte",
+      "eintraege": [
+        "e34-ziv-bio",
+        "e34-na-zdravlje-hvala",
+        "e34-nema-na-cemu",
+        "e34-svaka-cast"
+      ]
+    },
+    {
+      "id": "e34-l3",
+      "titel": "Wie läuft’s?",
+      "eintraege": [
+        "e34-gde-si",
+        "e34-polako-ide",
+        "e34-sve-pet",
+        "e34-sve-u-svemu"
+      ]
+    },
+    {
+      "id": "e34-l4",
+      "titel": "Ablehnen und abwinken",
+      "eintraege": [
+        "e34-nema-sanse",
+        "e34-nema-frke",
+        "e34-bas-me-briga",
+        "e34-pada-mi-na-pamet",
+        "e34-ne-lupaj"
+      ]
+    },
+    {
+      "id": "e34-l5",
+      "titel": "Staunen",
+      "eintraege": [
+        "e34-pitaj-boga",
+        "e34-kao-od-sale",
+        "e34-vidi-ti-to"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e34-d1",
+      "titel": "Unter Freunden",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Gde si, šta radiš? Dugo se nismo videli!",
+          "de": "Wie geht’s, was machst du so? Lange nicht gesehen!",
+          "cyr": "Где си, шта радиш? Дуго се нисмо видели!"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ide nekako, puno posla. A ti?",
+          "de": "Es geht so, viel Arbeit. Und du?",
+          "falsch": [
+            "Ide nekako, pitaj Boga juče.",
+            "Nema na čemu, a ti?"
+          ],
+          "cyr": "Иде некако, пуно посла. А ти?"
+        },
+        {
+          "wer": "a",
+          "sr": "Sve pet! Ajde na kafu sutra?",
+          "de": "Alles bestens! Kaffee morgen?",
+          "cyr": "Све пет! Ајде на кафу сутра?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Važi, u šest kod tebe.",
+          "de": "Abgemacht, um sechs bei dir.",
+          "falsch": [
+            "Važi, ne lupaj.",
+            "Nema šanse, živ bio."
+          ],
+          "cyr": "Важи, у шест код тебе."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "id": "e29",
+  "nr": 29,
+  "stufe": "B1",
+  "titel": "Probleme lösen",
+  "beschreibung": "Reklamieren, sich beschweren, um Hilfe bitten.",
+  "eintraege": [
+    {
+      "id": "e29-imam-problem",
+      "sr": "imam jedan problem",
+      "cyr": "имам један проблем",
+      "de": "ich habe ein Problem",
+      "aussprache": "imam jedan problem",
+      "bsp": {
+        "sr": "Izvinite, imam jedan problem sa sobom.",
+        "cyr": "Извините, имам један проблем са собом.",
+        "de": "Entschuldigung, ich habe ein Problem mit dem Zimmer."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-ne-radi",
+      "sr": "… ne radi",
+      "cyr": "… не ради",
+      "de": "… funktioniert nicht",
+      "aussprache": "ne radi",
+      "bsp": {
+        "sr": "Klima u sobi ne radi.",
+        "cyr": "Клима у соби не ради.",
+        "de": "Die Klimaanlage im Zimmer funktioniert nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-reklamacija",
+      "sr": "reklamacija",
+      "cyr": "рекламација",
+      "de": "Reklamation",
+      "aussprache": "reklamazija",
+      "bsp": {
+        "sr": "Želim da podnesem reklamaciju.",
+        "cyr": "Желим да поднесем рекламацију.",
+        "de": "Ich möchte eine Reklamation einreichen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e29-vratim",
+      "sr": "mogu li da vratim…?",
+      "cyr": "могу ли да вратим…?",
+      "de": "kann ich … zurückgeben?",
+      "aussprache": "mogu li da wratim",
+      "bsp": {
+        "sr": "Mogu li da vratim ove cipele? Male su mi.",
+        "cyr": "Могу ли да вратим ове ципеле? Мале су ми.",
+        "de": "Kann ich diese Schuhe zurückgeben? Sie sind mir zu klein."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-zamena",
+      "sr": "zamena",
+      "cyr": "замена",
+      "de": "Umtausch|Ersatz",
+      "aussprache": "samena",
+      "bsp": {
+        "sr": "Može zamena za veći broj?",
+        "cyr": "Може замена за већи број?",
+        "de": "Geht ein Umtausch in eine größere Größe?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e29-novac-nazad",
+      "sr": "da mi vratite novac",
+      "cyr": "да ми вратите новац",
+      "de": "mir das Geld zurückgeben",
+      "aussprache": "da mi wratite nowaz",
+      "bsp": {
+        "sr": "Možete li da mi vratite novac?",
+        "cyr": "Можете ли да ми вратите новац?",
+        "de": "Können Sie mir das Geld zurückgeben?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-nisam-zadovoljan",
+      "sr": "nisam zadovoljan",
+      "cyr": "нисам задовољан",
+      "de": "ich bin nicht zufrieden",
+      "aussprache": "nissam sadowoljan",
+      "bsp": {
+        "sr": "Nisam zadovoljan uslugom.",
+        "cyr": "Нисам задовољан услугом.",
+        "de": "Ich bin mit dem Service nicht zufrieden."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: nisam zadovoljna."
+    },
+    {
+      "id": "e29-greska",
+      "sr": "došlo je do greške",
+      "cyr": "дошло је до грешке",
+      "de": "es ist ein Fehler passiert",
+      "aussprache": "doschlo je do greschke",
+      "bsp": {
+        "sr": "Mislim da je došlo do greške u računu.",
+        "cyr": "Мислим да је дошло до грешке у рачуну.",
+        "de": "Ich glaube, in der Rechnung ist ein Fehler."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-naplatili",
+      "sr": "naplatili ste mi…",
+      "cyr": "наплатили сте ми…",
+      "de": "Sie haben mir … berechnet",
+      "aussprache": "naplatili sste mi",
+      "bsp": {
+        "sr": "Naplatili ste mi dve kafe, a pio sam jednu.",
+        "cyr": "Наплатили сте ми две кафе, а пио сам једну.",
+        "de": "Sie haben mir zwei Kaffee berechnet, ich hatte aber nur einen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-ko-je-zaduzen",
+      "sr": "ko je zadužen za to?",
+      "cyr": "ко је задужен за то?",
+      "de": "wer ist dafür zuständig?",
+      "aussprache": "ko je saduzhen sa to",
+      "bsp": {
+        "sr": "Izvinite, ko je zadužen za to?",
+        "cyr": "Извините, ко је задужен за то?",
+        "de": "Entschuldigung, wer ist dafür zuständig?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-sef-smene",
+      "sr": "mogu li da razgovaram sa šefom?",
+      "cyr": "могу ли да разговарам са шефом?",
+      "de": "kann ich mit dem Vorgesetzten sprechen?",
+      "aussprache": "mogu li da rasgowaram ssa schefom",
+      "bsp": {
+        "sr": "Mogu li da razgovaram sa šefom smene?",
+        "cyr": "Могу ли да разговарам са шефом смене?",
+        "de": "Kann ich mit dem Schichtleiter sprechen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-hitno",
+      "sr": "hitno je",
+      "cyr": "хитно је",
+      "de": "es ist dringend",
+      "aussprache": "chitno je",
+      "bsp": {
+        "sr": "Molim vas, hitno je.",
+        "cyr": "Молим вас, хитно је.",
+        "de": "Bitte, es ist dringend."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-popraviti",
+      "sr": "možete li to da popravite?",
+      "cyr": "можете ли то да поправите?",
+      "de": "können Sie das reparieren?",
+      "aussprache": "mozhete li to da poprawite",
+      "bsp": {
+        "sr": "Telefon mi je pao. Možete li to da popravite?",
+        "cyr": "Телефон ми је пао. Можете ли то да поправите?",
+        "de": "Mein Handy ist runtergefallen. Können Sie das reparieren?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e29-majstor",
+      "sr": "majstor",
+      "cyr": "мајстор",
+      "de": "Handwerker",
+      "aussprache": "majsstor",
+      "bsp": {
+        "sr": "Majstor dolazi u utorak.",
+        "cyr": "Мајстор долази у уторак.",
+        "de": "Der Handwerker kommt am Dienstag."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Hammer"
+    },
+    {
+      "id": "e29-curi",
+      "sr": "curi voda",
+      "cyr": "цури вода",
+      "de": "es tropft Wasser|es ist undicht",
+      "aussprache": "zuri woda",
+      "bsp": {
+        "sr": "U kupatilu curi voda.",
+        "cyr": "У купатилу цури вода.",
+        "de": "Im Bad tropft Wasser."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-nema-struje",
+      "sr": "nema struje",
+      "cyr": "нема струје",
+      "de": "es gibt keinen Strom",
+      "aussprache": "nema sstruje",
+      "bsp": {
+        "sr": "Nema struje u celoj zgradi.",
+        "cyr": "Нема струје у целој згради.",
+        "de": "Im ganzen Gebäude gibt es keinen Strom."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Plug"
+    },
+    {
+      "id": "e29-snaci",
+      "sr": "snaći ću se",
+      "cyr": "снаћи ћу се",
+      "de": "ich komme zurecht",
+      "aussprache": "ssnatji tju sse",
+      "bsp": {
+        "sr": "Ne brini, snaći ću se.",
+        "cyr": "Не брини, снаћи ћу се.",
+        "de": "Keine Sorge, ich komme zurecht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-resili",
+      "sr": "rešili smo problem",
+      "cyr": "решили смо проблем",
+      "de": "wir haben das Problem gelöst",
+      "aussprache": "reschili ssmo problem",
+      "bsp": {
+        "sr": "Na kraju smo rešili problem.",
+        "cyr": "На крају смо решили проблем.",
+        "de": "Am Ende haben wir das Problem gelöst."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-strpljenje",
+      "sr": "hvala na strpljenju",
+      "cyr": "хвала на стрпљењу",
+      "de": "danke für Ihre Geduld",
+      "aussprache": "chwala na sstrpljenju",
+      "bsp": {
+        "sr": "Hvala na strpljenju i razumevanju.",
+        "cyr": "Хвала на стрпљењу и разумевању.",
+        "de": "Danke für Ihre Geduld und Ihr Verständnis."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e29-nije-vasa-greska",
+      "sr": "nije vaša greška",
+      "cyr": "није ваша грешка",
+      "de": "es ist nicht Ihr Fehler",
+      "aussprache": "nije wascha greschka",
+      "bsp": {
+        "sr": "Znam da nije vaša greška, ali…",
+        "cyr": "Знам да није ваша грешка, али…",
+        "de": "Ich weiß, dass es nicht Ihr Fehler ist, aber …"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e29-l1",
+      "titel": "Problem melden",
+      "eintraege": [
+        "e29-imam-problem",
+        "e29-ne-radi",
+        "e29-hitno",
+        "e29-ko-je-zaduzen"
+      ]
+    },
+    {
+      "id": "e29-l2",
+      "titel": "Reklamieren",
+      "eintraege": [
+        "e29-reklamacija",
+        "e29-vratim",
+        "e29-zamena",
+        "e29-novac-nazad"
+      ]
+    },
+    {
+      "id": "e29-l3",
+      "titel": "Freundlich beschweren",
+      "eintraege": [
+        "e29-nisam-zadovoljan",
+        "e29-greska",
+        "e29-naplatili",
+        "e29-sef-smene",
+        "e29-nije-vasa-greska"
+      ]
+    },
+    {
+      "id": "e29-l4",
+      "titel": "Reparaturen",
+      "eintraege": [
+        "e29-popraviti",
+        "e29-majstor",
+        "e29-curi",
+        "e29-nema-struje"
+      ]
+    },
+    {
+      "id": "e29-l5",
+      "titel": "Lösungen",
+      "eintraege": [
+        "e29-snaci",
+        "e29-resili",
+        "e29-strpljenje"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e29-d1",
+      "titel": "Falsche Rechnung",
+      "zeilen": [
+        {
+          "wer": "ich",
+          "sr": "Izvinite, mislim da je došlo do greške. Naplatili ste mi tri piva, a imali smo dva.",
+          "de": "Entschuldigung, ich glaube, da ist ein Fehler. Sie haben drei Bier berechnet, wir hatten aber zwei.",
+          "falsch": [
+            "Izvinite, naplatili ste mi majstora.",
+            "Curi mi pivo, hitno je."
+          ],
+          "cyr": "Извините, мислим да је дошло до грешке. Наплатили сте ми три пива, а имали смо два."
+        },
+        {
+          "wer": "a",
+          "sr": "Izvinite, odmah ću proveriti.",
+          "de": "Entschuldigung, ich prüfe das sofort.",
+          "cyr": "Извините, одмах ћу проверити."
+        },
+        {
+          "wer": "a",
+          "sr": "Imate pravo, ispravio sam račun.",
+          "de": "Sie haben recht, ich habe die Rechnung korrigiert.",
+          "cyr": "Имате право, исправио сам рачун."
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala, nema problema. Znam da nije vaša greška.",
+          "de": "Danke, kein Problem. Ich weiß, dass es nicht Ihr Fehler ist.",
+          "falsch": [
+            "Hvala, nemam struje.",
+            "Nisam zadovoljan, snaći ću se juče."
+          ],
+          "cyr": "Хвала, нема проблема. Знам да није ваша грешка."
+        }
+      ]
+    }
+  ]
+}

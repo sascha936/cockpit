@@ -1,0 +1,391 @@
+{
+  "id": "e18",
+  "nr": 18,
+  "stufe": "A2",
+  "titel": "Feste und Bräuche",
+  "beschreibung": "Slava, Weihnachten, Hochzeit, Geburtstag.",
+  "eintraege": [
+    {
+      "id": "e18-slava",
+      "sr": "slava",
+      "cyr": "слава",
+      "de": "Slava (Familienfeiertag)",
+      "aussprache": "sslawa",
+      "bsp": {
+        "sr": "Koja je vaša slava?",
+        "cyr": "Која је ваша слава?",
+        "de": "Welche Slava feiert ihr?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Fest des Schutzheiligen der Familie, wird über Generationen weitergegeben."
+    },
+    {
+      "id": "e18-slavimo",
+      "sr": "slavimo…",
+      "cyr": "славимо…",
+      "de": "wir feiern …",
+      "aussprache": "sslawimo",
+      "bsp": {
+        "sr": "Slavimo Svetog Nikolu.",
+        "cyr": "Славимо Светог Николу.",
+        "de": "Wir feiern den heiligen Nikolaus als Slava."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e18-bozic",
+      "sr": "Božić",
+      "cyr": "Божић",
+      "de": "Weihnachten",
+      "aussprache": "bozhitj",
+      "bsp": {
+        "sr": "Božić slavimo sedmog januara.",
+        "cyr": "Божић славимо седмог јануара.",
+        "de": "Weihnachten feiern wir am siebten Januar."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Gift"
+    },
+    {
+      "id": "e18-hristos-rodi",
+      "sr": "Hristos se rodi!",
+      "cyr": "Христос се роди!",
+      "de": "Christus ist geboren! (Weihnachtsgruß)",
+      "aussprache": "chrisstoss sse rodi",
+      "bsp": {
+        "sr": "Hristos se rodi! – Vaistinu se rodi!",
+        "cyr": "Христос се роди! – Ваистину се роди!",
+        "de": "Christus ist geboren! – Er ist wahrhaftig geboren!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Antwort: Vaistinu se rodi!"
+    },
+    {
+      "id": "e18-uskrs",
+      "sr": "Uskrs",
+      "cyr": "Ускрс",
+      "de": "Ostern",
+      "aussprache": "usskrss",
+      "bsp": {
+        "sr": "Za Uskrs farbamo jaja.",
+        "cyr": "За Ускрс фарбамо јаја.",
+        "de": "Zu Ostern färben wir Eier."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Egg"
+    },
+    {
+      "id": "e18-nova-godina",
+      "sr": "Srećna Nova godina!",
+      "cyr": "Срећна Нова година!",
+      "de": "frohes neues Jahr!",
+      "aussprache": "ssretjna nowa godina",
+      "bsp": {
+        "sr": "Srećna Nova godina svima!",
+        "cyr": "Срећна Нова година свима!",
+        "de": "Allen ein frohes neues Jahr!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e18-jelka",
+      "sr": "jelka",
+      "cyr": "јелка",
+      "de": "Weihnachtsbaum|Neujahrsbaum",
+      "aussprache": "jelka",
+      "bsp": {
+        "sr": "Ukrašavamo jelku za Novu godinu.",
+        "cyr": "Украшавамо јелку за Нову годину.",
+        "de": "Wir schmücken den Baum zum Neujahr."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "In Serbien steht der geschmückte Baum vor allem zu Neujahr."
+    },
+    {
+      "id": "e18-vatromet",
+      "sr": "vatromet",
+      "cyr": "ватромет",
+      "de": "Feuerwerk",
+      "aussprache": "watromet",
+      "bsp": {
+        "sr": "Gledali smo vatromet na trgu.",
+        "cyr": "Гледали смо ватромет на тргу.",
+        "de": "Wir haben auf dem Platz das Feuerwerk angeschaut."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e18-rodjendan",
+      "sr": "rođendan",
+      "cyr": "рођендан",
+      "de": "Geburtstag",
+      "aussprache": "rodjendan",
+      "bsp": {
+        "sr": "Kada ti je rođendan?",
+        "cyr": "Када ти је рођендан?",
+        "de": "Wann hast du Geburtstag?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Cake"
+    },
+    {
+      "id": "e18-poklon",
+      "sr": "poklon",
+      "cyr": "поклон",
+      "de": "Geschenk",
+      "aussprache": "poklon",
+      "bsp": {
+        "sr": "Doneo sam ti mali poklon.",
+        "cyr": "Донео сам ти мали поклон.",
+        "de": "Ich habe dir ein kleines Geschenk mitgebracht."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Gift"
+    },
+    {
+      "id": "e18-torta",
+      "sr": "torta",
+      "cyr": "торта",
+      "de": "Torte",
+      "aussprache": "torta",
+      "bsp": {
+        "sr": "Torta je domaća.",
+        "cyr": "Торта је домаћа.",
+        "de": "Die Torte ist selbstgemacht."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Cake"
+    },
+    {
+      "id": "e18-zurka",
+      "sr": "žurka",
+      "cyr": "журка",
+      "de": "Party",
+      "aussprache": "zhurka",
+      "bsp": {
+        "sr": "Pravim žurku u subotu.",
+        "cyr": "Правим журку у суботу.",
+        "de": "Am Samstag mache ich eine Party."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "PartyPopper"
+    },
+    {
+      "id": "e18-pozivam",
+      "sr": "pozivam te na…",
+      "cyr": "позивам те на…",
+      "de": "ich lade dich ein zu …",
+      "aussprache": "posiwam te na",
+      "bsp": {
+        "sr": "Pozivam te na rođendan.",
+        "cyr": "Позивам те на рођендан.",
+        "de": "Ich lade dich zu meinem Geburtstag ein."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e18-svadba",
+      "sr": "svadba",
+      "cyr": "свадба",
+      "de": "Hochzeit (Feier)",
+      "aussprache": "sswadba",
+      "bsp": {
+        "sr": "Idemo na svadbu u junu.",
+        "cyr": "Идемо на свадбу у јуну.",
+        "de": "Im Juni gehen wir auf eine Hochzeit."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e18-kum",
+      "sr": "kum",
+      "cyr": "кум",
+      "de": "Trauzeuge|Taufpate",
+      "aussprache": "kum",
+      "bsp": {
+        "sr": "Marko je moj kum.",
+        "cyr": "Марко је мој кум.",
+        "de": "Marko ist mein Trauzeuge."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich: kuma. Eine sehr enge, lebenslange Beziehung."
+    },
+    {
+      "id": "e18-nazdravimo",
+      "sr": "hajde da nazdravimo!",
+      "cyr": "хајде да наздравимо!",
+      "de": "lasst uns anstoßen!",
+      "aussprache": "chajde da nasdrawimo",
+      "bsp": {
+        "sr": "Hajde da nazdravimo za mladence!",
+        "cyr": "Хајде да наздравимо за младенце!",
+        "de": "Lasst uns auf das Brautpaar anstoßen!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e18-puno-srece",
+      "sr": "puno sreće i zdravlja!",
+      "cyr": "пуно среће и здравља!",
+      "de": "viel Glück und Gesundheit!",
+      "aussprache": "puno ssretje i sdrawlja",
+      "bsp": {
+        "sr": "Sve najbolje, puno sreće i zdravlja!",
+        "cyr": "Све најбоље, пуно среће и здравља!",
+        "de": "Alles Gute, viel Glück und Gesundheit!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e18-sarma",
+      "sr": "sarma",
+      "cyr": "сарма",
+      "de": "Sarma (Kohlrouladen)",
+      "aussprache": "ssarma",
+      "bsp": {
+        "sr": "Za Božić mama pravi sarmu.",
+        "cyr": "За Божић мама прави сарму.",
+        "de": "Zu Weihnachten macht Mama Sarma."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e18-pecenje",
+      "sr": "pečenje",
+      "cyr": "печење",
+      "de": "Braten",
+      "aussprache": "petschenje",
+      "bsp": {
+        "sr": "Na slavi uvek ima pečenja.",
+        "cyr": "На слави увек има печења.",
+        "de": "Bei der Slava gibt es immer Braten."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e18-kolac",
+      "sr": "kolač",
+      "cyr": "колач",
+      "de": "Kuchen|Gebäck",
+      "aussprache": "kolatsch",
+      "bsp": {
+        "sr": "Probaj ovaj kolač, baka ga je pravila.",
+        "cyr": "Пробај овај колач, бака га је правила.",
+        "de": "Probier diesen Kuchen, Oma hat ihn gemacht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e18-l1",
+      "titel": "Slava",
+      "eintraege": [
+        "e18-slava",
+        "e18-slavimo",
+        "e18-pecenje",
+        "e18-kolac"
+      ]
+    },
+    {
+      "id": "e18-l2",
+      "titel": "Weihnachten und Ostern",
+      "eintraege": [
+        "e18-bozic",
+        "e18-hristos-rodi",
+        "e18-uskrs",
+        "e18-sarma"
+      ]
+    },
+    {
+      "id": "e18-l3",
+      "titel": "Neujahr",
+      "eintraege": [
+        "e18-nova-godina",
+        "e18-jelka",
+        "e18-vatromet"
+      ]
+    },
+    {
+      "id": "e18-l4",
+      "titel": "Geburtstag",
+      "eintraege": [
+        "e18-rodjendan",
+        "e18-poklon",
+        "e18-torta",
+        "e18-zurka",
+        "e18-pozivam"
+      ]
+    },
+    {
+      "id": "e18-l5",
+      "titel": "Hochzeit",
+      "eintraege": [
+        "e18-svadba",
+        "e18-kum",
+        "e18-nazdravimo",
+        "e18-puno-srece"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e18-d1",
+      "titel": "Zur Slava eingeladen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dođi kod nas na slavu u subotu!",
+          "de": "Komm am Samstag zu unserer Slava!",
+          "cyr": "Дођи код нас на славу у суботу!"
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala na pozivu, rado ću doći. Koja je vaša slava?",
+          "de": "Danke für die Einladung, ich komme gern. Welche Slava feiert ihr?",
+          "falsch": [
+            "Hvala, ja sam slava.",
+            "Srećna Nova godina, subota!"
+          ],
+          "cyr": "Хвала на позиву, радо ћу доћи. Која је ваша слава?"
+        },
+        {
+          "wer": "a",
+          "sr": "Sveti Nikola.",
+          "de": "Der heilige Nikolaus.",
+          "cyr": "Свети Никола."
+        },
+        {
+          "wer": "ich",
+          "sr": "Srećna slava unapred!",
+          "de": "Schon mal frohe Slava!",
+          "falsch": [
+            "Hristos se rodi, Nikola!",
+            "Nazdravlje, unapred."
+          ],
+          "cyr": "Срећна слава унапред!"
+        }
+      ]
+    }
+  ]
+}

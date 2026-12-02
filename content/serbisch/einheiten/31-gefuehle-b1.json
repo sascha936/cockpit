@@ -1,0 +1,387 @@
+{
+  "id": "e31",
+  "nr": 31,
+  "stufe": "B1",
+  "titel": "Gefühle ausdrücken",
+  "beschreibung": "Gefühle genauer beschreiben, trösten, ermutigen.",
+  "eintraege": [
+    {
+      "id": "e31-nervira-me",
+      "sr": "nervira me…",
+      "cyr": "нервира ме…",
+      "de": "… nervt mich",
+      "aussprache": "nerwira me",
+      "bsp": {
+        "sr": "Nervira me kad neko kasni.",
+        "cyr": "Нервира ме кад неко касни.",
+        "de": "Es nervt mich, wenn jemand zu spät kommt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-smeta-mi",
+      "sr": "smeta mi…",
+      "cyr": "смета ми…",
+      "de": "… stört mich",
+      "aussprache": "ssmeta mi",
+      "bsp": {
+        "sr": "Smeta mi buka sa ulice.",
+        "cyr": "Смета ми бука са улице.",
+        "de": "Mich stört der Lärm von der Straße."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-plasim-se",
+      "sr": "plašim se…",
+      "cyr": "плашим се…",
+      "de": "ich habe Angst vor …",
+      "aussprache": "plaschim sse",
+      "bsp": {
+        "sr": "Plašim se letenja.",
+        "cyr": "Плашим се летења.",
+        "de": "Ich habe Flugangst."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "plašiti se + Genitiv."
+    },
+    {
+      "id": "e31-ponosan",
+      "sr": "ponosan sam na…",
+      "cyr": "поносан сам на…",
+      "de": "ich bin stolz auf …",
+      "aussprache": "ponossan ssam na",
+      "bsp": {
+        "sr": "Ponosan sam na tebe.",
+        "cyr": "Поносан сам на тебе.",
+        "de": "Ich bin stolz auf dich."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: ponosna sam."
+    },
+    {
+      "id": "e31-razocaran",
+      "sr": "razočaran sam",
+      "cyr": "разочаран сам",
+      "de": "ich bin enttäuscht",
+      "aussprache": "rasotscharan ssam",
+      "bsp": {
+        "sr": "Malo sam razočaran rezultatom.",
+        "cyr": "Мало сам разочаран резултатом.",
+        "de": "Ich bin vom Ergebnis etwas enttäuscht."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: razočarana sam."
+    },
+    {
+      "id": "e31-iznenadjen",
+      "sr": "iznenađen sam",
+      "cyr": "изненађен сам",
+      "de": "ich bin überrascht",
+      "aussprache": "isnenadjen ssam",
+      "bsp": {
+        "sr": "Baš sam iznenađen, nisam to očekivao.",
+        "cyr": "Баш сам изненађен, нисам то очекивао.",
+        "de": "Ich bin echt überrascht, das hatte ich nicht erwartet."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: iznenađena sam."
+    },
+    {
+      "id": "e31-opusten",
+      "sr": "opušten sam",
+      "cyr": "опуштен сам",
+      "de": "ich bin entspannt",
+      "aussprache": "opuschten ssam",
+      "bsp": {
+        "sr": "Na odmoru sam potpuno opušten.",
+        "cyr": "На одмору сам потпуно опуштен.",
+        "de": "Im Urlaub bin ich völlig entspannt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: opuštena sam."
+    },
+    {
+      "id": "e31-pod-stresom",
+      "sr": "pod stresom sam",
+      "cyr": "под стресом сам",
+      "de": "ich stehe unter Stress",
+      "aussprache": "pod sstressom ssam",
+      "bsp": {
+        "sr": "Ovih dana sam pod stresom zbog posla.",
+        "cyr": "Ових дана сам под стресом због посла.",
+        "de": "Zurzeit stehe ich wegen der Arbeit unter Stress."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-usamljen",
+      "sr": "osećam se usamljeno",
+      "cyr": "осећам се усамљено",
+      "de": "ich fühle mich einsam",
+      "aussprache": "ossetjam sse ussamljeno",
+      "bsp": {
+        "sr": "Ponekad se osećam usamljeno u novom gradu.",
+        "cyr": "Понекад се осећам усамљено у новом граду.",
+        "de": "Manchmal fühle ich mich in der neuen Stadt einsam."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-drago-mi-sto",
+      "sr": "drago mi je što…",
+      "cyr": "драго ми је што…",
+      "de": "ich freue mich, dass …",
+      "aussprache": "drago mi je schto",
+      "bsp": {
+        "sr": "Drago mi je što si ovde.",
+        "cyr": "Драго ми је што си овде.",
+        "de": "Ich freue mich, dass du hier bist."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-zao-mi-sto",
+      "sr": "žao mi je što…",
+      "cyr": "жао ми је што…",
+      "de": "es tut mir leid, dass …",
+      "aussprache": "zhao mi je schto",
+      "bsp": {
+        "sr": "Žao mi je što nisam mogao da dođem.",
+        "cyr": "Жао ми је што нисам могао да дођем.",
+        "de": "Es tut mir leid, dass ich nicht kommen konnte."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-razumem-kako",
+      "sr": "razumem kako se osećaš",
+      "cyr": "разумем како се осећаш",
+      "de": "ich verstehe, wie du dich fühlst",
+      "aussprache": "rasumem kako sse ossetjasch",
+      "bsp": {
+        "sr": "Razumem kako se osećaš, i meni se to desilo.",
+        "cyr": "Разумем како се осећаш, и мени се то десило.",
+        "de": "Ich verstehe, wie du dich fühlst, das ist mir auch passiert."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e31-bice-bolje",
+      "sr": "biće bolje",
+      "cyr": "биће боље",
+      "de": "es wird besser",
+      "aussprache": "bitje bolje",
+      "bsp": {
+        "sr": "Ne brini, biće bolje.",
+        "cyr": "Не брини, биће боље.",
+        "de": "Keine Sorge, es wird besser."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-tu-sam",
+      "sr": "tu sam ako ti treba nešto",
+      "cyr": "ту сам ако ти треба нешто",
+      "de": "ich bin da, wenn du etwas brauchst",
+      "aussprache": "tu ssam ako ti treba neschto",
+      "bsp": {
+        "sr": "Zovi me, tu sam ako ti treba nešto.",
+        "cyr": "Зови ме, ту сам ако ти треба нешто.",
+        "de": "Ruf mich an, ich bin da, wenn du etwas brauchst."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e31-samo-napred",
+      "sr": "samo napred!",
+      "cyr": "само напред!",
+      "de": "nur zu!",
+      "aussprache": "ssamo napred",
+      "bsp": {
+        "sr": "Hoćeš da probaš? Samo napred!",
+        "cyr": "Хоћеш да пробаш? Само напред!",
+        "de": "Willst du es versuchen? Nur zu!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-mozes-ti-to",
+      "sr": "možeš ti to!",
+      "cyr": "можеш ти то!",
+      "de": "du schaffst das!",
+      "aussprache": "mozhesch ti to",
+      "bsp": {
+        "sr": "Ne odustaj, možeš ti to!",
+        "cyr": "Не одустај, можеш ти то!",
+        "de": "Gib nicht auf, du schaffst das!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-odusta",
+      "sr": "ne odustaj",
+      "cyr": "не одустај",
+      "de": "gib nicht auf",
+      "aussprache": "ne odusstaj",
+      "bsp": {
+        "sr": "Teško je, ali ne odustaj.",
+        "cyr": "Тешко је, али не одустај.",
+        "de": "Es ist schwer, aber gib nicht auf."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-olaksanje",
+      "sr": "kakvo olakšanje!",
+      "cyr": "какво олакшање!",
+      "de": "was für eine Erleichterung!",
+      "aussprache": "kakwo olakschanje",
+      "bsp": {
+        "sr": "Položio sam ispit, kakvo olakšanje!",
+        "cyr": "Положио сам испит, какво олакшање!",
+        "de": "Ich habe die Prüfung bestanden, was für eine Erleichterung!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-sreca-sto",
+      "sr": "sreća što…",
+      "cyr": "срећа што…",
+      "de": "zum Glück …",
+      "aussprache": "ssretja schto",
+      "bsp": {
+        "sr": "Sreća što si poneo kišobran.",
+        "cyr": "Срећа што си понео кишобран.",
+        "de": "Zum Glück hast du einen Schirm mitgenommen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e31-svejedno-mi-nije",
+      "sr": "nije mi svejedno",
+      "cyr": "није ми свеједно",
+      "de": "es ist mir nicht egal|ich bin beunruhigt",
+      "aussprache": "nije mi sswejedno",
+      "bsp": {
+        "sr": "Nije mi svejedno kad voziš noću.",
+        "cyr": "Није ми свеједно кад возиш ноћу.",
+        "de": "Mir ist nicht wohl, wenn du nachts fährst."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e31-l1",
+      "titel": "Ärger",
+      "eintraege": [
+        "e31-nervira-me",
+        "e31-smeta-mi",
+        "e31-razocaran",
+        "e31-pod-stresom"
+      ]
+    },
+    {
+      "id": "e31-l2",
+      "titel": "Gefühle benennen",
+      "eintraege": [
+        "e31-plasim-se",
+        "e31-ponosan",
+        "e31-iznenadjen",
+        "e31-opusten",
+        "e31-usamljen"
+      ]
+    },
+    {
+      "id": "e31-l3",
+      "titel": "Freude und Bedauern",
+      "eintraege": [
+        "e31-drago-mi-sto",
+        "e31-zao-mi-sto",
+        "e31-olaksanje",
+        "e31-sreca-sto"
+      ]
+    },
+    {
+      "id": "e31-l4",
+      "titel": "Trösten",
+      "eintraege": [
+        "e31-razumem-kako",
+        "e31-bice-bolje",
+        "e31-tu-sam",
+        "e31-svejedno-mi-nije"
+      ]
+    },
+    {
+      "id": "e31-l5",
+      "titel": "Ermutigen",
+      "eintraege": [
+        "e31-samo-napred",
+        "e31-mozes-ti-to",
+        "e31-odusta"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e31-d1",
+      "titel": "Trösten",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Nisam dobila posao. Baš sam razočarana.",
+          "de": "Ich habe die Stelle nicht bekommen. Ich bin echt enttäuscht.",
+          "cyr": "Нисам добила посао. Баш сам разочарана."
+        },
+        {
+          "wer": "ich",
+          "sr": "Žao mi je. Razumem kako se osećaš.",
+          "de": "Das tut mir leid. Ich verstehe, wie du dich fühlst.",
+          "falsch": [
+            "Žao mi je, ponosan sam na posao.",
+            "Samo napred, kakvo olakšanje!"
+          ],
+          "cyr": "Жао ми је. Разумем како се осећаш."
+        },
+        {
+          "wer": "a",
+          "sr": "Mislila sam da ću ga sigurno dobiti.",
+          "de": "Ich dachte, ich bekomme sie sicher.",
+          "cyr": "Мислила сам да ћу га сигурно добити."
+        },
+        {
+          "wer": "ich",
+          "sr": "Biće bolje, videćeš. Ne odustaj, možeš ti to!",
+          "de": "Es wird besser, du wirst sehen. Gib nicht auf, du schaffst das!",
+          "falsch": [
+            "Biće bolje juče, nervira me.",
+            "Plašim se tebe, sreća što si tu."
+          ],
+          "cyr": "Биће боље, видећеш. Не одустај, можеш ти то!"
+        }
+      ]
+    }
+  ]
+}

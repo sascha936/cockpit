@@ -1,0 +1,385 @@
+{
+  "id": "e35",
+  "nr": 35,
+  "stufe": "B1",
+  "titel": "Höflich und direkt",
+  "beschreibung": "Bitten, ablehnen, Komplimente, Gastgeberrolle.",
+  "eintraege": [
+    {
+      "id": "e35-da-li-biste",
+      "sr": "da li biste mogli…?",
+      "cyr": "да ли бисте могли…?",
+      "de": "könnten Sie …?",
+      "aussprache": "da li bisste mogli",
+      "bsp": {
+        "sr": "Da li biste mogli malo da se pomerite?",
+        "cyr": "Да ли бисте могли мало да се померите?",
+        "de": "Könnten Sie ein wenig zur Seite rücken?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-bilo-bi-ljubazno",
+      "sr": "bilo bi lepo od vas da…",
+      "cyr": "било би лепо од вас да…",
+      "de": "es wäre nett von Ihnen, wenn …",
+      "aussprache": "bilo bi lepo od wass da",
+      "bsp": {
+        "sr": "Bilo bi lepo od vas da me pozovete.",
+        "cyr": "Било би лепо од вас да ме позовете.",
+        "de": "Es wäre nett, wenn Sie mich anrufen würden."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e35-ne-smeta",
+      "sr": "da li vam smeta ako…?",
+      "cyr": "да ли вам смета ако…?",
+      "de": "stört es Sie, wenn …?",
+      "aussprache": "da li wam ssmeta ako",
+      "bsp": {
+        "sr": "Da li vam smeta ako otvorim prozor?",
+        "cyr": "Да ли вам смета ако отворим прозор?",
+        "de": "Stört es Sie, wenn ich das Fenster öffne?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-slobodno",
+      "sr": "slobodno",
+      "cyr": "слободно",
+      "de": "gern|nur zu",
+      "aussprache": "sslobodno",
+      "bsp": {
+        "sr": "Mogu li da sednem? – Slobodno.",
+        "cyr": "Могу ли да седнем? – Слободно.",
+        "de": "Darf ich mich setzen? – Gern."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e35-hvala-ne-mogu",
+      "sr": "hvala, ali ne mogu",
+      "cyr": "хвала, али не могу",
+      "de": "danke, aber ich kann nicht",
+      "aussprache": "chwala ali ne mogu",
+      "bsp": {
+        "sr": "Hvala na pozivu, ali ne mogu ove subote.",
+        "cyr": "Хвала на позиву, али не могу ове суботе.",
+        "de": "Danke für die Einladung, aber diesen Samstag kann ich nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-drugi-put",
+      "sr": "može drugi put?",
+      "cyr": "може други пут?",
+      "de": "geht es ein anderes Mal?",
+      "aussprache": "mozhe drugi put",
+      "bsp": {
+        "sr": "Danas ne stižem. Može drugi put?",
+        "cyr": "Данас не стижем. Може други пут?",
+        "de": "Heute schaffe ich es nicht. Geht es ein anderes Mal?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-ne-hvala-sit",
+      "sr": "ne, hvala, stvarno sam sit",
+      "cyr": "не, хвала, стварно сам сит",
+      "de": "nein danke, ich bin wirklich satt",
+      "aussprache": "ne chwala sstwarno ssam ssit",
+      "bsp": {
+        "sr": "Još malo? – Ne, hvala, stvarno sam sit.",
+        "cyr": "Још мало? – Не, хвала, стварно сам сит.",
+        "de": "Noch ein bisschen? – Nein danke, ich bin wirklich satt."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Gastgeber bieten oft mehrmals an; ein klares, freundliches Nein ist in Ordnung. Frauen: sita sam."
+    },
+    {
+      "id": "e35-posluzite-se",
+      "sr": "poslužite se",
+      "cyr": "послужите се",
+      "de": "bedienen Sie sich",
+      "aussprache": "possluzhite sse",
+      "bsp": {
+        "sr": "Izvolite, poslužite se!",
+        "cyr": "Изволите, послужите се!",
+        "de": "Bitte, bedienen Sie sich!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-osecajte-se",
+      "sr": "osećajte se kao kod kuće",
+      "cyr": "осећајте се као код куће",
+      "de": "fühlen Sie sich wie zu Hause",
+      "aussprache": "ossetjajte sse kao kod kutje",
+      "bsp": {
+        "sr": "Uđite, osećajte se kao kod kuće.",
+        "cyr": "Уђите, осећајте се као код куће.",
+        "de": "Kommen Sie rein, fühlen Sie sich wie zu Hause."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-lepo-sredjeno",
+      "sr": "lepo ste sredili stan",
+      "cyr": "лепо сте средили стан",
+      "de": "Sie haben die Wohnung schön eingerichtet",
+      "aussprache": "lepo sste ssredili sstan",
+      "bsp": {
+        "sr": "Baš ste lepo sredili stan.",
+        "cyr": "Баш сте лепо средили стан.",
+        "de": "Sie haben die Wohnung wirklich schön eingerichtet."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-odlican-kuvar",
+      "sr": "odličan si kuvar",
+      "cyr": "одличан си кувар",
+      "de": "du bist ein ausgezeichneter Koch",
+      "aussprache": "odlitschan ssi kuwar",
+      "bsp": {
+        "sr": "Sve je bilo savršeno, odličan si kuvar!",
+        "cyr": "Све је било савршено, одличан си кувар!",
+        "de": "Alles war perfekt, du bist ein ausgezeichneter Koch!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "An eine Frau: odlična si kuvarica."
+    },
+    {
+      "id": "e35-ljubazni",
+      "sr": "vi ste jako ljubazni",
+      "cyr": "ви сте јако љубазни",
+      "de": "Sie sind sehr freundlich",
+      "aussprache": "wi sste jako ljubasni",
+      "bsp": {
+        "sr": "Hvala, vi ste jako ljubazni.",
+        "cyr": "Хвала, ви сте јако љубазни.",
+        "de": "Danke, Sie sind sehr freundlich."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-izvinite-smetam",
+      "sr": "izvinite što smetam",
+      "cyr": "извините што сметам",
+      "de": "entschuldigen Sie die Störung",
+      "aussprache": "iswinite schto ssmetam",
+      "bsp": {
+        "sr": "Izvinite što smetam, imate li minut?",
+        "cyr": "Извините што сметам, имате ли минут?",
+        "de": "Entschuldigen Sie die Störung, haben Sie eine Minute?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-ne-zelim-da",
+      "sr": "ne želim da vas opterećujem",
+      "cyr": "не желим да вас оптерећујем",
+      "de": "ich möchte Ihnen keine Umstände machen",
+      "aussprache": "ne zhelim da wass opteretjujem",
+      "bsp": {
+        "sr": "Ne želim da vas opterećujem, snaći ću se.",
+        "cyr": "Не желим да вас оптерећујем, снаћи ћу се.",
+        "de": "Ich möchte Ihnen keine Umstände machen, ich komme zurecht."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "needs_review": true
+    },
+    {
+      "id": "e35-ti-ili-vi",
+      "sr": "možemo li na ti?",
+      "cyr": "можемо ли на ти?",
+      "de": "können wir uns duzen?",
+      "aussprache": "mozhemo li na ti",
+      "bsp": {
+        "sr": "Možemo li na ti? Ja sam Jan.",
+        "cyr": "Можемо ли на ти? Ја сам Јан.",
+        "de": "Können wir uns duzen? Ich bin Jan."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e35-oprostite",
+      "sr": "oprostite",
+      "cyr": "опростите",
+      "de": "verzeihen Sie",
+      "aussprache": "oprosstite",
+      "bsp": {
+        "sr": "Oprostite, nisam vas video.",
+        "cyr": "Опростите, нисам вас видео.",
+        "de": "Verzeihen Sie, ich habe Sie nicht gesehen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e35-hvala-unapred",
+      "sr": "hvala unapred",
+      "cyr": "хвала унапред",
+      "de": "danke im Voraus",
+      "aussprache": "chwala unapred",
+      "bsp": {
+        "sr": "Hvala unapred na pomoći.",
+        "cyr": "Хвала унапред на помоћи.",
+        "de": "Danke im Voraus für die Hilfe."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-samo-izvolite",
+      "sr": "samo izvolite",
+      "cyr": "само изволите",
+      "de": "nur zu|bitte sehr",
+      "aussprache": "ssamo iswolite",
+      "bsp": {
+        "sr": "Mogu li nešto da pitam? – Samo izvolite.",
+        "cyr": "Могу ли нешто да питам? – Само изволите.",
+        "de": "Darf ich etwas fragen? – Bitte sehr."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e35-uzivajte",
+      "sr": "uživajte!",
+      "cyr": "уживајте!",
+      "de": "genießen Sie es!|viel Spaß!",
+      "aussprache": "uzhiwajte",
+      "bsp": {
+        "sr": "Prijatno i uživajte!",
+        "cyr": "Пријатно и уживајте!",
+        "de": "Guten Appetit und lassen Sie es sich schmecken!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e35-vidimo-se-opet",
+      "sr": "nadam se da ćemo se opet videti",
+      "cyr": "надам се да ћемо се опет видети",
+      "de": "ich hoffe, wir sehen uns wieder",
+      "aussprache": "nadam sse da tjemo sse opet wideti",
+      "bsp": {
+        "sr": "Bilo mi je drago, nadam se da ćemo se opet videti.",
+        "cyr": "Било ми је драго, надам се да ћемо се опет видети.",
+        "de": "Es hat mich gefreut, ich hoffe, wir sehen uns wieder."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e35-l1",
+      "titel": "Höflich bitten",
+      "eintraege": [
+        "e35-da-li-biste",
+        "e35-bilo-bi-ljubazno",
+        "e35-ne-smeta",
+        "e35-izvinite-smetam",
+        "e35-hvala-unapred"
+      ]
+    },
+    {
+      "id": "e35-l2",
+      "titel": "Freundlich ablehnen",
+      "eintraege": [
+        "e35-hvala-ne-mogu",
+        "e35-drugi-put",
+        "e35-ne-hvala-sit",
+        "e35-ne-zelim-da"
+      ]
+    },
+    {
+      "id": "e35-l3",
+      "titel": "Als Gast",
+      "eintraege": [
+        "e35-lepo-sredjeno",
+        "e35-odlican-kuvar",
+        "e35-ljubazni",
+        "e35-vidimo-se-opet"
+      ]
+    },
+    {
+      "id": "e35-l4",
+      "titel": "Als Gastgeber",
+      "eintraege": [
+        "e35-posluzite-se",
+        "e35-osecajte-se",
+        "e35-slobodno",
+        "e35-uzivajte"
+      ]
+    },
+    {
+      "id": "e35-l5",
+      "titel": "Du oder Sie",
+      "eintraege": [
+        "e35-ti-ili-vi",
+        "e35-oprostite",
+        "e35-samo-izvolite"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e35-d1",
+      "titel": "Zu Gast",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Uđite, osećajte se kao kod kuće! Poslužite se.",
+          "de": "Kommen Sie rein, fühlen Sie sich wie zu Hause! Bedienen Sie sich.",
+          "cyr": "Уђите, осећајте се као код куће! Послужите се."
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala, baš ste lepo sredili stan. Možemo li na ti?",
+          "de": "Danke, Sie haben die Wohnung wirklich schön eingerichtet. Können wir uns duzen?",
+          "falsch": [
+            "Hvala, ne želim da vas opteretim prozorom.",
+            "Oprostite, odličan si kuvar stan."
+          ],
+          "cyr": "Хвала, баш сте лепо средили стан. Можемо ли на ти?"
+        },
+        {
+          "wer": "a",
+          "sr": "Naravno! Još malo sarme?",
+          "de": "Natürlich! Noch etwas Sarma?",
+          "cyr": "Наравно! Још мало сарме?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ne, hvala, stvarno sam sit. Sve je bilo savršeno!",
+          "de": "Nein danke, ich bin wirklich satt. Alles war perfekt!",
+          "falsch": [
+            "Ne, hvala, može drugi put sarma juče.",
+            "Slobodno, izvinite što smetam sarmi."
+          ],
+          "cyr": "Не, хвала, стварно сам сит. Све је било савршено!"
+        }
+      ]
+    }
+  ]
+}

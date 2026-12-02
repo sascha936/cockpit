@@ -218,8 +218,13 @@ describe('Zusatzinhalte', () => {
     expect(c.checks.map((x: { id: string }) => x.id)).toEqual(['m1', 'm3', 'm6']);
     for (const x of c.checks) for (const a of x.aufgaben) expect(a.cyr).toBe(latinToCyrillic(a.sr));
   });
-  it('12 Einheiten in der gewünschten Reihenfolge', () => {
-    expect(einheiten.map((u) => u.titel)).toEqual([
+  it('A1: 12 Einheiten in der gewünschten Reihenfolge, danach A2 und B1', () => {
+    const a1 = einheiten.filter((u) => (u.stufe ?? 'A1') === 'A1');
+    expect(einheiten.filter((u) => u.stufe === 'A2').length).toBe(12);
+    expect(einheiten.filter((u) => u.stufe === 'B1').length).toBe(12);
+    const stufen = einheiten.map((u) => u.stufe ?? 'A1');
+    expect([...stufen].sort()).toEqual(stufen); // A1 vor A2 vor B1
+    expect(a1.map((u) => u.titel)).toEqual([
       'Begrüßung und Vorstellen', 'Zahlen', 'Familie', 'Essen und Trinken', 'Einkaufen', 'Weg und Verkehr',
       'Zeit und Termine', 'Gefühle und Smalltalk', 'Arbeit', 'Telefonieren', 'Meinungen äußern', 'Vergangenheit und Zukunft',
     ]);

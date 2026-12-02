@@ -1,0 +1,385 @@
+{
+  "id": "e33",
+  "nr": 33,
+  "stufe": "B1",
+  "titel": "Reiseberichte",
+  "beschreibung": "Von Reisen erzählen, Pannen und Höhepunkte.",
+  "eintraege": [
+    {
+      "id": "e33-putovali-smo",
+      "sr": "putovali smo…",
+      "cyr": "путовали смо…",
+      "de": "wir sind gereist …",
+      "aussprache": "putowali ssmo",
+      "bsp": {
+        "sr": "Putovali smo kolima kroz celu Srbiju.",
+        "cyr": "Путовали смо колима кроз целу Србију.",
+        "de": "Wir sind mit dem Auto durch ganz Serbien gereist."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-proveli",
+      "sr": "proveli smo…",
+      "cyr": "провели смо…",
+      "de": "wir haben … verbracht",
+      "aussprache": "proweli ssmo",
+      "bsp": {
+        "sr": "Proveli smo nedelju dana na Tari.",
+        "cyr": "Провели смо недељу дана на Тари.",
+        "de": "Wir haben eine Woche auf der Tara verbracht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-odseli",
+      "sr": "odseli smo u…",
+      "cyr": "одсели смо у…",
+      "de": "wir haben in … übernachtet",
+      "aussprache": "odsseli ssmo u",
+      "bsp": {
+        "sr": "Odseli smo u malom hotelu pored reke.",
+        "cyr": "Одсели смо у малом хотелу поред реке.",
+        "de": "Wir haben in einem kleinen Hotel am Fluss übernachtet."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-obisli",
+      "sr": "obišli smo…",
+      "cyr": "обишли смо…",
+      "de": "wir haben … besichtigt",
+      "aussprache": "obischli ssmo",
+      "bsp": {
+        "sr": "Obišli smo sve manastire u okolini.",
+        "cyr": "Обишли смо све манастире у околини.",
+        "de": "Wir haben alle Klöster in der Umgebung besichtigt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-najvise-svidelo",
+      "sr": "najviše mi se svidelo…",
+      "cyr": "највише ми се свидело…",
+      "de": "am besten hat mir … gefallen",
+      "aussprache": "najwische mi sse sswidelo",
+      "bsp": {
+        "sr": "Najviše mi se svidelo jezero.",
+        "cyr": "Највише ми се свидело језеро.",
+        "de": "Am besten hat mir der See gefallen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-vredelo",
+      "sr": "vredelo je",
+      "cyr": "вредело је",
+      "de": "es hat sich gelohnt",
+      "aussprache": "wredelo je",
+      "bsp": {
+        "sr": "Put je bio dug, ali je vredelo.",
+        "cyr": "Пут је био дуг, али је вредело.",
+        "de": "Die Fahrt war lang, aber es hat sich gelohnt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-pokvarila-kola",
+      "sr": "pokvarila su nam se kola",
+      "cyr": "покварила су нам се кола",
+      "de": "unser Auto ist liegen geblieben",
+      "aussprache": "pokwarila ssu nam sse kola",
+      "bsp": {
+        "sr": "Usred puta pokvarila su nam se kola.",
+        "cyr": "Усред пута покварила су нам се кола.",
+        "de": "Mitten auf der Strecke ist unser Auto liegen geblieben."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e33-propustio",
+      "sr": "propustio sam voz",
+      "cyr": "пропустио сам воз",
+      "de": "ich habe den Zug verpasst",
+      "aussprache": "propusstio ssam wos",
+      "bsp": {
+        "sr": "Propustio sam voz i čekao sam dva sata.",
+        "cyr": "Пропустио сам воз и чекао сам два сата.",
+        "de": "Ich habe den Zug verpasst und zwei Stunden gewartet."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Frauen: propustila sam."
+    },
+    {
+      "id": "e33-izgubili-se",
+      "sr": "izgubili smo se",
+      "cyr": "изгубили смо се",
+      "de": "wir haben uns verirrt",
+      "aussprache": "isgubili ssmo sse",
+      "bsp": {
+        "sr": "Izgubili smo se u starom gradu.",
+        "cyr": "Изгубили смо се у старом граду.",
+        "de": "Wir haben uns in der Altstadt verirrt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-srecom",
+      "sr": "srećom",
+      "cyr": "срећом",
+      "de": "zum Glück",
+      "aussprache": "ssretjom",
+      "bsp": {
+        "sr": "Srećom, jedan čovek nam je pomogao.",
+        "cyr": "Срећом, један човек нам је помогао.",
+        "de": "Zum Glück hat uns ein Mann geholfen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e33-nazalost",
+      "sr": "nažalost",
+      "cyr": "нажалост",
+      "de": "leider",
+      "aussprache": "nazhalosst",
+      "bsp": {
+        "sr": "Nažalost, padala je kiša ceo dan.",
+        "cyr": "Нажалост, падала је киша цео дан.",
+        "de": "Leider hat es den ganzen Tag geregnet."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e33-domacini",
+      "sr": "domaćini",
+      "cyr": "домаћини",
+      "de": "Gastgeber",
+      "aussprache": "domatjini",
+      "bsp": {
+        "sr": "Domaćini su bili jako gostoljubivi.",
+        "cyr": "Домаћини су били јако гостољубиви.",
+        "de": "Die Gastgeber waren sehr gastfreundlich."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e33-gostoljubiv",
+      "sr": "gostoljubiv",
+      "cyr": "гостољубив",
+      "de": "gastfreundlich",
+      "aussprache": "gosstoljubiw",
+      "bsp": {
+        "sr": "Ljudi su ovde baš gostoljubivi.",
+        "cyr": "Људи су овде баш гостољубиви.",
+        "de": "Die Leute hier sind wirklich gastfreundlich."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e33-pogled",
+      "sr": "pogled",
+      "cyr": "поглед",
+      "de": "Aussicht",
+      "aussprache": "pogled",
+      "bsp": {
+        "sr": "Pogled sa vrha je neverovatan.",
+        "cyr": "Поглед са врха је невероватан.",
+        "de": "Die Aussicht vom Gipfel ist unglaublich."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mountain"
+    },
+    {
+      "id": "e33-neverovatno",
+      "sr": "neverovatno",
+      "cyr": "невероватно",
+      "de": "unglaublich",
+      "aussprache": "newerowatno",
+      "bsp": {
+        "sr": "Bilo je neverovatno lepo.",
+        "cyr": "Било је невероватно лепо.",
+        "de": "Es war unglaublich schön."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e33-preporucio-bih",
+      "sr": "preporučio bih…",
+      "cyr": "препоручио бих…",
+      "de": "ich würde … empfehlen",
+      "aussprache": "preporutschio bich",
+      "bsp": {
+        "sr": "Svakome bih preporučio da ode tamo.",
+        "cyr": "Свакоме бих препоручио да оде тамо.",
+        "de": "Ich würde jedem empfehlen, dorthin zu fahren."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: preporučila bih."
+    },
+    {
+      "id": "e33-sledeci-put",
+      "sr": "sledeći put",
+      "cyr": "следећи пут",
+      "de": "nächstes Mal",
+      "aussprache": "ssledetji put",
+      "bsp": {
+        "sr": "Sledeći put idemo na duže.",
+        "cyr": "Следећи пут идемо на дуже.",
+        "de": "Nächstes Mal fahren wir länger."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e33-jedva-cekam-opet",
+      "sr": "jedva čekam da se vratim",
+      "cyr": "једва чекам да се вратим",
+      "de": "ich kann es kaum erwarten zurückzukommen",
+      "aussprache": "jedwa tschekam da sse wratim",
+      "bsp": {
+        "sr": "Jedva čekam da se vratim u Srbiju.",
+        "cyr": "Једва чекам да се вратим у Србију.",
+        "de": "Ich kann es kaum erwarten, nach Serbien zurückzukommen."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e33-ostao-bih",
+      "sr": "ostao bih duže",
+      "cyr": "остао бих дуже",
+      "de": "ich wäre gern länger geblieben",
+      "aussprache": "osstao bich duzhe",
+      "bsp": {
+        "sr": "Ostao bih duže da sam mogao.",
+        "cyr": "Остао бих дуже да сам могао.",
+        "de": "Ich wäre länger geblieben, wenn ich gekonnt hätte."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: ostala bih."
+    },
+    {
+      "id": "e33-bilo-nam-je",
+      "sr": "bilo nam je lepo",
+      "cyr": "било нам је лепо",
+      "de": "wir hatten es schön",
+      "aussprache": "bilo nam je lepo",
+      "bsp": {
+        "sr": "Hvala, bilo nam je jako lepo.",
+        "cyr": "Хвала, било нам је јако лепо.",
+        "de": "Danke, wir hatten es sehr schön."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e33-l1",
+      "titel": "Unterwegs gewesen",
+      "eintraege": [
+        "e33-putovali-smo",
+        "e33-proveli",
+        "e33-odseli",
+        "e33-obisli"
+      ]
+    },
+    {
+      "id": "e33-l2",
+      "titel": "Höhepunkte",
+      "eintraege": [
+        "e33-najvise-svidelo",
+        "e33-vredelo",
+        "e33-pogled",
+        "e33-neverovatno",
+        "e33-bilo-nam-je"
+      ]
+    },
+    {
+      "id": "e33-l3",
+      "titel": "Pannen",
+      "eintraege": [
+        "e33-pokvarila-kola",
+        "e33-propustio",
+        "e33-izgubili-se",
+        "e33-srecom",
+        "e33-nazalost"
+      ]
+    },
+    {
+      "id": "e33-l4",
+      "titel": "Menschen",
+      "eintraege": [
+        "e33-domacini",
+        "e33-gostoljubiv",
+        "e33-preporucio-bih"
+      ]
+    },
+    {
+      "id": "e33-l5",
+      "titel": "Nächstes Mal",
+      "eintraege": [
+        "e33-sledeci-put",
+        "e33-jedva-cekam-opet",
+        "e33-ostao-bih"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e33-d1",
+      "titel": "Zurück aus dem Urlaub",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Kako je bilo na Zlatiboru?",
+          "de": "Wie war es auf dem Zlatibor?",
+          "cyr": "Како је било на Златибору?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Neverovatno! Proveli smo pet dana tamo i obišli smo sve okolo.",
+          "de": "Unglaublich! Wir haben fünf Tage dort verbracht und uns alles in der Umgebung angesehen.",
+          "falsch": [
+            "Neverovatno, propustio sam Zlatibor sledeći put.",
+            "Pokvarila su nam se kola, bilo nam je pogled."
+          ],
+          "cyr": "Невероватно! Провели смо пет дана тамо и обишли смо све около."
+        },
+        {
+          "wer": "a",
+          "sr": "Bez problema?",
+          "de": "Ohne Probleme?",
+          "cyr": "Без проблема?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Pa, pokvarila su nam se kola, ali srećom nam je jedan komšija pomogao.",
+          "de": "Na ja, das Auto ist liegen geblieben, aber zum Glück hat uns ein Nachbar geholfen.",
+          "falsch": [
+            "Pa, srećom smo se izgubili u kolima juče.",
+            "Nažalost, domaćini su pogled."
+          ],
+          "cyr": "Па, покварила су нам се кола, али срећом нам је један комшија помогао."
+        }
+      ]
+    }
+  ]
+}

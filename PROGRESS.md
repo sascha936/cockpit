@@ -1,6 +1,10 @@
 # Fortschritt
 
-## Serbisch lernen – Stand 02.12.2026
+## Serbisch lernen: Ausbau auf B1 – Stand 02.12.2026
+- 36 Einheiten (A1/A2/B1 je 12), 842 Einträge, 186 Lektionen, 40 Dialoge, rund 1.700 Wortformen. 21 Einträge mit `needs_review` (siehe `LERN_PRUEFLISTE.md`).
+- Tests: 207 grün. Rauchtests Lernen und App bestanden. Der Lernbereich lädt getrennt (415 KB, offline gespeichert).
+
+## Serbisch lernen – Stand 02.12.2026 (erste Version)
 - Recherche: `LERN_NOTES.md`. Entscheidungen: `DECISIONS.md` Nr. 36–46. Prüfliste: `LERN_PRUEFLISTE.md`.
 - **Inhalte**: 12 Einheiten, 340 Einträge, 66 Lektionen, 16 Dialoge, Kyrillisch-Modul (30 Buchstaben, 5 Gruppen), 5 Phrasenpakete, 22 Partnerfragen, Checks nach 1/3/6 Monaten.
 - **Übungstypen**: Karte, Auswahl (beide Richtungen, mit Bildern), Paare, Hören (Auswahl), Diktat, Wortbausteine (beide Richtungen), Lückentext, Sprechen (übersetzen und nachsprechen, mit Erkennung oder Aufnahme), Dialog.

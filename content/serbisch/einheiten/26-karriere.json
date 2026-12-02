@@ -1,0 +1,391 @@
+{
+  "id": "e26",
+  "nr": 26,
+  "stufe": "B1",
+  "titel": "Beruf und Karriere",
+  "beschreibung": "Bewerbung, Verantwortung, Kollegen und Kündigung.",
+  "eintraege": [
+    {
+      "id": "e26-iskustvo",
+      "sr": "iskustvo",
+      "cyr": "искуство",
+      "de": "Erfahrung",
+      "aussprache": "isskusstwo",
+      "bsp": {
+        "sr": "Imam pet godina iskustva u prodaji.",
+        "cyr": "Имам пет година искуства у продаји.",
+        "de": "Ich habe fünf Jahre Erfahrung im Verkauf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-razgovor-posao",
+      "sr": "razgovor za posao",
+      "cyr": "разговор за посао",
+      "de": "Vorstellungsgespräch",
+      "aussprache": "rasgowor sa possao",
+      "bsp": {
+        "sr": "Sutra imam razgovor za posao.",
+        "cyr": "Сутра имам разговор за посао.",
+        "de": "Morgen habe ich ein Vorstellungsgespräch."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Briefcase"
+    },
+    {
+      "id": "e26-biografija",
+      "sr": "biografija",
+      "cyr": "биографија",
+      "de": "Lebenslauf",
+      "aussprache": "biografija",
+      "bsp": {
+        "sr": "Poslao sam biografiju na tri adrese.",
+        "cyr": "Послао сам биографију на три адресе.",
+        "de": "Ich habe meinen Lebenslauf an drei Adressen geschickt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Auch: CV (si-vi)."
+    },
+    {
+      "id": "e26-zaposlen",
+      "sr": "zaposlen sam u…",
+      "cyr": "запослен сам у…",
+      "de": "ich bin angestellt bei …",
+      "aussprache": "saposslen ssam u",
+      "bsp": {
+        "sr": "Zaposlen sam u jednoj stranoj firmi.",
+        "cyr": "Запослен сам у једној страној фирми.",
+        "de": "Ich bin bei einer ausländischen Firma angestellt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: zaposlena sam."
+    },
+    {
+      "id": "e26-odgovoran",
+      "sr": "odgovoran sam za…",
+      "cyr": "одговоран сам за…",
+      "de": "ich bin verantwortlich für …",
+      "aussprache": "odgoworan ssam sa",
+      "bsp": {
+        "sr": "Odgovoran sam za ceo projekat.",
+        "cyr": "Одговоран сам за цео пројекат.",
+        "de": "Ich bin für das ganze Projekt verantwortlich."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: odgovorna sam."
+    },
+    {
+      "id": "e26-tim",
+      "sr": "tim",
+      "cyr": "тим",
+      "de": "Team",
+      "aussprache": "tim",
+      "bsp": {
+        "sr": "Radim u malom timu.",
+        "cyr": "Радим у малом тиму.",
+        "de": "Ich arbeite in einem kleinen Team."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Users"
+    },
+    {
+      "id": "e26-povisica",
+      "sr": "povišica",
+      "cyr": "повишица",
+      "de": "Gehaltserhöhung",
+      "aussprache": "powischiza",
+      "bsp": {
+        "sr": "Tražiću povišicu.",
+        "cyr": "Тражићу повишицу.",
+        "de": "Ich werde um eine Gehaltserhöhung bitten."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-unapredjenje",
+      "sr": "unapređenje",
+      "cyr": "унапређење",
+      "de": "Beförderung",
+      "aussprache": "unapredjenje",
+      "bsp": {
+        "sr": "Dobio sam unapređenje.",
+        "cyr": "Добио сам унапређење.",
+        "de": "Ich bin befördert worden."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-dao-otkaz",
+      "sr": "dao sam otkaz",
+      "cyr": "дао сам отказ",
+      "de": "ich habe gekündigt",
+      "aussprache": "dao ssam otkas",
+      "bsp": {
+        "sr": "Dao sam otkaz, tražim nešto novo.",
+        "cyr": "Дао сам отказ, тражим нешто ново.",
+        "de": "Ich habe gekündigt, ich suche etwas Neues."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Gekündigt werden: dobio sam otkaz. Frauen: dala/dobila sam."
+    },
+    {
+      "id": "e26-prekovremeno",
+      "sr": "prekovremeno",
+      "cyr": "прековремено",
+      "de": "Überstunden (machen)",
+      "aussprache": "prekowremeno",
+      "bsp": {
+        "sr": "Ove nedelje radim prekovremeno.",
+        "cyr": "Ове недеље радим прековремено.",
+        "de": "Diese Woche mache ich Überstunden."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-stres",
+      "sr": "stres",
+      "cyr": "стрес",
+      "de": "Stress",
+      "aussprache": "sstress",
+      "bsp": {
+        "sr": "Na poslu je mnogo stresa.",
+        "cyr": "На послу је много стреса.",
+        "de": "Bei der Arbeit gibt es viel Stress."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-ugovor",
+      "sr": "ugovor",
+      "cyr": "уговор",
+      "de": "Vertrag",
+      "aussprache": "ugowor",
+      "bsp": {
+        "sr": "Potpisao sam ugovor na godinu dana.",
+        "cyr": "Потписао сам уговор на годину дана.",
+        "de": "Ich habe einen Vertrag für ein Jahr unterschrieben."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-na-odredjeno",
+      "sr": "ugovor na određeno",
+      "cyr": "уговор на одређено",
+      "de": "befristeter Vertrag",
+      "aussprache": "ugowor na odredjeno",
+      "bsp": {
+        "sr": "Imam ugovor na određeno, do kraja godine.",
+        "cyr": "Имам уговор на одређено, до краја године.",
+        "de": "Ich habe einen befristeten Vertrag bis Jahresende."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Unbefristet: na neodređeno."
+    },
+    {
+      "id": "e26-klijent",
+      "sr": "klijent",
+      "cyr": "клијент",
+      "de": "Kunde|Klient",
+      "aussprache": "klijent",
+      "bsp": {
+        "sr": "Danas imam sastanak sa klijentom.",
+        "cyr": "Данас имам састанак са клијентом.",
+        "de": "Heute habe ich ein Treffen mit einem Kunden."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-rok-istice",
+      "sr": "rok ističe…",
+      "cyr": "рок истиче…",
+      "de": "die Frist läuft ab …",
+      "aussprache": "rok isstitsche",
+      "bsp": {
+        "sr": "Rok ističe u petak, moramo da požurimo.",
+        "cyr": "Рок истиче у петак, морамо да пожуримо.",
+        "de": "Die Frist läuft am Freitag ab, wir müssen uns beeilen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e26-prezentacija",
+      "sr": "prezentacija",
+      "cyr": "презентација",
+      "de": "Präsentation",
+      "aussprache": "presentazija",
+      "bsp": {
+        "sr": "Pripremam prezentaciju za sastanak.",
+        "cyr": "Припремам презентацију за састанак.",
+        "de": "Ich bereite eine Präsentation für das Meeting vor."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Monitor"
+    },
+    {
+      "id": "e26-pregovori",
+      "sr": "pregovori",
+      "cyr": "преговори",
+      "de": "Verhandlungen",
+      "aussprache": "pregowori",
+      "bsp": {
+        "sr": "Pregovori su trajali ceo dan.",
+        "cyr": "Преговори су трајали цео дан.",
+        "de": "Die Verhandlungen haben den ganzen Tag gedauert."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e26-zadovoljan",
+      "sr": "zadovoljan sam poslom",
+      "cyr": "задовољан сам послом",
+      "de": "ich bin mit der Arbeit zufrieden",
+      "aussprache": "sadowoljan ssam posslom",
+      "bsp": {
+        "sr": "Uglavnom sam zadovoljan poslom.",
+        "cyr": "Углавном сам задовољан послом.",
+        "de": "Im Großen und Ganzen bin ich mit der Arbeit zufrieden."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "zadovoljan + Instrumental. Frauen: zadovoljna."
+    },
+    {
+      "id": "e26-menjam-posao",
+      "sr": "razmišljam da promenim posao",
+      "cyr": "размишљам да променим посао",
+      "de": "ich überlege, den Job zu wechseln",
+      "aussprache": "rasmischljam da promenim possao",
+      "bsp": {
+        "sr": "Razmišljam da promenim posao sledeće godine.",
+        "cyr": "Размишљам да променим посао следеће године.",
+        "de": "Ich überlege, nächstes Jahr den Job zu wechseln."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e26-rad-od-kuce",
+      "sr": "rad od kuće",
+      "cyr": "рад од куће",
+      "de": "Homeoffice",
+      "aussprache": "rad od kutje",
+      "bsp": {
+        "sr": "Dva dana nedeljno imamo rad od kuće.",
+        "cyr": "Два дана недељно имамо рад од куће.",
+        "de": "Zwei Tage pro Woche haben wir Homeoffice."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Laptop"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e26-l1",
+      "titel": "Bewerbung",
+      "eintraege": [
+        "e26-iskustvo",
+        "e26-razgovor-posao",
+        "e26-biografija",
+        "e26-ugovor",
+        "e26-na-odredjeno"
+      ]
+    },
+    {
+      "id": "e26-l2",
+      "titel": "Stelle und Team",
+      "eintraege": [
+        "e26-zaposlen",
+        "e26-odgovoran",
+        "e26-tim",
+        "e26-klijent"
+      ]
+    },
+    {
+      "id": "e26-l3",
+      "titel": "Aufstieg und Wechsel",
+      "eintraege": [
+        "e26-povisica",
+        "e26-unapredjenje",
+        "e26-dao-otkaz",
+        "e26-menjam-posao"
+      ]
+    },
+    {
+      "id": "e26-l4",
+      "titel": "Alltag im Büro",
+      "eintraege": [
+        "e26-prekovremeno",
+        "e26-stres",
+        "e26-rok-istice",
+        "e26-rad-od-kuce"
+      ]
+    },
+    {
+      "id": "e26-l5",
+      "titel": "Meetings",
+      "eintraege": [
+        "e26-prezentacija",
+        "e26-pregovori",
+        "e26-zadovoljan"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e26-d1",
+      "titel": "Vorstellungsgespräch",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Recite nam nešto o svom iskustvu.",
+          "de": "Erzählen Sie uns etwas über Ihre Erfahrung.",
+          "cyr": "Реците нам нешто о свом искуству."
+        },
+        {
+          "wer": "ich",
+          "sr": "Radim kao inženjer sedam godina. Poslednje tri godine sam odgovoran za tim od pet ljudi.",
+          "de": "Ich arbeite seit sieben Jahren als Ingenieur. Die letzten drei Jahre war ich für ein Team von fünf Leuten verantwortlich.",
+          "falsch": [
+            "Radim kao inženjer, dao sam otkaz u timu juče.",
+            "Odgovoran sam za povišicu klijenta."
+          ],
+          "cyr": "Радим као инжењер седам година. Последње три године сам одговоран за тим од пет људи."
+        },
+        {
+          "wer": "a",
+          "sr": "Zašto želite da promenite posao?",
+          "de": "Warum möchten Sie die Stelle wechseln?",
+          "cyr": "Зашто желите да промените посао?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Želim nove izazove i više odgovornosti.",
+          "de": "Ich möchte neue Herausforderungen und mehr Verantwortung.",
+          "falsch": [
+            "Želim stres i prekovremeno.",
+            "Rok ističe u biografiji."
+          ],
+          "cyr": "Желим нове изазове и више одговорности."
+        }
+      ]
+    }
+  ]
+}

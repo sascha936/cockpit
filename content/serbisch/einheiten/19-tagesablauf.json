@@ -1,0 +1,420 @@
+{
+  "id": "e19",
+  "nr": 19,
+  "stufe": "A2",
+  "titel": "Tagesablauf",
+  "beschreibung": "Vom Aufstehen bis zum Schlafengehen.",
+  "eintraege": [
+    {
+      "id": "e19-budim",
+      "sr": "budim se",
+      "cyr": "будим се",
+      "de": "ich wache auf",
+      "aussprache": "budim sse",
+      "bsp": {
+        "sr": "Budim se u šest, bez budilnika.",
+        "cyr": "Будим се у шест, без будилника.",
+        "de": "Ich wache um sechs auf, ohne Wecker."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-ustajem",
+      "sr": "ustajem",
+      "cyr": "устајем",
+      "de": "ich stehe auf",
+      "aussprache": "usstajem",
+      "bsp": {
+        "sr": "Ustajem odmah posle alarma.",
+        "cyr": "Устајем одмах после аларма.",
+        "de": "Ich stehe gleich nach dem Wecker auf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-tusiram",
+      "sr": "tuširam se",
+      "cyr": "туширам се",
+      "de": "ich dusche",
+      "aussprache": "tuschiram sse",
+      "bsp": {
+        "sr": "Tuširam se ujutru.",
+        "cyr": "Туширам се ујутру.",
+        "de": "Ich dusche morgens."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Bath"
+    },
+    {
+      "id": "e19-oblacim",
+      "sr": "oblačim se",
+      "cyr": "облачим се",
+      "de": "ich ziehe mich an",
+      "aussprache": "oblatschim sse",
+      "bsp": {
+        "sr": "Oblačim se i krećem.",
+        "cyr": "Облачим се и крећем.",
+        "de": "Ich ziehe mich an und gehe los."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-dorucujem",
+      "sr": "doručkujem",
+      "cyr": "доручкујем",
+      "de": "ich frühstücke",
+      "aussprache": "dorutschkujem",
+      "bsp": {
+        "sr": "Doručkujem kod kuće.",
+        "cyr": "Доручкујем код куће.",
+        "de": "Ich frühstücke zu Hause."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Croissant"
+    },
+    {
+      "id": "e19-na-posao",
+      "sr": "idem na posao",
+      "cyr": "идем на посао",
+      "de": "ich gehe zur Arbeit",
+      "aussprache": "idem na possao",
+      "bsp": {
+        "sr": "Idem na posao tramvajem.",
+        "cyr": "Идем на посао трамвајем.",
+        "de": "Ich fahre mit der Straßenbahn zur Arbeit."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Briefcase"
+    },
+    {
+      "id": "e19-rucam",
+      "sr": "ručam",
+      "cyr": "ручам",
+      "de": "ich esse zu Mittag",
+      "aussprache": "rutscham",
+      "bsp": {
+        "sr": "Ručam sa kolegama.",
+        "cyr": "Ручам са колегама.",
+        "de": "Ich esse mit Kollegen zu Mittag."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-kuci",
+      "sr": "vraćam se kući",
+      "cyr": "враћам се кући",
+      "de": "ich komme nach Hause",
+      "aussprache": "wratjam sse kutji",
+      "bsp": {
+        "sr": "Vraćam se kući oko šest.",
+        "cyr": "Враћам се кући око шест.",
+        "de": "Ich komme gegen sechs nach Hause."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Home"
+    },
+    {
+      "id": "e19-veceram",
+      "sr": "večeram",
+      "cyr": "вечерам",
+      "de": "ich esse zu Abend",
+      "aussprache": "wetscheram",
+      "bsp": {
+        "sr": "Večeramo kasno, oko devet.",
+        "cyr": "Вечерамо касно, око девет.",
+        "de": "Wir essen spät zu Abend, gegen neun."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-odmaram",
+      "sr": "odmaram se",
+      "cyr": "одмарам се",
+      "de": "ich ruhe mich aus",
+      "aussprache": "odmaram sse",
+      "bsp": {
+        "sr": "Posle posla se malo odmaram.",
+        "cyr": "После посла се мало одмарам.",
+        "de": "Nach der Arbeit ruhe ich mich etwas aus."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-spremam",
+      "sr": "spremam se",
+      "cyr": "спремам се",
+      "de": "ich mache mich fertig",
+      "aussprache": "sspremam sse",
+      "bsp": {
+        "sr": "Spremam se, stižem za deset minuta.",
+        "cyr": "Спремам се, стижем за десет минута.",
+        "de": "Ich mache mich fertig, ich bin in zehn Minuten da."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-zurim",
+      "sr": "žurim",
+      "cyr": "журим",
+      "de": "ich habe es eilig",
+      "aussprache": "zhurim",
+      "bsp": {
+        "sr": "Izvini, žurim, čujemo se kasnije.",
+        "cyr": "Извини, журим, чујемо се касније.",
+        "de": "Entschuldige, ich habe es eilig, wir hören uns später."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-spavanje",
+      "sr": "idem na spavanje",
+      "cyr": "идем на спавање",
+      "de": "ich gehe schlafen",
+      "aussprache": "idem na sspawanje",
+      "bsp": {
+        "sr": "Idem na spavanje, laku noć.",
+        "cyr": "Идем на спавање, лаку ноћ.",
+        "de": "Ich gehe schlafen, gute Nacht."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Bed"
+    },
+    {
+      "id": "e19-obicno",
+      "sr": "obično",
+      "cyr": "обично",
+      "de": "normalerweise",
+      "aussprache": "obitschno",
+      "bsp": {
+        "sr": "Obično ustajem rano.",
+        "cyr": "Обично устајем рано.",
+        "de": "Normalerweise stehe ich früh auf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-uvek",
+      "sr": "uvek",
+      "cyr": "увек",
+      "de": "immer",
+      "aussprache": "uwek",
+      "bsp": {
+        "sr": "Uvek pijem kafu posle ručka.",
+        "cyr": "Увек пијем кафу после ручка.",
+        "de": "Nach dem Mittagessen trinke ich immer Kaffee."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-nikad",
+      "sr": "nikad",
+      "cyr": "никад",
+      "de": "nie",
+      "aussprache": "nikad",
+      "bsp": {
+        "sr": "Nikad ne pijem kafu uveče.",
+        "cyr": "Никад не пијем кафу увече.",
+        "de": "Abends trinke ich nie Kaffee."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Mit doppelter Verneinung: nikad ne …"
+    },
+    {
+      "id": "e19-ponekad",
+      "sr": "ponekad",
+      "cyr": "понекад",
+      "de": "manchmal",
+      "aussprache": "ponekad",
+      "bsp": {
+        "sr": "Ponekad radim vikendom.",
+        "cyr": "Понекад радим викендом.",
+        "de": "Manchmal arbeite ich am Wochenende."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e19-svaki-dan",
+      "sr": "svaki dan",
+      "cyr": "сваки дан",
+      "de": "jeden Tag",
+      "aussprache": "sswaki dan",
+      "bsp": {
+        "sr": "Učim srpski svaki dan.",
+        "cyr": "Учим српски сваки дан.",
+        "de": "Ich lerne jeden Tag Serbisch."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-prvo-pa",
+      "sr": "prvo…, pa…",
+      "cyr": "прво…, па…",
+      "de": "zuerst …, dann …",
+      "aussprache": "prwo pa",
+      "bsp": {
+        "sr": "Prvo kafa, pa posao.",
+        "cyr": "Прво кафа, па посао.",
+        "de": "Zuerst Kaffee, dann Arbeit."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e19-posle",
+      "sr": "posle",
+      "cyr": "после",
+      "de": "nach|danach",
+      "aussprache": "possle",
+      "bsp": {
+        "sr": "Posle posla idem u prodavnicu.",
+        "cyr": "После посла идем у продавницу.",
+        "de": "Nach der Arbeit gehe ich einkaufen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "posle + Genitiv: posle posla, posle ručka."
+    },
+    {
+      "id": "e19-namirnice",
+      "sr": "kupujem namirnice",
+      "cyr": "купујем намирнице",
+      "de": "ich kaufe Lebensmittel ein",
+      "aussprache": "kupujem namirnize",
+      "bsp": {
+        "sr": "Subotom kupujem namirnice za celu nedelju.",
+        "cyr": "Суботом купујем намирнице за целу недељу.",
+        "de": "Samstags kaufe ich Lebensmittel für die ganze Woche."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "ShoppingCart"
+    },
+    {
+      "id": "e19-decu-skola",
+      "sr": "vodim decu u školu",
+      "cyr": "водим децу у школу",
+      "de": "ich bringe die Kinder zur Schule",
+      "aussprache": "wodim dezu u schkolu",
+      "bsp": {
+        "sr": "Ujutru vodim decu u školu.",
+        "cyr": "Ујутру водим децу у школу.",
+        "de": "Morgens bringe ich die Kinder zur Schule."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "School"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e19-l1",
+      "titel": "Morgens",
+      "eintraege": [
+        "e19-budim",
+        "e19-ustajem",
+        "e19-tusiram",
+        "e19-oblacim",
+        "e19-dorucujem"
+      ]
+    },
+    {
+      "id": "e19-l2",
+      "titel": "Tagsüber",
+      "eintraege": [
+        "e19-na-posao",
+        "e19-rucam",
+        "e19-namirnice",
+        "e19-decu-skola"
+      ]
+    },
+    {
+      "id": "e19-l3",
+      "titel": "Abends",
+      "eintraege": [
+        "e19-kuci",
+        "e19-veceram",
+        "e19-odmaram",
+        "e19-spavanje"
+      ]
+    },
+    {
+      "id": "e19-l4",
+      "titel": "Wie oft?",
+      "eintraege": [
+        "e19-obicno",
+        "e19-uvek",
+        "e19-nikad",
+        "e19-ponekad",
+        "e19-svaki-dan"
+      ]
+    },
+    {
+      "id": "e19-l5",
+      "titel": "Reihenfolge und Eile",
+      "eintraege": [
+        "e19-prvo-pa",
+        "e19-posle",
+        "e19-spremam",
+        "e19-zurim"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e19-d1",
+      "titel": "Ein normaler Tag",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Kako izgleda tvoj običan dan?",
+          "de": "Wie sieht dein normaler Tag aus?",
+          "cyr": "Како изгледа твој обичан дан?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Budim se u sedam, tuširam se i idem na posao.",
+          "de": "Ich wache um sieben auf, dusche und gehe zur Arbeit.",
+          "falsch": [
+            "Budim se u sedam, idem na spavanje i doručkujem juče.",
+            "Nikad ne ustajem, hvala."
+          ],
+          "cyr": "Будим се у седам, туширам се и идем на посао."
+        },
+        {
+          "wer": "a",
+          "sr": "A posle posla?",
+          "de": "Und nach der Arbeit?",
+          "cyr": "А после посла?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Obično se malo odmaram, pa kuvam večeru.",
+          "de": "Normalerweise ruhe ich mich etwas aus und koche dann das Abendessen.",
+          "falsch": [
+            "Obično ručam u pet ujutru.",
+            "Prvo spavanje, pa doručak."
+          ],
+          "cyr": "Обично се мало одмарам, па кувам вечеру."
+        }
+      ]
+    }
+  ]
+}

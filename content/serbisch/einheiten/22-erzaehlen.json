@@ -1,0 +1,382 @@
+{
+  "id": "e22",
+  "nr": 22,
+  "stufe": "A2",
+  "titel": "Erzählen",
+  "beschreibung": "Von Erlebnissen berichten und nachfragen.",
+  "eintraege": [
+    {
+      "id": "e22-dogodilo",
+      "sr": "šta se dogodilo?",
+      "cyr": "шта се догодило?",
+      "de": "was ist passiert?",
+      "aussprache": "schta sse dogodilo",
+      "bsp": {
+        "sr": "Šta se dogodilo? Izgledaš uplašeno.",
+        "cyr": "Шта се догодило? Изгледаш уплашено.",
+        "de": "Was ist passiert? Du siehst erschrocken aus."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e22-zamisli",
+      "sr": "zamisli",
+      "cyr": "замисли",
+      "de": "stell dir vor",
+      "aussprache": "samissli",
+      "bsp": {
+        "sr": "Zamisli, sreo sam Marka u Beču!",
+        "cyr": "Замисли, срео сам Марка у Бечу!",
+        "de": "Stell dir vor, ich habe Marko in Wien getroffen!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e22-sreo",
+      "sr": "sreo sam",
+      "cyr": "срео сам",
+      "de": "ich habe getroffen",
+      "aussprache": "ssreo ssam",
+      "bsp": {
+        "sr": "Juče sam sreo starog prijatelja.",
+        "cyr": "Јуче сам срео старог пријатеља.",
+        "de": "Gestern habe ich einen alten Freund getroffen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: srela sam."
+    },
+    {
+      "id": "e22-onda",
+      "sr": "onda",
+      "cyr": "онда",
+      "de": "dann",
+      "aussprache": "onda",
+      "bsp": {
+        "sr": "Onda smo otišli na večeru.",
+        "cyr": "Онда смо отишли на вечеру.",
+        "de": "Dann sind wir zum Abendessen gegangen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e22-posle-toga",
+      "sr": "posle toga",
+      "cyr": "после тога",
+      "de": "danach",
+      "aussprache": "possle toga",
+      "bsp": {
+        "sr": "Posle toga smo šetali do ponoći.",
+        "cyr": "После тога смо шетали до поноћи.",
+        "de": "Danach sind wir bis Mitternacht spazieren gegangen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e22-na-kraju",
+      "sr": "na kraju",
+      "cyr": "на крају",
+      "de": "am Ende|schließlich",
+      "aussprache": "na kraju",
+      "bsp": {
+        "sr": "Na kraju je sve bilo u redu.",
+        "cyr": "На крају је све било у реду.",
+        "de": "Am Ende war alles in Ordnung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e22-odjednom",
+      "sr": "odjednom",
+      "cyr": "одједном",
+      "de": "plötzlich",
+      "aussprache": "odjednom",
+      "bsp": {
+        "sr": "Odjednom je počela kiša.",
+        "cyr": "Одједном је почела киша.",
+        "de": "Plötzlich fing es an zu regnen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e22-dok",
+      "sr": "dok sam čekao…",
+      "cyr": "док сам чекао…",
+      "de": "während ich gewartet habe …",
+      "aussprache": "dok ssam tschekao",
+      "bsp": {
+        "sr": "Dok sam čekao autobus, zvala me je mama.",
+        "cyr": "Док сам чекао аутобус, звала ме је мама.",
+        "de": "Während ich auf den Bus gewartet habe, hat mich Mama angerufen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: dok sam čekala."
+    },
+    {
+      "id": "e22-otisao",
+      "sr": "otišao sam",
+      "cyr": "отишао сам",
+      "de": "ich bin weggegangen",
+      "aussprache": "otischao ssam",
+      "bsp": {
+        "sr": "Otišao sam ranije sa žurke.",
+        "cyr": "Отишао сам раније са журке.",
+        "de": "Ich bin früher von der Party gegangen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: otišla sam."
+    },
+    {
+      "id": "e22-dosao",
+      "sr": "došao sam",
+      "cyr": "дошао сам",
+      "de": "ich bin gekommen",
+      "aussprache": "doschao ssam",
+      "bsp": {
+        "sr": "Došao sam čim sam mogao.",
+        "cyr": "Дошао сам чим сам могао.",
+        "de": "Ich bin gekommen, sobald ich konnte."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: došla sam."
+    },
+    {
+      "id": "e22-kupio",
+      "sr": "kupio sam",
+      "cyr": "купио сам",
+      "de": "ich habe gekauft",
+      "aussprache": "kupio ssam",
+      "bsp": {
+        "sr": "Kupio sam kartu za voz.",
+        "cyr": "Купио сам карту за воз.",
+        "de": "Ich habe ein Zugticket gekauft."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: kupila sam."
+    },
+    {
+      "id": "e22-zaboravio",
+      "sr": "zaboravio sam",
+      "cyr": "заборавио сам",
+      "de": "ich habe vergessen",
+      "aussprache": "saborawio ssam",
+      "bsp": {
+        "sr": "Zaboravio sam ključeve kod kuće.",
+        "cyr": "Заборавио сам кључеве код куће.",
+        "de": "Ich habe die Schlüssel zu Hause vergessen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: zaboravila sam."
+    },
+    {
+      "id": "e22-naucio",
+      "sr": "naučio sam",
+      "cyr": "научио сам",
+      "de": "ich habe gelernt",
+      "aussprache": "nautschio ssam",
+      "bsp": {
+        "sr": "Danas sam naučio deset novih reči.",
+        "cyr": "Данас сам научио десет нових речи.",
+        "de": "Heute habe ich zehn neue Wörter gelernt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: naučila sam."
+    },
+    {
+      "id": "e22-mislio",
+      "sr": "mislio sam da…",
+      "cyr": "мислио сам да…",
+      "de": "ich dachte, dass …",
+      "aussprache": "misslio ssam da",
+      "bsp": {
+        "sr": "Mislio sam da si u Beogradu.",
+        "cyr": "Мислио сам да си у Београду.",
+        "de": "Ich dachte, du bist in Belgrad."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: mislila sam."
+    },
+    {
+      "id": "e22-nisam-znao",
+      "sr": "nisam znao",
+      "cyr": "нисам знао",
+      "de": "ich wusste nicht",
+      "aussprache": "nissam snao",
+      "bsp": {
+        "sr": "Nisam znao da govoriš nemački.",
+        "cyr": "Нисам знао да говориш немачки.",
+        "de": "Ich wusste nicht, dass du Deutsch sprichst."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: nisam znala."
+    },
+    {
+      "id": "e22-morao",
+      "sr": "morao sam",
+      "cyr": "морао сам",
+      "de": "ich musste",
+      "aussprache": "morao ssam",
+      "bsp": {
+        "sr": "Morao sam da radim do kasno.",
+        "cyr": "Морао сам да радим до касно.",
+        "de": "Ich musste bis spät arbeiten."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: morala sam."
+    },
+    {
+      "id": "e22-hteo",
+      "sr": "hteo sam",
+      "cyr": "хтео сам",
+      "de": "ich wollte",
+      "aussprache": "chteo ssam",
+      "bsp": {
+        "sr": "Hteo sam da te pozovem, ali sam zaboravio.",
+        "cyr": "Хтео сам да те позовем, али сам заборавио.",
+        "de": "Ich wollte dich anrufen, habe es aber vergessen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: htela sam."
+    },
+    {
+      "id": "e22-kako-bilo",
+      "sr": "kako je bilo?",
+      "cyr": "како је било?",
+      "de": "wie war es?",
+      "aussprache": "kako je bilo",
+      "bsp": {
+        "sr": "Kako je bilo na svadbi?",
+        "cyr": "Како је било на свадби?",
+        "de": "Wie war es auf der Hochzeit?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e22-bilo-super",
+      "sr": "bilo je super",
+      "cyr": "било је супер",
+      "de": "es war super",
+      "aussprache": "bilo je ssuper",
+      "bsp": {
+        "sr": "Bilo je super, pevali smo do jutra.",
+        "cyr": "Било је супер, певали смо до јутра.",
+        "de": "Es war super, wir haben bis zum Morgen gesungen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e22-ne-verujem",
+      "sr": "ne verujem!",
+      "cyr": "не верујем!",
+      "de": "das glaube ich nicht!",
+      "aussprache": "ne werujem",
+      "bsp": {
+        "sr": "Stvarno? Ne verujem!",
+        "cyr": "Стварно? Не верујем!",
+        "de": "Wirklich? Das glaube ich nicht!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e22-l1",
+      "titel": "Neugierig fragen",
+      "eintraege": [
+        "e22-dogodilo",
+        "e22-kako-bilo",
+        "e22-bilo-super",
+        "e22-ne-verujem"
+      ]
+    },
+    {
+      "id": "e22-l2",
+      "titel": "Ablauf erzählen",
+      "eintraege": [
+        "e22-zamisli",
+        "e22-onda",
+        "e22-posle-toga",
+        "e22-na-kraju",
+        "e22-odjednom"
+      ]
+    },
+    {
+      "id": "e22-l3",
+      "titel": "Bewegung",
+      "eintraege": [
+        "e22-sreo",
+        "e22-otisao",
+        "e22-dosao",
+        "e22-dok"
+      ]
+    },
+    {
+      "id": "e22-l4",
+      "titel": "Was ich getan habe",
+      "eintraege": [
+        "e22-kupio",
+        "e22-zaboravio",
+        "e22-naucio"
+      ]
+    },
+    {
+      "id": "e22-l5",
+      "titel": "Gedanken und Absichten",
+      "eintraege": [
+        "e22-mislio",
+        "e22-nisam-znao",
+        "e22-morao",
+        "e22-hteo"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e22-d1",
+      "titel": "Was ist passiert?",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Kasniš! Šta se dogodilo?",
+          "de": "Du bist spät! Was ist passiert?",
+          "cyr": "Касниш! Шта се догодило?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Zamisli, zaboravio sam ključeve i morao sam da se vratim.",
+          "de": "Stell dir vor, ich habe die Schlüssel vergessen und musste zurück.",
+          "falsch": [
+            "Zamisli, kupiću ključeve prošle godine.",
+            "Ne verujem, kako je bilo sutra?"
+          ],
+          "cyr": "Замисли, заборавио сам кључеве и морао сам да се вратим."
+        },
+        {
+          "wer": "a",
+          "sr": "Ma nema veze. Hajde, film počinje.",
+          "de": "Ach, macht nichts. Komm, der Film fängt an.",
+          "cyr": "Ма нема везе. Хајде, филм почиње."
+        }
+      ]
+    }
+  ]
+}

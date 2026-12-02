@@ -1,0 +1,386 @@
+{
+  "id": "e27",
+  "nr": 27,
+  "stufe": "B1",
+  "titel": "Nachrichten und Gesellschaft",
+  "beschreibung": "Über Aktuelles sprechen, ohne in Fettnäpfchen zu treten.",
+  "eintraege": [
+    {
+      "id": "e27-vesti",
+      "sr": "vesti",
+      "cyr": "вести",
+      "de": "Nachrichten",
+      "aussprache": "wessti",
+      "bsp": {
+        "sr": "Jesi li gledao vesti?",
+        "cyr": "Јеси ли гледао вести?",
+        "de": "Hast du die Nachrichten gesehen?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Newspaper"
+    },
+    {
+      "id": "e27-procitao",
+      "sr": "pročitao sam da…",
+      "cyr": "прочитао сам да…",
+      "de": "ich habe gelesen, dass …",
+      "aussprache": "protschitao ssam da",
+      "bsp": {
+        "sr": "Pročitao sam da poskupljuje struja.",
+        "cyr": "Прочитао сам да поскупљује струја.",
+        "de": "Ich habe gelesen, dass der Strom teurer wird."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: pročitala sam."
+    },
+    {
+      "id": "e27-cuo",
+      "sr": "čuo sam da…",
+      "cyr": "чуо сам да…",
+      "de": "ich habe gehört, dass …",
+      "aussprache": "tschuo ssam da",
+      "bsp": {
+        "sr": "Čuo sam da otvaraju novi most.",
+        "cyr": "Чуо сам да отварају нови мост.",
+        "de": "Ich habe gehört, dass sie eine neue Brücke eröffnen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: čula sam."
+    },
+    {
+      "id": "e27-cene",
+      "sr": "cene rastu",
+      "cyr": "цене расту",
+      "de": "die Preise steigen",
+      "aussprache": "zene rasstu",
+      "bsp": {
+        "sr": "Cene rastu, a plate ne.",
+        "cyr": "Цене расту, а плате не.",
+        "de": "Die Preise steigen, die Gehälter nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e27-izbori",
+      "sr": "izbori",
+      "cyr": "избори",
+      "de": "Wahlen",
+      "aussprache": "isbori",
+      "bsp": {
+        "sr": "Izbori su sledećeg meseca.",
+        "cyr": "Избори су следећег месеца.",
+        "de": "Die Wahlen sind nächsten Monat."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-politika",
+      "sr": "politika",
+      "cyr": "политика",
+      "de": "Politik",
+      "aussprache": "politika",
+      "bsp": {
+        "sr": "Radije ne pričam o politici.",
+        "cyr": "Радије не причам о политици.",
+        "de": "Über Politik rede ich lieber nicht."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Heikles Thema; oft besser vorsichtig."
+    },
+    {
+      "id": "e27-vlada",
+      "sr": "vlada",
+      "cyr": "влада",
+      "de": "Regierung",
+      "aussprache": "wlada",
+      "bsp": {
+        "sr": "Vlada je najavila nove mere.",
+        "cyr": "Влада је најавила нове мере.",
+        "de": "Die Regierung hat neue Maßnahmen angekündigt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-ekonomija",
+      "sr": "ekonomija",
+      "cyr": "економија",
+      "de": "Wirtschaft",
+      "aussprache": "ekonomija",
+      "bsp": {
+        "sr": "Ekonomija se polako oporavlja.",
+        "cyr": "Економија се полако опоравља.",
+        "de": "Die Wirtschaft erholt sich langsam."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-mladi",
+      "sr": "mladi",
+      "cyr": "млади",
+      "de": "junge Leute",
+      "aussprache": "mladi",
+      "bsp": {
+        "sr": "Mnogo mladih odlazi u inostranstvo.",
+        "cyr": "Много младих одлази у иностранство.",
+        "de": "Viele junge Leute gehen ins Ausland."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-inostranstvo",
+      "sr": "inostranstvo",
+      "cyr": "иностранство",
+      "de": "Ausland",
+      "aussprache": "inosstransstwo",
+      "bsp": {
+        "sr": "Brat mi radi u inostranstvu.",
+        "cyr": "Брат ми ради у иностранству.",
+        "de": "Mein Bruder arbeitet im Ausland."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-dijaspora",
+      "sr": "dijaspora",
+      "cyr": "дијаспора",
+      "de": "Diaspora",
+      "aussprache": "dijasspora",
+      "bsp": {
+        "sr": "Leti dolazi dijaspora iz Nemačke.",
+        "cyr": "Лети долази дијаспора из Немачке.",
+        "de": "Im Sommer kommt die Diaspora aus Deutschland."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-problem",
+      "sr": "problem je u tome što…",
+      "cyr": "проблем је у томе што…",
+      "de": "das Problem ist, dass …",
+      "aussprache": "problem je u tome schto",
+      "bsp": {
+        "sr": "Problem je u tome što nema dovoljno posla.",
+        "cyr": "Проблем је у томе што нема довољно посла.",
+        "de": "Das Problem ist, dass es nicht genug Arbeit gibt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e27-promena",
+      "sr": "promena",
+      "cyr": "промена",
+      "de": "Veränderung",
+      "aussprache": "promena",
+      "bsp": {
+        "sr": "Grad se mnogo promenio poslednjih godina.",
+        "cyr": "Град се много променио последњих година.",
+        "de": "Die Stadt hat sich in den letzten Jahren sehr verändert."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-zivotni-standard",
+      "sr": "životni standard",
+      "cyr": "животни стандард",
+      "de": "Lebensstandard",
+      "aussprache": "zhiwotni sstandard",
+      "bsp": {
+        "sr": "Životni standard je niži nego u Nemačkoj.",
+        "cyr": "Животни стандард је нижи него у Немачкој.",
+        "de": "Der Lebensstandard ist niedriger als in Deutschland."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e27-okolina",
+      "sr": "životna sredina",
+      "cyr": "животна средина",
+      "de": "Umwelt",
+      "aussprache": "zhiwotna ssredina",
+      "bsp": {
+        "sr": "Treba više da brinemo o životnoj sredini.",
+        "cyr": "Треба више да бринемо о животној средини.",
+        "de": "Wir sollten uns mehr um die Umwelt kümmern."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Trees"
+    },
+    {
+      "id": "e27-zagadjenje",
+      "sr": "zagađenje",
+      "cyr": "загађење",
+      "de": "Verschmutzung",
+      "aussprache": "sagadjenje",
+      "bsp": {
+        "sr": "Zimi je zagađenje vazduha veliko.",
+        "cyr": "Зими је загађење ваздуха велико.",
+        "de": "Im Winter ist die Luftverschmutzung hoch."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e27-po-mom-misljenju",
+      "sr": "po mom mišljenju",
+      "cyr": "по мом мишљењу",
+      "de": "meiner Meinung nach",
+      "aussprache": "po mom mischljenju",
+      "bsp": {
+        "sr": "Po mom mišljenju, treba više ulagati u škole.",
+        "cyr": "По мом мишљењу, треба више улагати у школе.",
+        "de": "Meiner Meinung nach sollte man mehr in Schulen investieren."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e27-kod-vas",
+      "sr": "kako je to kod vas?",
+      "cyr": "како је то код вас?",
+      "de": "wie ist das bei euch?",
+      "aussprache": "kako je to kod wass",
+      "bsp": {
+        "sr": "Kod nas su kirije visoke. Kako je to kod vas?",
+        "cyr": "Код нас су кирије високе. Како је то код вас?",
+        "de": "Bei uns sind die Mieten hoch. Wie ist das bei euch?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e27-ne-bih-o-tome",
+      "sr": "ne bih o tome",
+      "cyr": "не бих о томе",
+      "de": "darüber möchte ich lieber nicht reden",
+      "aussprache": "ne bich o tome",
+      "bsp": {
+        "sr": "Izvini, ne bih o tome.",
+        "cyr": "Извини, не бих о томе.",
+        "de": "Entschuldige, darüber möchte ich lieber nicht reden."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e27-svet",
+      "sr": "svet",
+      "cyr": "свет",
+      "de": "Welt",
+      "aussprache": "sswet",
+      "bsp": {
+        "sr": "Svet je mali!",
+        "cyr": "Свет је мали!",
+        "de": "Die Welt ist klein!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e27-l1",
+      "titel": "Neuigkeiten",
+      "eintraege": [
+        "e27-vesti",
+        "e27-procitao",
+        "e27-cuo",
+        "e27-svet"
+      ]
+    },
+    {
+      "id": "e27-l2",
+      "titel": "Alltag und Geld",
+      "eintraege": [
+        "e27-cene",
+        "e27-ekonomija",
+        "e27-zivotni-standard",
+        "e27-problem"
+      ]
+    },
+    {
+      "id": "e27-l3",
+      "titel": "Politik vorsichtig",
+      "eintraege": [
+        "e27-izbori",
+        "e27-politika",
+        "e27-vlada",
+        "e27-ne-bih-o-tome"
+      ]
+    },
+    {
+      "id": "e27-l4",
+      "titel": "Gesellschaft",
+      "eintraege": [
+        "e27-mladi",
+        "e27-inostranstvo",
+        "e27-dijaspora",
+        "e27-promena",
+        "e27-kod-vas"
+      ]
+    },
+    {
+      "id": "e27-l5",
+      "titel": "Umwelt und Meinung",
+      "eintraege": [
+        "e27-okolina",
+        "e27-zagadjenje",
+        "e27-po-mom-misljenju"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e27-d1",
+      "titel": "Beim Kaffee über Neuigkeiten",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Jesi li čuo da otvaraju novu liniju metroa?",
+          "de": "Hast du gehört, dass sie eine neue U-Bahn-Linie eröffnen?",
+          "cyr": "Јеси ли чуо да отварају нову линију метроа?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Nisam. Kada?",
+          "de": "Nein. Wann?",
+          "falsch": [
+            "Nisam, vlada je zagađenje.",
+            "Jesam, dijaspora je metro."
+          ],
+          "cyr": "Нисам. Када?"
+        },
+        {
+          "wer": "a",
+          "sr": "Kažu za dve godine, ali ko zna.",
+          "de": "Angeblich in zwei Jahren, aber wer weiß.",
+          "cyr": "Кажу за две године, али ко зна."
+        },
+        {
+          "wer": "ich",
+          "sr": "Bilo bi super, saobraćaj je užasan. Kako je to kod vas u kraju?",
+          "de": "Das wäre super, der Verkehr ist furchtbar. Wie ist das bei euch im Viertel?",
+          "falsch": [
+            "Bilo bi super, izbori su u metrou.",
+            "Ne bih o tome, cene su svet."
+          ],
+          "cyr": "Било би супер, саобраћај је ужасан. Како је то код вас у крају?"
+        }
+      ]
+    }
+  ]
+}

@@ -53,9 +53,19 @@ export interface Dialog {
   zeilen: DialogZeile[];
 }
 
+export type Stufe = 'A1' | 'A2' | 'B1';
+
+export const STUFEN: { id: Stufe; titel: string }[] = [
+  { id: 'A1', titel: 'A1 · Grundlagen' },
+  { id: 'A2', titel: 'A2 · Alltag' },
+  { id: 'B1', titel: 'B1 · Gespräche' },
+];
+
 export interface Einheit {
   id: string;
   nr: number;
+  /** Sprachniveau (GER); fehlt es, gilt A1 */
+  stufe?: Stufe;
   titel: string;
   beschreibung: string;
   eintraege: Eintrag[];

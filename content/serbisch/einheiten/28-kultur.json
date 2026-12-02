@@ -1,0 +1,389 @@
+{
+  "id": "e28",
+  "nr": 28,
+  "stufe": "B1",
+  "titel": "Kultur und Medien",
+  "beschreibung": "Musik, Filme, Bücher und Empfehlungen.",
+  "eintraege": [
+    {
+      "id": "e28-preporuka",
+      "sr": "imaš li neku preporuku?",
+      "cyr": "имаш ли неку препоруку?",
+      "de": "hast du eine Empfehlung?",
+      "aussprache": "imasch li neku preporuku",
+      "bsp": {
+        "sr": "Tražim dobru seriju. Imaš li neku preporuku?",
+        "cyr": "Тражим добру серију. Имаш ли неку препоруку?",
+        "de": "Ich suche eine gute Serie. Hast du eine Empfehlung?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e28-preporucujem",
+      "sr": "preporučujem ti…",
+      "cyr": "препоручујем ти…",
+      "de": "ich empfehle dir …",
+      "aussprache": "preporutschujem ti",
+      "bsp": {
+        "sr": "Preporučujem ti ovaj film, odličan je.",
+        "cyr": "Препоручујем ти овај филм, одличан је.",
+        "de": "Ich empfehle dir diesen Film, er ist ausgezeichnet."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-rezija",
+      "sr": "režiser",
+      "cyr": "режисер",
+      "de": "Regisseur",
+      "aussprache": "rezhisser",
+      "bsp": {
+        "sr": "Ko je režiser tog filma?",
+        "cyr": "Ко је режисер тог филма?",
+        "de": "Wer ist der Regisseur dieses Films?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Film"
+    },
+    {
+      "id": "e28-glumac",
+      "sr": "glumac",
+      "cyr": "глумац",
+      "de": "Schauspieler",
+      "aussprache": "glumaz",
+      "bsp": {
+        "sr": "Glumci su bili odlični.",
+        "cyr": "Глумци су били одлични.",
+        "de": "Die Schauspieler waren ausgezeichnet."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Schauspielerin: glumica."
+    },
+    {
+      "id": "e28-radnja",
+      "sr": "radnja",
+      "cyr": "радња",
+      "de": "Handlung",
+      "aussprache": "radnja",
+      "bsp": {
+        "sr": "Radnja je malo komplikovana.",
+        "cyr": "Радња је мало компликована.",
+        "de": "Die Handlung ist etwas kompliziert."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-kraj",
+      "sr": "kraj",
+      "cyr": "крај",
+      "de": "Ende|Schluss",
+      "aussprache": "kraj",
+      "bsp": {
+        "sr": "Ne pričaj mi kraj!",
+        "cyr": "Не причај ми крај!",
+        "de": "Verrat mir nicht das Ende!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-titlovi",
+      "sr": "titlovi",
+      "cyr": "титлови",
+      "de": "Untertitel",
+      "aussprache": "titlowi",
+      "bsp": {
+        "sr": "Gledam filmove sa srpskim titlovima.",
+        "cyr": "Гледам филмове са српским титловима.",
+        "de": "Ich schaue Filme mit serbischen Untertiteln."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-pevac",
+      "sr": "pevač",
+      "cyr": "певач",
+      "de": "Sänger",
+      "aussprache": "pewatsch",
+      "bsp": {
+        "sr": "Ko ti je omiljeni pevač?",
+        "cyr": "Ко ти је омиљени певач?",
+        "de": "Wer ist dein Lieblingssänger?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mic",
+      "hinweis": "Sängerin: pevačica."
+    },
+    {
+      "id": "e28-pesma",
+      "sr": "pesma",
+      "cyr": "песма",
+      "de": "Lied|Gedicht",
+      "aussprache": "pessma",
+      "bsp": {
+        "sr": "Ova pesma me podseća na leto.",
+        "cyr": "Ова песма ме подсећа на лето.",
+        "de": "Dieses Lied erinnert mich an den Sommer."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Music"
+    },
+    {
+      "id": "e28-tekst",
+      "sr": "tekst pesme",
+      "cyr": "текст песме",
+      "de": "Liedtext",
+      "aussprache": "teksst pessme",
+      "bsp": {
+        "sr": "Ne razumem ceo tekst pesme.",
+        "cyr": "Не разумем цео текст песме.",
+        "de": "Ich verstehe den Liedtext nicht ganz."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-narodna",
+      "sr": "narodna muzika",
+      "cyr": "народна музика",
+      "de": "Volksmusik",
+      "aussprache": "narodna musika",
+      "bsp": {
+        "sr": "Na svadbama se svira narodna muzika.",
+        "cyr": "На свадбама се свира народна музика.",
+        "de": "Auf Hochzeiten wird Volksmusik gespielt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-pisac",
+      "sr": "pisac",
+      "cyr": "писац",
+      "de": "Schriftsteller",
+      "aussprache": "pissaz",
+      "bsp": {
+        "sr": "Andrić je poznati srpski pisac.",
+        "cyr": "Андрић је познати српски писац.",
+        "de": "Andrić ist ein bekannter serbischer Schriftsteller."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Book"
+    },
+    {
+      "id": "e28-roman",
+      "sr": "roman",
+      "cyr": "роман",
+      "de": "Roman",
+      "aussprache": "roman",
+      "bsp": {
+        "sr": "Čitam roman „Na Drini ćuprija“.",
+        "cyr": "Читам роман „На Дрини ћуприја“.",
+        "de": "Ich lese den Roman „Die Brücke über die Drina“."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-izlozba",
+      "sr": "izložba",
+      "cyr": "изложба",
+      "de": "Ausstellung",
+      "aussprache": "islozhba",
+      "bsp": {
+        "sr": "Ima nova izložba u muzeju.",
+        "cyr": "Има нова изложба у музеју.",
+        "de": "Im Museum gibt es eine neue Ausstellung."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-muzej",
+      "sr": "muzej",
+      "cyr": "музеј",
+      "de": "Museum",
+      "aussprache": "musej",
+      "bsp": {
+        "sr": "Muzej je besplatan nedeljom.",
+        "cyr": "Музеј је бесплатан недељом.",
+        "de": "Das Museum ist sonntags kostenlos."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Landmark"
+    },
+    {
+      "id": "e28-podseca",
+      "sr": "podseća me na…",
+      "cyr": "подсећа ме на…",
+      "de": "es erinnert mich an …",
+      "aussprache": "podssetja me na",
+      "bsp": {
+        "sr": "Ovaj grad me podseća na Beč.",
+        "cyr": "Овај град ме подсећа на Беч.",
+        "de": "Diese Stadt erinnert mich an Wien."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-vredi",
+      "sr": "vredi pogledati",
+      "cyr": "вреди погледати",
+      "de": "es lohnt sich anzuschauen",
+      "aussprache": "wredi pogledati",
+      "bsp": {
+        "sr": "Film je dug, ali vredi pogledati.",
+        "cyr": "Филм је дуг, али вреди погледати.",
+        "de": "Der Film ist lang, aber er lohnt sich."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-precenjeno",
+      "sr": "precenjeno je",
+      "cyr": "прецењено је",
+      "de": "es ist überbewertet",
+      "aussprache": "prezenjeno je",
+      "bsp": {
+        "sr": "Iskreno, mislim da je precenjeno.",
+        "cyr": "Искрено, мислим да је прецењено.",
+        "de": "Ehrlich gesagt finde ich es überbewertet."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e28-dirljivo",
+      "sr": "dirljivo",
+      "cyr": "дирљиво",
+      "de": "berührend",
+      "aussprache": "dirljiwo",
+      "bsp": {
+        "sr": "Kraj je bio jako dirljiv.",
+        "cyr": "Крај је био јако дирљив.",
+        "de": "Das Ende war sehr berührend."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e28-smesno",
+      "sr": "smešno",
+      "cyr": "смешно",
+      "de": "lustig|witzig",
+      "aussprache": "ssmeschno",
+      "bsp": {
+        "sr": "Ovo je najsmešniji film koji sam gledao.",
+        "cyr": "Ово је најсмешнији филм који сам гледао.",
+        "de": "Das ist der lustigste Film, den ich gesehen habe."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Laugh"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e28-l1",
+      "titel": "Empfehlungen",
+      "eintraege": [
+        "e28-preporuka",
+        "e28-preporucujem",
+        "e28-vredi",
+        "e28-precenjeno"
+      ]
+    },
+    {
+      "id": "e28-l2",
+      "titel": "Film",
+      "eintraege": [
+        "e28-rezija",
+        "e28-glumac",
+        "e28-radnja",
+        "e28-kraj",
+        "e28-titlovi"
+      ]
+    },
+    {
+      "id": "e28-l3",
+      "titel": "Musik",
+      "eintraege": [
+        "e28-pevac",
+        "e28-pesma",
+        "e28-tekst",
+        "e28-narodna"
+      ]
+    },
+    {
+      "id": "e28-l4",
+      "titel": "Lesen und Museen",
+      "eintraege": [
+        "e28-pisac",
+        "e28-roman",
+        "e28-izlozba",
+        "e28-muzej"
+      ]
+    },
+    {
+      "id": "e28-l5",
+      "titel": "Eindrücke",
+      "eintraege": [
+        "e28-podseca",
+        "e28-dirljivo",
+        "e28-smesno"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e28-d1",
+      "titel": "Filmabend",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Šta da gledamo večeras?",
+          "de": "Was sollen wir heute Abend schauen?",
+          "cyr": "Шта да гледамо вечерас?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Imaš li neku preporuku? Može nešto srpsko, sa titlovima.",
+          "de": "Hast du eine Empfehlung? Gern etwas Serbisches, mit Untertiteln.",
+          "falsch": [
+            "Imaš li neki kraj? Titlovi su pevač.",
+            "Preporučujem ti muzej, smešan je."
+          ],
+          "cyr": "Имаш ли неку препоруку? Може нешто српско, са титловима."
+        },
+        {
+          "wer": "a",
+          "sr": "„Ko to tamo peva“ je klasik. Smešno je i dirljivo.",
+          "de": "„Wer singt denn da?“ ist ein Klassiker. Lustig und berührend.",
+          "cyr": "„Ко то тамо пева“ је класик. Смешно је и дирљиво."
+        },
+        {
+          "wer": "ich",
+          "sr": "Super, čuo sam da vredi pogledati.",
+          "de": "Super, ich habe gehört, dass er sich lohnt.",
+          "falsch": [
+            "Super, ne pričaj mi radnju juče.",
+            "Glumac je precenjen roman."
+          ],
+          "cyr": "Супер, чуо сам да вреди погледати."
+        }
+      ]
+    }
+  ]
+}

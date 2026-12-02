@@ -1,0 +1,424 @@
+{
+  "id": "e15",
+  "nr": 15,
+  "stufe": "A2",
+  "titel": "Freizeit und Hobbys",
+  "beschreibung": "Sport, Kultur, Ausgehen und Verabreden.",
+  "eintraege": [
+    {
+      "id": "e15-slobodno",
+      "sr": "slobodno vreme",
+      "cyr": "слободно време",
+      "de": "Freizeit",
+      "aussprache": "sslobodno wreme",
+      "bsp": {
+        "sr": "Šta radiš u slobodno vreme?",
+        "cyr": "Шта радиш у слободно време?",
+        "de": "Was machst du in deiner Freizeit?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e15-hobi",
+      "sr": "imaš li neki hobi?",
+      "cyr": "имаш ли неки хоби?",
+      "de": "hast du ein Hobby?",
+      "aussprache": "imasch li neki chobi",
+      "bsp": {
+        "sr": "Imaš li neki hobi? – Volim da kuvam.",
+        "cyr": "Имаш ли неки хоби? – Волим да кувам.",
+        "de": "Hast du ein Hobby? – Ich koche gern."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e15-fudbal",
+      "sr": "igram fudbal",
+      "cyr": "играм фудбал",
+      "de": "ich spiele Fußball",
+      "aussprache": "igram fudbal",
+      "bsp": {
+        "sr": "Igram fudbal sa kolegama.",
+        "cyr": "Играм фудбал са колегама.",
+        "de": "Ich spiele mit Kollegen Fußball."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Spiele und Sport: igram; Instrumente: sviram."
+    },
+    {
+      "id": "e15-sviram",
+      "sr": "sviram gitaru",
+      "cyr": "свирам гитару",
+      "de": "ich spiele Gitarre",
+      "aussprache": "sswiram gitaru",
+      "bsp": {
+        "sr": "Sviram gitaru od detinjstva.",
+        "cyr": "Свирам гитару од детињства.",
+        "de": "Ich spiele seit meiner Kindheit Gitarre."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Music"
+    },
+    {
+      "id": "e15-trcim",
+      "sr": "trčim",
+      "cyr": "трчим",
+      "de": "ich laufe|ich jogge",
+      "aussprache": "trtschim",
+      "bsp": {
+        "sr": "Trčim tri puta nedeljno.",
+        "cyr": "Трчим три пута недељно.",
+        "de": "Ich laufe dreimal pro Woche."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Footprints"
+    },
+    {
+      "id": "e15-plivam",
+      "sr": "plivam",
+      "cyr": "пливам",
+      "de": "ich schwimme",
+      "aussprache": "pliwam",
+      "bsp": {
+        "sr": "Leti plivam svaki dan.",
+        "cyr": "Лети пливам сваки дан.",
+        "de": "Im Sommer schwimme ich jeden Tag."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Waves"
+    },
+    {
+      "id": "e15-teretana",
+      "sr": "teretana",
+      "cyr": "теретана",
+      "de": "Fitnessstudio",
+      "aussprache": "teretana",
+      "bsp": {
+        "sr": "Posle posla idem u teretanu.",
+        "cyr": "После посла идем у теретану.",
+        "de": "Nach der Arbeit gehe ich ins Fitnessstudio."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Dumbbell"
+    },
+    {
+      "id": "e15-setam",
+      "sr": "šetam",
+      "cyr": "шетам",
+      "de": "ich gehe spazieren",
+      "aussprache": "schetam",
+      "bsp": {
+        "sr": "Nedeljom šetamo pored reke.",
+        "cyr": "Недељом шетамо поред реке.",
+        "de": "Sonntags gehen wir am Fluss spazieren."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e15-planinarenje",
+      "sr": "planinarenje",
+      "cyr": "планинарење",
+      "de": "Wandern",
+      "aussprache": "planinarenje",
+      "bsp": {
+        "sr": "Volim planinarenje.",
+        "cyr": "Волим планинарење.",
+        "de": "Ich wandere gern."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mountain"
+    },
+    {
+      "id": "e15-citam",
+      "sr": "čitam",
+      "cyr": "читам",
+      "de": "ich lese",
+      "aussprache": "tschitam",
+      "bsp": {
+        "sr": "Uveče čitam pre spavanja.",
+        "cyr": "Увече читам пре спавања.",
+        "de": "Abends lese ich vor dem Schlafen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Book"
+    },
+    {
+      "id": "e15-knjiga",
+      "sr": "knjiga",
+      "cyr": "књига",
+      "de": "Buch",
+      "aussprache": "knjiga",
+      "bsp": {
+        "sr": "Ova knjiga je odlična.",
+        "cyr": "Ова књига је одлична.",
+        "de": "Dieses Buch ist ausgezeichnet."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Book"
+    },
+    {
+      "id": "e15-serija",
+      "sr": "gledam seriju",
+      "cyr": "гледам серију",
+      "de": "ich schaue eine Serie",
+      "aussprache": "gledam sseriju",
+      "bsp": {
+        "sr": "Gledam jednu dobru seriju.",
+        "cyr": "Гледам једну добру серију.",
+        "de": "Ich schaue gerade eine gute Serie."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e15-bioskop",
+      "sr": "bioskop",
+      "cyr": "биоскоп",
+      "de": "Kino",
+      "aussprache": "biosskop",
+      "bsp": {
+        "sr": "Hoćeš li u bioskop?",
+        "cyr": "Хоћеш ли у биоскоп?",
+        "de": "Willst du ins Kino?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Film"
+    },
+    {
+      "id": "e15-pozoriste",
+      "sr": "pozorište",
+      "cyr": "позориште",
+      "de": "Theater",
+      "aussprache": "posorischte",
+      "bsp": {
+        "sr": "Idemo u pozorište u subotu.",
+        "cyr": "Идемо у позориште у суботу.",
+        "de": "Am Samstag gehen wir ins Theater."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e15-koncert",
+      "sr": "koncert",
+      "cyr": "концерт",
+      "de": "Konzert",
+      "aussprache": "konzert",
+      "bsp": {
+        "sr": "Karte za koncert su rasprodate.",
+        "cyr": "Карте за концерт су распродате.",
+        "de": "Die Konzertkarten sind ausverkauft."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Music"
+    },
+    {
+      "id": "e15-utakmica",
+      "sr": "utakmica",
+      "cyr": "утакмица",
+      "de": "Spiel (Sport)",
+      "aussprache": "utakmiza",
+      "bsp": {
+        "sr": "Gledamo utakmicu kod Marka.",
+        "cyr": "Гледамо утакмицу код Марка.",
+        "de": "Wir schauen das Spiel bei Marko."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e15-navijam",
+      "sr": "navijam za…",
+      "cyr": "навијам за…",
+      "de": "ich bin Fan von …",
+      "aussprache": "nawijam sa",
+      "bsp": {
+        "sr": "Navijam za Partizan.",
+        "cyr": "Навијам за Партизан.",
+        "de": "Ich bin Partizan-Fan."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "navijati za + Akkusativ. Vorsicht beim Thema Zvezda oder Partizan."
+    },
+    {
+      "id": "e15-izlazimo",
+      "sr": "izlazimo",
+      "cyr": "излазимо",
+      "de": "wir gehen aus",
+      "aussprache": "islasimo",
+      "bsp": {
+        "sr": "Petkom izlazimo u grad.",
+        "cyr": "Петком излазимо у град.",
+        "de": "Freitags gehen wir in die Stadt aus."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e15-kafic",
+      "sr": "kafić",
+      "cyr": "кафић",
+      "de": "Café",
+      "aussprache": "kafitj",
+      "bsp": {
+        "sr": "Nađemo se u kafiću?",
+        "cyr": "Нађемо се у кафићу?",
+        "de": "Treffen wir uns im Café?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coffee"
+    },
+    {
+      "id": "e15-igrice",
+      "sr": "igrice",
+      "cyr": "игрице",
+      "de": "Videospiele",
+      "aussprache": "igrize",
+      "bsp": {
+        "sr": "Deca stalno igraju igrice.",
+        "cyr": "Деца стално играју игрице.",
+        "de": "Die Kinder spielen ständig Videospiele."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Gamepad2"
+    },
+    {
+      "id": "e15-nemam-vremena",
+      "sr": "nemam vremena za…",
+      "cyr": "немам времена за…",
+      "de": "ich habe keine Zeit für …",
+      "aussprache": "nemam wremena sa",
+      "bsp": {
+        "sr": "Nemam vremena za sport.",
+        "cyr": "Немам времена за спорт.",
+        "de": "Ich habe keine Zeit für Sport."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e15-zabavno",
+      "sr": "zabavno je",
+      "cyr": "забавно је",
+      "de": "es macht Spaß",
+      "aussprache": "sabawno je",
+      "bsp": {
+        "sr": "Ovo je baš zabavno!",
+        "cyr": "Ово је баш забавно!",
+        "de": "Das macht richtig Spaß!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e15-l1",
+      "titel": "Hobbys",
+      "eintraege": [
+        "e15-slobodno",
+        "e15-hobi",
+        "e15-fudbal",
+        "e15-sviram",
+        "e15-zabavno"
+      ]
+    },
+    {
+      "id": "e15-l2",
+      "titel": "Sport",
+      "eintraege": [
+        "e15-trcim",
+        "e15-plivam",
+        "e15-teretana",
+        "e15-setam",
+        "e15-planinarenje"
+      ]
+    },
+    {
+      "id": "e15-l3",
+      "titel": "Zu Hause",
+      "eintraege": [
+        "e15-citam",
+        "e15-knjiga",
+        "e15-serija",
+        "e15-igrice",
+        "e15-nemam-vremena"
+      ]
+    },
+    {
+      "id": "e15-l4",
+      "titel": "Kultur",
+      "eintraege": [
+        "e15-bioskop",
+        "e15-pozoriste",
+        "e15-koncert"
+      ]
+    },
+    {
+      "id": "e15-l5",
+      "titel": "Ausgehen",
+      "eintraege": [
+        "e15-utakmica",
+        "e15-navijam",
+        "e15-izlazimo",
+        "e15-kafic"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e15-d1",
+      "titel": "Pläne für Freitag",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Šta radiš u petak uveče?",
+          "de": "Was machst du am Freitagabend?",
+          "cyr": "Шта радиш у петак увече?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Još ništa. Imaš li neku ideju?",
+          "de": "Noch nichts. Hast du eine Idee?",
+          "falsch": [
+            "Igram gitaru u bioskopu.",
+            "Navijam za petak."
+          ],
+          "cyr": "Још ништа. Имаш ли неку идеју?"
+        },
+        {
+          "wer": "a",
+          "sr": "Ima dobar koncert u centru.",
+          "de": "Im Zentrum gibt es ein gutes Konzert.",
+          "cyr": "Има добар концерт у центру."
+        },
+        {
+          "wer": "ich",
+          "sr": "Super, idemo! U koliko sati?",
+          "de": "Super, lass uns gehen! Um wie viel Uhr?",
+          "falsch": [
+            "Super, plivam u koncertu.",
+            "Nemam vremena za utakmicu juče."
+          ],
+          "cyr": "Супер, идемо! У колико сати?"
+        }
+      ]
+    }
+  ]
+}

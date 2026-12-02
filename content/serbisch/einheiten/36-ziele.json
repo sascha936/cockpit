@@ -1,0 +1,388 @@
+{
+  "id": "e36",
+  "nr": 36,
+  "stufe": "B1",
+  "titel": "Ziele und Zukunft",
+  "beschreibung": "Pläne begründen, Vorhaben und Bedingungen für die Zukunft.",
+  "eintraege": [
+    {
+      "id": "e36-cilj",
+      "sr": "moj cilj je da…",
+      "cyr": "мој циљ је да…",
+      "de": "mein Ziel ist es, …",
+      "aussprache": "moj zilj je da",
+      "bsp": {
+        "sr": "Moj cilj je da do leta tečno pričam srpski.",
+        "cyr": "Мој циљ је да до лета течно причам српски.",
+        "de": "Mein Ziel ist es, bis zum Sommer fließend Serbisch zu sprechen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-nameravam",
+      "sr": "nameravam da…",
+      "cyr": "намеравам да…",
+      "de": "ich habe vor, …",
+      "aussprache": "namerawam da",
+      "bsp": {
+        "sr": "Nameravam da se preselim u Beograd.",
+        "cyr": "Намеравам да се преселим у Београд.",
+        "de": "Ich habe vor, nach Belgrad zu ziehen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-u-planu",
+      "sr": "u planu mi je…",
+      "cyr": "у плану ми је…",
+      "de": "ich plane …",
+      "aussprache": "u planu mi je",
+      "bsp": {
+        "sr": "U planu mi je da otvorim svoju firmu.",
+        "cyr": "У плану ми је да отворим своју фирму.",
+        "de": "Ich plane, meine eigene Firma zu gründen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-za-pet-godina",
+      "sr": "za pet godina",
+      "cyr": "за пет година",
+      "de": "in fünf Jahren",
+      "aussprache": "sa pet godina",
+      "bsp": {
+        "sr": "Gde se vidiš za pet godina?",
+        "cyr": "Где се видиш за пет година?",
+        "de": "Wo siehst du dich in fünf Jahren?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-kad-zavrsim",
+      "sr": "kad završim…",
+      "cyr": "кад завршим…",
+      "de": "wenn ich … fertig habe",
+      "aussprache": "kad sawrschim",
+      "bsp": {
+        "sr": "Kad završim projekat, idem na odmor.",
+        "cyr": "Кад завршим пројекат, идем на одмор.",
+        "de": "Wenn ich das Projekt fertig habe, gehe ich in den Urlaub."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-cim",
+      "sr": "čim",
+      "cyr": "чим",
+      "de": "sobald",
+      "aussprache": "tschim",
+      "bsp": {
+        "sr": "Javiću ti čim stignem.",
+        "cyr": "Јавићу ти чим стигнем.",
+        "de": "Ich melde mich, sobald ich ankomme."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e36-do-kraja",
+      "sr": "do kraja godine",
+      "cyr": "до краја године",
+      "de": "bis Jahresende",
+      "aussprache": "do kraja godine",
+      "bsp": {
+        "sr": "Do kraja godine želim da uštedim novac.",
+        "cyr": "До краја године желим да уштедим новац.",
+        "de": "Bis Jahresende möchte ich Geld sparen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-ustedim",
+      "sr": "da uštedim",
+      "cyr": "да уштедим",
+      "de": "sparen",
+      "aussprache": "da uschtedim",
+      "bsp": {
+        "sr": "Pokušavam da uštedim za stan.",
+        "cyr": "Покушавам да уштедим за стан.",
+        "de": "Ich versuche, für eine Wohnung zu sparen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Wallet"
+    },
+    {
+      "id": "e36-pokusacu",
+      "sr": "pokušaću da…",
+      "cyr": "покушаћу да…",
+      "de": "ich werde versuchen, …",
+      "aussprache": "pokuschatju da",
+      "bsp": {
+        "sr": "Pokušaću da dođem ranije.",
+        "cyr": "Покушаћу да дођем раније.",
+        "de": "Ich werde versuchen, früher zu kommen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-uspeti",
+      "sr": "nadam se da ću uspeti",
+      "cyr": "надам се да ћу успети",
+      "de": "ich hoffe, dass ich es schaffe",
+      "aussprache": "nadam sse da tju usspeti",
+      "bsp": {
+        "sr": "Teško je, ali nadam se da ću uspeti.",
+        "cyr": "Тешко је, али надам се да ћу успети.",
+        "de": "Es ist schwer, aber ich hoffe, ich schaffe es."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e36-zavisi-od-mene",
+      "sr": "zavisi samo od mene",
+      "cyr": "зависи само од мене",
+      "de": "es hängt nur von mir ab",
+      "aussprache": "sawissi ssamo od mene",
+      "bsp": {
+        "sr": "Sada zavisi samo od mene.",
+        "cyr": "Сада зависи само од мене.",
+        "de": "Jetzt hängt es nur von mir ab."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e36-prilika",
+      "sr": "prilika",
+      "cyr": "прилика",
+      "de": "Gelegenheit|Chance",
+      "aussprache": "prilika",
+      "bsp": {
+        "sr": "To je velika prilika za mene.",
+        "cyr": "То је велика прилика за мене.",
+        "de": "Das ist eine große Chance für mich."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e36-rizik",
+      "sr": "rizik",
+      "cyr": "ризик",
+      "de": "Risiko",
+      "aussprache": "risik",
+      "bsp": {
+        "sr": "Postoji rizik, ali vredi probati.",
+        "cyr": "Постоји ризик, али вреди пробати.",
+        "de": "Es gibt ein Risiko, aber es ist einen Versuch wert."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e36-odluka",
+      "sr": "teška odluka",
+      "cyr": "тешка одлука",
+      "de": "schwere Entscheidung",
+      "aussprache": "teschka odluka",
+      "bsp": {
+        "sr": "To je bila teška odluka.",
+        "cyr": "То је била тешка одлука.",
+        "de": "Das war eine schwere Entscheidung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-promeniti-zivot",
+      "sr": "promeniti život",
+      "cyr": "променити живот",
+      "de": "das Leben verändern",
+      "aussprache": "promeniti zhiwot",
+      "bsp": {
+        "sr": "Ova odluka će mi promeniti život.",
+        "cyr": "Ова одлука ће ми променити живот.",
+        "de": "Diese Entscheidung wird mein Leben verändern."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-jednog-dana",
+      "sr": "jednog dana",
+      "cyr": "једног дана",
+      "de": "eines Tages",
+      "aussprache": "jednog dana",
+      "bsp": {
+        "sr": "Jednog dana ću živeti na moru.",
+        "cyr": "Једног дана ћу живети на мору.",
+        "de": "Eines Tages werde ich am Meer leben."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-korak-po-korak",
+      "sr": "korak po korak",
+      "cyr": "корак по корак",
+      "de": "Schritt für Schritt",
+      "aussprache": "korak po korak",
+      "bsp": {
+        "sr": "Učim srpski korak po korak.",
+        "cyr": "Учим српски корак по корак.",
+        "de": "Ich lerne Serbisch Schritt für Schritt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-tecno",
+      "sr": "tečno",
+      "cyr": "течно",
+      "de": "fließend",
+      "aussprache": "tetschno",
+      "bsp": {
+        "sr": "Za godinu dana ću tečno pričati.",
+        "cyr": "За годину дана ћу течно причати.",
+        "de": "In einem Jahr werde ich fließend sprechen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e36-vreme-ce-pokazati",
+      "sr": "vreme će pokazati",
+      "cyr": "време ће показати",
+      "de": "die Zeit wird es zeigen",
+      "aussprache": "wreme tje pokasati",
+      "bsp": {
+        "sr": "Da li je to dobra ideja? Vreme će pokazati.",
+        "cyr": "Да ли је то добра идеја? Време ће показати.",
+        "de": "Ob das eine gute Idee ist? Die Zeit wird es zeigen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e36-drzi-mi-palceve",
+      "sr": "drži mi palčeve",
+      "cyr": "држи ми палчеве",
+      "de": "drück mir die Daumen",
+      "aussprache": "drzhi mi paltschewe",
+      "bsp": {
+        "sr": "Sutra imam ispit, drži mi palčeve!",
+        "cyr": "Сутра имам испит, држи ми палчеве!",
+        "de": "Morgen habe ich eine Prüfung, drück mir die Daumen!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e36-l1",
+      "titel": "Ziele",
+      "eintraege": [
+        "e36-cilj",
+        "e36-nameravam",
+        "e36-u-planu",
+        "e36-za-pet-godina"
+      ]
+    },
+    {
+      "id": "e36-l2",
+      "titel": "Zeitpunkte",
+      "eintraege": [
+        "e36-kad-zavrsim",
+        "e36-cim",
+        "e36-do-kraja",
+        "e36-jednog-dana"
+      ]
+    },
+    {
+      "id": "e36-l3",
+      "titel": "Sich anstrengen",
+      "eintraege": [
+        "e36-ustedim",
+        "e36-pokusacu",
+        "e36-uspeti",
+        "e36-korak-po-korak",
+        "e36-tecno"
+      ]
+    },
+    {
+      "id": "e36-l4",
+      "titel": "Entscheiden",
+      "eintraege": [
+        "e36-zavisi-od-mene",
+        "e36-prilika",
+        "e36-rizik",
+        "e36-odluka",
+        "e36-promeniti-zivot"
+      ]
+    },
+    {
+      "id": "e36-l5",
+      "titel": "Abwarten",
+      "eintraege": [
+        "e36-vreme-ce-pokazati",
+        "e36-drzi-mi-palceve"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e36-d1",
+      "titel": "Pläne fürs nächste Jahr",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Šta ti je u planu za sledeću godinu?",
+          "de": "Was hast du nächstes Jahr vor?",
+          "cyr": "Шта ти је у плану за следећу годину?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Moj cilj je da tečno pričam srpski. Učim korak po korak.",
+          "de": "Mein Ziel ist es, fließend Serbisch zu sprechen. Ich lerne Schritt für Schritt.",
+          "falsch": [
+            "Moj cilj je da sam tečno juče.",
+            "Vreme će pokazati moj cilj prošle godine."
+          ],
+          "cyr": "Мој циљ је да течно причам српски. Учим корак по корак."
+        },
+        {
+          "wer": "a",
+          "sr": "Svaka čast! A posle?",
+          "de": "Respekt! Und danach?",
+          "cyr": "Свака част! А после?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ako sve bude kako treba, nameravam da se preselim u Beograd.",
+          "de": "Wenn alles klappt, habe ich vor, nach Belgrad zu ziehen.",
+          "falsch": [
+            "Ako budem juče, preseliću se prošle godine.",
+            "Drži mi palčeve, ja sam rizik."
+          ],
+          "cyr": "Ако све буде како треба, намеравам да се преселим у Београд."
+        },
+        {
+          "wer": "a",
+          "sr": "Držim ti palčeve!",
+          "de": "Ich drücke dir die Daumen!",
+          "cyr": "Држим ти палчеве!"
+        }
+      ]
+    }
+  ]
+}

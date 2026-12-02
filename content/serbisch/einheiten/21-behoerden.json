@@ -1,0 +1,407 @@
+{
+  "id": "e21",
+  "nr": 21,
+  "stufe": "A2",
+  "titel": "Bank, Post und Ämter",
+  "beschreibung": "Geld, Pakete, Formulare und Notfälle.",
+  "eintraege": [
+    {
+      "id": "e21-banka",
+      "sr": "banka",
+      "cyr": "банка",
+      "de": "Bank",
+      "aussprache": "banka",
+      "bsp": {
+        "sr": "Banka radi do pet.",
+        "cyr": "Банка ради до пет.",
+        "de": "Die Bank hat bis fünf geöffnet."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Landmark"
+    },
+    {
+      "id": "e21-bankomat",
+      "sr": "bankomat",
+      "cyr": "банкомат",
+      "de": "Geldautomat",
+      "aussprache": "bankomat",
+      "bsp": {
+        "sr": "Gde je najbliži bankomat?",
+        "cyr": "Где је најближи банкомат?",
+        "de": "Wo ist der nächste Geldautomat?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "CreditCard"
+    },
+    {
+      "id": "e21-podignem",
+      "sr": "moram da podignem novac",
+      "cyr": "морам да подигнем новац",
+      "de": "ich muss Geld abheben",
+      "aussprache": "moram da podignem nowaz",
+      "bsp": {
+        "sr": "Sačekaj, moram da podignem novac.",
+        "cyr": "Сачекај, морам да подигнем новац.",
+        "de": "Warte, ich muss Geld abheben."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Banknote"
+    },
+    {
+      "id": "e21-menjacnica",
+      "sr": "menjačnica",
+      "cyr": "мењачница",
+      "de": "Wechselstube",
+      "aussprache": "menjatschniza",
+      "bsp": {
+        "sr": "U menjačnici je bolji kurs.",
+        "cyr": "У мењачници је бољи курс.",
+        "de": "In der Wechselstube ist der Kurs besser."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coins"
+    },
+    {
+      "id": "e21-kurs",
+      "sr": "kurs",
+      "cyr": "курс",
+      "de": "Wechselkurs",
+      "aussprache": "kurss",
+      "bsp": {
+        "sr": "Kakav je danas kurs evra?",
+        "cyr": "Какав је данас курс евра?",
+        "de": "Wie steht heute der Euro?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e21-racun-banka",
+      "sr": "otvoriti račun",
+      "cyr": "отворити рачун",
+      "de": "ein Konto eröffnen",
+      "aussprache": "otworiti ratschun",
+      "bsp": {
+        "sr": "Želim da otvorim račun.",
+        "cyr": "Желим да отворим рачун.",
+        "de": "Ich möchte ein Konto eröffnen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e21-posta",
+      "sr": "pošta",
+      "cyr": "пошта",
+      "de": "Post",
+      "aussprache": "poschta",
+      "bsp": {
+        "sr": "Pošta je zatvorena nedeljom.",
+        "cyr": "Пошта је затворена недељом.",
+        "de": "Die Post ist sonntags geschlossen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mail"
+    },
+    {
+      "id": "e21-paket",
+      "sr": "paket",
+      "cyr": "пакет",
+      "de": "Paket",
+      "aussprache": "paket",
+      "bsp": {
+        "sr": "Stigao mi je paket iz Nemačke.",
+        "cyr": "Стигао ми је пакет из Немачке.",
+        "de": "Ein Paket aus Deutschland ist angekommen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e21-posaljem",
+      "sr": "da pošaljem pismo",
+      "cyr": "да пошаљем писмо",
+      "de": "einen Brief schicken",
+      "aussprache": "da poschaljem pissmo",
+      "bsp": {
+        "sr": "Moram da pošaljem pismo u Nemačku.",
+        "cyr": "Морам да пошаљем писмо у Немачку.",
+        "de": "Ich muss einen Brief nach Deutschland schicken."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e21-adresa",
+      "sr": "adresa",
+      "cyr": "адреса",
+      "de": "Adresse",
+      "aussprache": "adressa",
+      "bsp": {
+        "sr": "Koja je vaša adresa?",
+        "cyr": "Која је ваша адреса?",
+        "de": "Wie ist Ihre Adresse?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "MapPin"
+    },
+    {
+      "id": "e21-licna",
+      "sr": "lična karta",
+      "cyr": "лична карта",
+      "de": "Personalausweis",
+      "aussprache": "litschna karta",
+      "bsp": {
+        "sr": "Lična karta, molim.",
+        "cyr": "Лична карта, молим.",
+        "de": "Den Ausweis, bitte."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e21-formular",
+      "sr": "formular",
+      "cyr": "формулар",
+      "de": "Formular",
+      "aussprache": "formular",
+      "bsp": {
+        "sr": "Popunite ovaj formular.",
+        "cyr": "Попуните овај формулар.",
+        "de": "Füllen Sie dieses Formular aus."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e21-potpisite",
+      "sr": "potpišite ovde",
+      "cyr": "потпишите овде",
+      "de": "unterschreiben Sie hier",
+      "aussprache": "potpischite owde",
+      "bsp": {
+        "sr": "Potpišite ovde i ovde.",
+        "cyr": "Потпишите овде и овде.",
+        "de": "Unterschreiben Sie hier und hier."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e21-red",
+      "sr": "red",
+      "cyr": "ред",
+      "de": "Warteschlange",
+      "aussprache": "red",
+      "bsp": {
+        "sr": "Ispred šaltera je veliki red.",
+        "cyr": "Испред шалтера је велики ред.",
+        "de": "Vor dem Schalter ist eine lange Schlange."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e21-cekam-red",
+      "sr": "čekam u redu",
+      "cyr": "чекам у реду",
+      "de": "ich stehe an",
+      "aussprache": "tschekam u redu",
+      "bsp": {
+        "sr": "Čekam u redu već pola sata.",
+        "cyr": "Чекам у реду већ пола сата.",
+        "de": "Ich stehe schon eine halbe Stunde an."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e21-salter",
+      "sr": "šalter",
+      "cyr": "шалтер",
+      "de": "Schalter",
+      "aussprache": "schalter",
+      "bsp": {
+        "sr": "Idite na šalter broj tri.",
+        "cyr": "Идите на шалтер број три.",
+        "de": "Gehen Sie zu Schalter Nummer drei."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e21-policija",
+      "sr": "policija",
+      "cyr": "полиција",
+      "de": "Polizei",
+      "aussprache": "polizija",
+      "bsp": {
+        "sr": "Zovite policiju!",
+        "cyr": "Зовите полицију!",
+        "de": "Rufen Sie die Polizei!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Notruf Polizei in Serbien: 192."
+    },
+    {
+      "id": "e21-izgubio-novcanik",
+      "sr": "izgubio sam novčanik",
+      "cyr": "изгубио сам новчаник",
+      "de": "ich habe meinen Geldbeutel verloren",
+      "aussprache": "isgubio ssam nowtschanik",
+      "bsp": {
+        "sr": "Izgubio sam novčanik u autobusu.",
+        "cyr": "Изгубио сам новчаник у аутобусу.",
+        "de": "Ich habe meinen Geldbeutel im Bus verloren."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Wallet",
+      "hinweis": "Frauen: izgubila sam."
+    },
+    {
+      "id": "e21-ukraden",
+      "sr": "ukraden mi je telefon",
+      "cyr": "украден ми је телефон",
+      "de": "mir wurde das Handy gestohlen",
+      "aussprache": "ukraden mi je telefon",
+      "bsp": {
+        "sr": "Ukraden mi je telefon u gradu.",
+        "cyr": "Украден ми је телефон у граду.",
+        "de": "In der Stadt wurde mir das Handy gestohlen."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Smartphone"
+    },
+    {
+      "id": "e21-dokumenta",
+      "sr": "dokumenta",
+      "cyr": "документа",
+      "de": "Dokumente|Unterlagen",
+      "aussprache": "dokumenta",
+      "bsp": {
+        "sr": "Sva dokumenta su u fascikli.",
+        "cyr": "Сва документа су у фасцикли.",
+        "de": "Alle Unterlagen sind in der Mappe."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "needs_review": true
+    },
+    {
+      "id": "e21-pomoc",
+      "sr": "možete li da mi pomognete?",
+      "cyr": "можете ли да ми помогнете?",
+      "de": "können Sie mir helfen?",
+      "aussprache": "mozhete li da mi pomognete",
+      "bsp": {
+        "sr": "Izvinite, možete li da mi pomognete?",
+        "cyr": "Извините, можете ли да ми помогнете?",
+        "de": "Entschuldigung, können Sie mir helfen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e21-l1",
+      "titel": "Geld",
+      "eintraege": [
+        "e21-banka",
+        "e21-bankomat",
+        "e21-podignem",
+        "e21-menjacnica",
+        "e21-kurs",
+        "e21-racun-banka"
+      ]
+    },
+    {
+      "id": "e21-l2",
+      "titel": "Post",
+      "eintraege": [
+        "e21-posta",
+        "e21-paket",
+        "e21-posaljem",
+        "e21-adresa"
+      ]
+    },
+    {
+      "id": "e21-l3",
+      "titel": "Formulare",
+      "eintraege": [
+        "e21-licna",
+        "e21-formular",
+        "e21-potpisite",
+        "e21-dokumenta"
+      ]
+    },
+    {
+      "id": "e21-l4",
+      "titel": "Am Schalter",
+      "eintraege": [
+        "e21-red",
+        "e21-cekam-red",
+        "e21-salter",
+        "e21-pomoc"
+      ]
+    },
+    {
+      "id": "e21-l5",
+      "titel": "Notfälle",
+      "eintraege": [
+        "e21-policija",
+        "e21-izgubio-novcanik",
+        "e21-ukraden"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e21-d1",
+      "titel": "Auf der Post",
+      "zeilen": [
+        {
+          "wer": "ich",
+          "sr": "Dobar dan. Želim da pošaljem ovaj paket u Nemačku.",
+          "de": "Guten Tag. Ich möchte dieses Paket nach Deutschland schicken.",
+          "falsch": [
+            "Dobar dan. Želim da podignem paket u bankomatu.",
+            "Ukraden mi je red."
+          ],
+          "cyr": "Добар дан. Желим да пошаљем овај пакет у Немачку."
+        },
+        {
+          "wer": "a",
+          "sr": "Popunite ovaj formular, molim vas.",
+          "de": "Füllen Sie bitte dieses Formular aus.",
+          "cyr": "Попуните овај формулар, молим вас."
+        },
+        {
+          "wer": "ich",
+          "sr": "Gde treba da se potpišem?",
+          "de": "Wo muss ich unterschreiben?",
+          "falsch": [
+            "Gde je moja lična policija?",
+            "Koji je kurs formulara?"
+          ],
+          "cyr": "Где треба да се потпишем?"
+        },
+        {
+          "wer": "a",
+          "sr": "Ovde, dole desno.",
+          "de": "Hier, unten rechts.",
+          "cyr": "Овде, доле десно."
+        }
+      ]
+    }
+  ]
+}

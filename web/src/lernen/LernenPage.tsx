@@ -15,6 +15,7 @@ import {
   type Einheit,
   type Eintrag,
   type WiederholModus,
+  STUFEN,
 } from '../../../shared/src/lernen';
 import { Empty, PageHeader, Section, useSnackbar } from '../components/ui';
 import { EINHEITEN, KYRILLISCH, eintragNachId } from './content';
@@ -310,32 +311,43 @@ export function LernenPage() {
         </button>
       </Section>
 
-      <Section title="Lernpfad">
-        {EINHEITEN.length === 0 && <Empty title="Keine Inhalte gefunden" text="Die Lerninhalte liegen in content/serbisch." />}
-        {EINHEITEN.map((u) => {
-          const offen = einheitOffen(s, u);
-          const fertig = einheitFertig(s, u);
-          const done = u.lektionen.filter((l) => s.lektionen[l.id]).length;
-          const aktiv = offen && !fertig;
-          return (
-            <button key={u.id} className={`row pfad-einheit${fertig ? ' fertig' : aktiv ? ' aktiv' : ''}${offen ? '' : ' gesperrt'}`} onClick={() => (offen ? gehe({ einheit: u.id }) : snack('Wird nach der vorherigen Einheit freigeschaltet'))} aria-disabled={!offen}>
-              <span className="einheit-nr">{fertig ? <Check size={16} strokeWidth={2.5} /> : offen ? u.nr : <Lock size={14} strokeWidth={2} />}</span>
-              <div className="row-main">
-                <div className="row-title">{u.titel}</div>
-                <div className="row-sub">
-                  {done} von {u.lektionen.length} Lektionen{s.tests[u.id]?.bestanden ? ' · Test bestanden' : ''}
-                </div>
-                {offen && !fertig && (
-                  <div className="mini-balken">
-                    <span style={{ width: `${(done / u.lektionen.length) * 100}%` }} />
+      {EINHEITEN.length === 0 && (
+        <Section title="Lernpfad">
+          <Empty title="Keine Inhalte gefunden" text="Die Lerninhalte liegen in content/serbisch." />
+        </Section>
+      )}
+      {STUFEN.map((st) => {
+        const liste = EINHEITEN.filter((u) => (u.stufe ?? 'A1') === st.id);
+        if (!liste.length) return null;
+        const fertigeAnzahl = liste.filter((u) => einheitFertig(s, u)).length;
+        return (
+          <Section key={st.id} title={st.titel} action={<span className="section-title" style={{ fontWeight: 400 }}>{fertigeAnzahl} von {liste.length}</span>}>
+            {liste.map((u) => {
+              const offen = einheitOffen(s, u);
+              const fertig = einheitFertig(s, u);
+              const done = u.lektionen.filter((l) => s.lektionen[l.id]).length;
+              const aktiv = offen && !fertig;
+              return (
+                <button key={u.id} className={`row pfad-einheit${fertig ? ' fertig' : aktiv ? ' aktiv' : ''}${offen ? '' : ' gesperrt'}`} onClick={() => (offen ? gehe({ einheit: u.id }) : snack('Wird nach der vorherigen Einheit freigeschaltet'))} aria-disabled={!offen}>
+                  <span className="einheit-nr">{fertig ? <Check size={16} strokeWidth={2.5} /> : offen ? u.nr : <Lock size={14} strokeWidth={2} />}</span>
+                  <div className="row-main">
+                    <div className="row-title">{u.titel}</div>
+                    <div className="row-sub">
+                      {done} von {u.lektionen.length} Lektionen{s.tests[u.id]?.bestanden ? ' · Test bestanden' : ''}
+                    </div>
+                    {offen && !fertig && (
+                      <div className="mini-balken">
+                        <span style={{ width: `${(done / u.lektionen.length) * 100}%` }} />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <ChevronRight size={18} className="row-chevron" aria-hidden />
-            </button>
-          );
-        })}
-      </Section>
+                  <ChevronRight size={18} className="row-chevron" aria-hidden />
+                </button>
+              );
+            })}
+          </Section>
+        );
+      })}
     </>
   );
 }

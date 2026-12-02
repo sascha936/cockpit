@@ -1,0 +1,388 @@
+{
+  "id": "e30",
+  "nr": 30,
+  "stufe": "B1",
+  "titel": "Erinnerungen und Kindheit",
+  "beschreibung": "Von früher erzählen, Gewohnheiten der Vergangenheit.",
+  "eintraege": [
+    {
+      "id": "e30-kad-sam-bio-mali",
+      "sr": "kad sam bio mali",
+      "cyr": "кад сам био мали",
+      "de": "als ich klein war",
+      "aussprache": "kad ssam bio mali",
+      "bsp": {
+        "sr": "Kad sam bio mali, živeli smo na selu.",
+        "cyr": "Кад сам био мали, живели смо на селу.",
+        "de": "Als ich klein war, lebten wir auf dem Land."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: kad sam bila mala."
+    },
+    {
+      "id": "e30-u-detinjstvu",
+      "sr": "u detinjstvu",
+      "cyr": "у детињству",
+      "de": "in der Kindheit",
+      "aussprache": "u detinjsstwu",
+      "bsp": {
+        "sr": "U detinjstvu sam stalno bio napolju.",
+        "cyr": "У детињству сам стално био напољу.",
+        "de": "In meiner Kindheit war ich ständig draußen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-secam-se",
+      "sr": "sećam se",
+      "cyr": "сећам се",
+      "de": "ich erinnere mich",
+      "aussprache": "ssetjam sse",
+      "bsp": {
+        "sr": "Sećam se tog leta kao da je bilo juče.",
+        "cyr": "Сећам се тог лета као да је било јуче.",
+        "de": "Ich erinnere mich an diesen Sommer, als wäre es gestern gewesen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "sećati se + Genitiv."
+    },
+    {
+      "id": "e30-ne-secam",
+      "sr": "ne sećam se",
+      "cyr": "не сећам се",
+      "de": "ich erinnere mich nicht",
+      "aussprache": "ne ssetjam sse",
+      "bsp": {
+        "sr": "Ne sećam se kako se zvao.",
+        "cyr": "Не сећам се како се звао.",
+        "de": "Ich erinnere mich nicht, wie er hieß."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-nekada",
+      "sr": "nekada je bilo…",
+      "cyr": "некада је било…",
+      "de": "früher war es …",
+      "aussprache": "nekada je bilo",
+      "bsp": {
+        "sr": "Nekada je bilo drugačije.",
+        "cyr": "Некада је било другачије.",
+        "de": "Früher war es anders."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-igrali-smo",
+      "sr": "igrali smo se",
+      "cyr": "играли смо се",
+      "de": "wir haben gespielt",
+      "aussprache": "igrali ssmo sse",
+      "bsp": {
+        "sr": "Igrali smo se na ulici do mraka.",
+        "cyr": "Играли смо се на улици до мрака.",
+        "de": "Wir haben bis zur Dunkelheit auf der Straße gespielt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-skola",
+      "sr": "išao sam u školu u…",
+      "cyr": "ишао сам у школу у…",
+      "de": "ich ging in … zur Schule",
+      "aussprache": "ischao ssam u schkolu u",
+      "bsp": {
+        "sr": "Išao sam u školu u Minhenu.",
+        "cyr": "Ишао сам у школу у Минхену.",
+        "de": "Ich bin in München zur Schule gegangen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: išla sam."
+    },
+    {
+      "id": "e30-uciteljica",
+      "sr": "moja učiteljica",
+      "cyr": "моја учитељица",
+      "de": "meine Lehrerin",
+      "aussprache": "moja utschiteljiza",
+      "bsp": {
+        "sr": "Moja učiteljica je bila jako stroga.",
+        "cyr": "Моја учитељица је била јако строга.",
+        "de": "Meine Lehrerin war sehr streng."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-raspust",
+      "sr": "letnji raspust",
+      "cyr": "летњи распуст",
+      "de": "Sommerferien",
+      "aussprache": "letnji rasspusst",
+      "bsp": {
+        "sr": "Leti smo za raspust išli kod bake.",
+        "cyr": "Лети смо за распуст ишли код баке.",
+        "de": "In den Sommerferien sind wir zu Oma gefahren."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-odrastao",
+      "sr": "odrastao sam u…",
+      "cyr": "одрастао сам у…",
+      "de": "ich bin in … aufgewachsen",
+      "aussprache": "odrasstao ssam u",
+      "bsp": {
+        "sr": "Odrastao sam u malom gradu.",
+        "cyr": "Одрастао сам у малом граду.",
+        "de": "Ich bin in einer kleinen Stadt aufgewachsen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: odrasla sam."
+    },
+    {
+      "id": "e30-uvek-smo",
+      "sr": "uvek smo…",
+      "cyr": "увек смо…",
+      "de": "wir haben immer …",
+      "aussprache": "uwek ssmo",
+      "bsp": {
+        "sr": "Nedeljom smo uvek ručali kod dede.",
+        "cyr": "Недељом смо увек ручали код деде.",
+        "de": "Sonntags haben wir immer bei Opa gegessen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-to-je-bilo",
+      "sr": "to je bilo pre…",
+      "cyr": "то је било пре…",
+      "de": "das war vor …",
+      "aussprache": "to je bilo pre",
+      "bsp": {
+        "sr": "To je bilo pre dvadeset godina.",
+        "cyr": "То је било пре двадесет година.",
+        "de": "Das war vor zwanzig Jahren."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-promenio-se",
+      "sr": "mnogo si se promenio",
+      "cyr": "много си се променио",
+      "de": "du hast dich sehr verändert",
+      "aussprache": "mnogo ssi sse promenio",
+      "bsp": {
+        "sr": "Nisam te prepoznao, mnogo si se promenio!",
+        "cyr": "Нисам те препознао, много си се променио!",
+        "de": "Ich habe dich nicht erkannt, du hast dich sehr verändert!"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "An eine Frau: promenila."
+    },
+    {
+      "id": "e30-isto-kao",
+      "sr": "isto kao nekad",
+      "cyr": "исто као некад",
+      "de": "genau wie früher",
+      "aussprache": "issto kao nekad",
+      "bsp": {
+        "sr": "Ovde je sve isto kao nekad.",
+        "cyr": "Овде је све исто као некад.",
+        "de": "Hier ist alles genau wie früher."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-nostalgija",
+      "sr": "nostalgija",
+      "cyr": "носталгија",
+      "de": "Nostalgie",
+      "aussprache": "nosstalgija",
+      "bsp": {
+        "sr": "Kad čujem tu pesmu, uhvati me nostalgija.",
+        "cyr": "Кад чујем ту песму, ухвати ме носталгија.",
+        "de": "Wenn ich dieses Lied höre, packt mich die Nostalgie."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "needs_review": true
+    },
+    {
+      "id": "e30-stari-prijatelj",
+      "sr": "stari prijatelj",
+      "cyr": "стари пријатељ",
+      "de": "alter Freund",
+      "aussprache": "sstari prijatelj",
+      "bsp": {
+        "sr": "Juče sam sreo starog prijatelja iz škole.",
+        "cyr": "Јуче сам срео старог пријатеља из школе.",
+        "de": "Gestern habe ich einen alten Schulfreund getroffen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-slike",
+      "sr": "stare slike",
+      "cyr": "старе слике",
+      "de": "alte Fotos",
+      "aussprache": "sstare sslike",
+      "bsp": {
+        "sr": "Gledali smo stare slike iz albuma.",
+        "cyr": "Гледали смо старе слике из албума.",
+        "de": "Wir haben alte Fotos aus dem Album angeschaut."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e30-tada",
+      "sr": "tada",
+      "cyr": "тада",
+      "de": "damals",
+      "aussprache": "tada",
+      "bsp": {
+        "sr": "Tada nije bilo mobilnih telefona.",
+        "cyr": "Тада није било мобилних телефона.",
+        "de": "Damals gab es keine Handys."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e30-sanjao",
+      "sr": "sanjao sam da…",
+      "cyr": "сањао сам да…",
+      "de": "ich habe davon geträumt, …",
+      "aussprache": "ssanjao ssam da",
+      "bsp": {
+        "sr": "Kao dete sam sanjao da budem pilot.",
+        "cyr": "Као дете сам сањао да будем пилот.",
+        "de": "Als Kind habe ich davon geträumt, Pilot zu werden."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: sanjala sam."
+    },
+    {
+      "id": "e30-najlepse",
+      "sr": "najlepše uspomene",
+      "cyr": "најлепше успомене",
+      "de": "die schönsten Erinnerungen",
+      "aussprache": "najlepsche usspomene",
+      "bsp": {
+        "sr": "Imam najlepše uspomene sa mora.",
+        "cyr": "Имам најлепше успомене са мора.",
+        "de": "Vom Meer habe ich die schönsten Erinnerungen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e30-l1",
+      "titel": "Kindheit",
+      "eintraege": [
+        "e30-kad-sam-bio-mali",
+        "e30-u-detinjstvu",
+        "e30-igrali-smo",
+        "e30-odrastao",
+        "e30-sanjao"
+      ]
+    },
+    {
+      "id": "e30-l2",
+      "titel": "Schule",
+      "eintraege": [
+        "e30-skola",
+        "e30-uciteljica",
+        "e30-raspust"
+      ]
+    },
+    {
+      "id": "e30-l3",
+      "titel": "Sich erinnern",
+      "eintraege": [
+        "e30-secam-se",
+        "e30-ne-secam",
+        "e30-najlepse",
+        "e30-slike"
+      ]
+    },
+    {
+      "id": "e30-l4",
+      "titel": "Früher und heute",
+      "eintraege": [
+        "e30-nekada",
+        "e30-uvek-smo",
+        "e30-to-je-bilo",
+        "e30-isto-kao",
+        "e30-tada"
+      ]
+    },
+    {
+      "id": "e30-l5",
+      "titel": "Wiedersehen",
+      "eintraege": [
+        "e30-promenio-se",
+        "e30-stari-prijatelj",
+        "e30-nostalgija"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e30-d1",
+      "titel": "Alte Fotos",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Gledaj, ovo sam ja kad sam imala pet godina.",
+          "de": "Schau, das bin ich mit fünf Jahren.",
+          "cyr": "Гледај, ово сам ја кад сам имала пет година."
+        },
+        {
+          "wer": "ich",
+          "sr": "Slatka si! Gde je to bilo?",
+          "de": "Du bist süß! Wo war das?",
+          "falsch": [
+            "Slatka si! Kad sam bio sutra.",
+            "Ne sećam se, to je pesma."
+          ],
+          "cyr": "Слатка си! Где је то било?"
+        },
+        {
+          "wer": "a",
+          "sr": "Kod bake na selu. Tamo smo provodili svaki raspust.",
+          "de": "Bei Oma auf dem Land. Dort haben wir jede Ferien verbracht.",
+          "cyr": "Код баке на селу. Тамо смо проводили сваки распуст."
+        },
+        {
+          "wer": "ich",
+          "sr": "I ja sam leti bio kod bake. Najlepše uspomene!",
+          "de": "Ich war im Sommer auch bei Oma. Die schönsten Erinnerungen!",
+          "falsch": [
+            "I ja sam bio baka, nostalgija.",
+            "Odrastao sam u albumu."
+          ],
+          "cyr": "И ја сам лети био код баке. Најлепше успомене!"
+        }
+      ]
+    }
+  ]
+}

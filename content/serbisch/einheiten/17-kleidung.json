@@ -1,0 +1,441 @@
+{
+  "id": "e17",
+  "nr": 17,
+  "stufe": "A2",
+  "titel": "Kleidung und Aussehen",
+  "beschreibung": "Kleidung kaufen, Farben, Menschen beschreiben.",
+  "eintraege": [
+    {
+      "id": "e17-odeca",
+      "sr": "odeća",
+      "cyr": "одећа",
+      "de": "Kleidung",
+      "aussprache": "odetja",
+      "bsp": {
+        "sr": "Kupujem odeću na rasprodaji.",
+        "cyr": "Купујем одећу на распродаји.",
+        "de": "Ich kaufe Kleidung im Schlussverkauf."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Shirt"
+    },
+    {
+      "id": "e17-jakna",
+      "sr": "jakna",
+      "cyr": "јакна",
+      "de": "Jacke",
+      "aussprache": "jakna",
+      "bsp": {
+        "sr": "Uzmi jaknu, hladno je.",
+        "cyr": "Узми јакну, хладно је.",
+        "de": "Nimm eine Jacke, es ist kalt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-pantalone",
+      "sr": "pantalone",
+      "cyr": "панталоне",
+      "de": "Hose",
+      "aussprache": "pantalone",
+      "bsp": {
+        "sr": "Ove pantalone su mi tesne.",
+        "cyr": "Ове панталоне су ми тесне.",
+        "de": "Diese Hose ist mir zu eng."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Gibt es nur im Plural."
+    },
+    {
+      "id": "e17-haljina",
+      "sr": "haljina",
+      "cyr": "хаљина",
+      "de": "Kleid",
+      "aussprache": "chaljina",
+      "bsp": {
+        "sr": "Haljina ti lepo stoji.",
+        "cyr": "Хаљина ти лепо стоји.",
+        "de": "Das Kleid steht dir gut."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-kosulja",
+      "sr": "košulja",
+      "cyr": "кошуља",
+      "de": "Hemd",
+      "aussprache": "koschulja",
+      "bsp": {
+        "sr": "Treba mi bela košulja za svadbu.",
+        "cyr": "Треба ми бела кошуља за свадбу.",
+        "de": "Ich brauche ein weißes Hemd für die Hochzeit."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Shirt"
+    },
+    {
+      "id": "e17-dzemper",
+      "sr": "džemper",
+      "cyr": "џемпер",
+      "de": "Pullover",
+      "aussprache": "dschemper",
+      "bsp": {
+        "sr": "Obuci džemper, napolju je hladno.",
+        "cyr": "Обуци џемпер, напољу је хладно.",
+        "de": "Zieh einen Pullover an, draußen ist es kalt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-patike",
+      "sr": "patike",
+      "cyr": "патике",
+      "de": "Turnschuhe",
+      "aussprache": "patike",
+      "bsp": {
+        "sr": "Kupio sam nove patike.",
+        "cyr": "Купио сам нове патике.",
+        "de": "Ich habe neue Turnschuhe gekauft."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Footprints"
+    },
+    {
+      "id": "e17-naocare",
+      "sr": "naočare",
+      "cyr": "наочаре",
+      "de": "Brille",
+      "aussprache": "naotschare",
+      "bsp": {
+        "sr": "Gde su mi naočare?",
+        "cyr": "Где су ми наочаре?",
+        "de": "Wo ist meine Brille?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Glasses"
+    },
+    {
+      "id": "e17-probam",
+      "sr": "mogu li da probam?",
+      "cyr": "могу ли да пробам?",
+      "de": "kann ich das anprobieren?",
+      "aussprache": "mogu li da probam",
+      "bsp": {
+        "sr": "Mogu li da probam ovu jaknu?",
+        "cyr": "Могу ли да пробам ову јакну?",
+        "de": "Kann ich diese Jacke anprobieren?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e17-kabina",
+      "sr": "kabina",
+      "cyr": "кабина",
+      "de": "Umkleidekabine",
+      "aussprache": "kabina",
+      "bsp": {
+        "sr": "Kabina je pozadi, levo.",
+        "cyr": "Кабина је позади, лево.",
+        "de": "Die Umkleide ist hinten links."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-velicina",
+      "sr": "veličina",
+      "cyr": "величина",
+      "de": "Größe",
+      "aussprache": "welitschina",
+      "bsp": {
+        "sr": "Koja vam je veličina?",
+        "cyr": "Која вам је величина?",
+        "de": "Welche Größe haben Sie?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-stoji",
+      "sr": "lepo ti stoji",
+      "cyr": "лепо ти стоји",
+      "de": "es steht dir gut",
+      "aussprache": "lepo ti sstoji",
+      "bsp": {
+        "sr": "Ta boja ti lepo stoji.",
+        "cyr": "Та боја ти лепо стоји.",
+        "de": "Diese Farbe steht dir gut."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e17-boja",
+      "sr": "boja",
+      "cyr": "боја",
+      "de": "Farbe",
+      "aussprache": "boja",
+      "bsp": {
+        "sr": "Koja ti je omiljena boja?",
+        "cyr": "Која ти је омиљена боја?",
+        "de": "Was ist deine Lieblingsfarbe?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-crn",
+      "sr": "crn",
+      "cyr": "црн",
+      "de": "schwarz",
+      "aussprache": "zrn",
+      "bsp": {
+        "sr": "Imate li ovo u crnoj boji?",
+        "cyr": "Имате ли ово у црној боји?",
+        "de": "Haben Sie das in Schwarz?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich crna, sächlich crno."
+    },
+    {
+      "id": "e17-beo",
+      "sr": "beo",
+      "cyr": "бео",
+      "de": "weiß",
+      "aussprache": "beo",
+      "bsp": {
+        "sr": "Bela kola su parkirana ispred.",
+        "cyr": "Бела кола су паркирана испред.",
+        "de": "Das weiße Auto steht vorne."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich bela, sächlich belo. Kola (Auto) ist Plural."
+    },
+    {
+      "id": "e17-crven",
+      "sr": "crven",
+      "cyr": "црвен",
+      "de": "rot",
+      "aussprache": "zrwen",
+      "bsp": {
+        "sr": "Kupila je crvenu haljinu.",
+        "cyr": "Купила је црвену хаљину.",
+        "de": "Sie hat ein rotes Kleid gekauft."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-plav",
+      "sr": "plav",
+      "cyr": "плав",
+      "de": "blau|blond",
+      "aussprache": "plaw",
+      "bsp": {
+        "sr": "Ima plave oči i plavu kosu.",
+        "cyr": "Има плаве очи и плаву косу.",
+        "de": "Sie hat blaue Augen und blonde Haare."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Bei Haaren: blond."
+    },
+    {
+      "id": "e17-zelen",
+      "sr": "zelen",
+      "cyr": "зелен",
+      "de": "grün",
+      "aussprache": "selen",
+      "bsp": {
+        "sr": "Zelena jakna mi se više sviđa.",
+        "cyr": "Зелена јакна ми се више свиђа.",
+        "de": "Die grüne Jacke gefällt mir besser."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-visok",
+      "sr": "visok",
+      "cyr": "висок",
+      "de": "groß (Körper)",
+      "aussprache": "wissok",
+      "bsp": {
+        "sr": "Moj brat je visok kao tata.",
+        "cyr": "Мој брат је висок као тата.",
+        "de": "Mein Bruder ist so groß wie Papa."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-nizak",
+      "sr": "nizak",
+      "cyr": "низак",
+      "de": "klein (Körper)",
+      "aussprache": "nisak",
+      "bsp": {
+        "sr": "Nije visok, ali nije ni nizak.",
+        "cyr": "Није висок, али није ни низак.",
+        "de": "Er ist nicht groß, aber auch nicht klein."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-kosa",
+      "sr": "kosa",
+      "cyr": "коса",
+      "de": "Haare",
+      "aussprache": "kossa",
+      "bsp": {
+        "sr": "Ima dugu crnu kosu.",
+        "cyr": "Има дугу црну косу.",
+        "de": "Sie hat lange schwarze Haare."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Einzahl im Serbischen: kosa."
+    },
+    {
+      "id": "e17-izgledas",
+      "sr": "izgledaš",
+      "cyr": "изгледаш",
+      "de": "du siehst aus",
+      "aussprache": "isgledasch",
+      "bsp": {
+        "sr": "Izgledaš umorno, sve u redu?",
+        "cyr": "Изгледаш уморно, све у реду?",
+        "de": "Du siehst müde aus, alles in Ordnung?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e17-lepo",
+      "sr": "izgledaš lepo",
+      "cyr": "изгледаш лепо",
+      "de": "du siehst schön aus",
+      "aussprache": "isgledasch lepo",
+      "bsp": {
+        "sr": "Baš lepo izgledaš danas!",
+        "cyr": "Баш лепо изгледаш данас!",
+        "de": "Du siehst heute richtig gut aus!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e17-l1",
+      "titel": "Kleidungsstücke",
+      "eintraege": [
+        "e17-odeca",
+        "e17-jakna",
+        "e17-pantalone",
+        "e17-haljina",
+        "e17-kosulja",
+        "e17-dzemper"
+      ]
+    },
+    {
+      "id": "e17-l2",
+      "titel": "Im Geschäft",
+      "eintraege": [
+        "e17-patike",
+        "e17-naocare",
+        "e17-probam",
+        "e17-kabina",
+        "e17-velicina"
+      ]
+    },
+    {
+      "id": "e17-l3",
+      "titel": "Farben",
+      "eintraege": [
+        "e17-boja",
+        "e17-crn",
+        "e17-beo",
+        "e17-crven",
+        "e17-plav",
+        "e17-zelen"
+      ]
+    },
+    {
+      "id": "e17-l4",
+      "titel": "Menschen beschreiben",
+      "eintraege": [
+        "e17-visok",
+        "e17-nizak",
+        "e17-kosa"
+      ]
+    },
+    {
+      "id": "e17-l5",
+      "titel": "Komplimente",
+      "eintraege": [
+        "e17-izgledas",
+        "e17-lepo",
+        "e17-stoji"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e17-d1",
+      "titel": "Im Kleidergeschäft",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Mogu li da vam pomognem?",
+          "de": "Kann ich Ihnen helfen?",
+          "cyr": "Могу ли да вам помогнем?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Da, tražim džemper. Imate li ovaj u plavoj boji?",
+          "de": "Ja, ich suche einen Pullover. Haben Sie diesen in Blau?",
+          "falsch": [
+            "Da, tražim plavu kosu.",
+            "Ne, izgledaš umorno."
+          ],
+          "cyr": "Да, тражим џемпер. Имате ли овај у плавој боји?"
+        },
+        {
+          "wer": "a",
+          "sr": "Imamo. Koja vam je veličina?",
+          "de": "Haben wir. Welche Größe haben Sie?",
+          "cyr": "Имамо. Која вам је величина?"
+        },
+        {
+          "wer": "ich",
+          "sr": "M. Mogu li da probam?",
+          "de": "M. Kann ich ihn anprobieren?",
+          "falsch": [
+            "M. Gde su mi naočare juče?",
+            "Crven sam, hvala."
+          ],
+          "cyr": "М. Могу ли да пробам?"
+        },
+        {
+          "wer": "a",
+          "sr": "Naravno, kabina je levo.",
+          "de": "Natürlich, die Umkleide ist links.",
+          "cyr": "Наравно, кабина је лево."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "e20",
+  "nr": 20,
+  "stufe": "A2",
+  "titel": "Beziehungen",
+  "beschreibung": "Liebe, Freundschaft, Streit und Versöhnung.",
+  "eintraege": [
+    {
+      "id": "e20-volim-te",
+      "sr": "volim te",
+      "cyr": "волим те",
+      "de": "ich liebe dich",
+      "aussprache": "wolim te",
+      "bsp": {
+        "sr": "Volim te najviše na svetu.",
+        "cyr": "Волим те највише на свету.",
+        "de": "Ich liebe dich mehr als alles auf der Welt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Heart"
+    },
+    {
+      "id": "e20-nedostajes",
+      "sr": "nedostaješ mi",
+      "cyr": "недостајеш ми",
+      "de": "du fehlst mir",
+      "aussprache": "nedosstajesch mi",
+      "bsp": {
+        "sr": "Nedostaješ mi, kad se vraćaš?",
+        "cyr": "Недостајеш ми, кад се враћаш?",
+        "de": "Du fehlst mir, wann kommst du zurück?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-zaljubljen",
+      "sr": "zaljubljen sam",
+      "cyr": "заљубљен сам",
+      "de": "ich bin verliebt",
+      "aussprache": "saljubljen ssam",
+      "bsp": {
+        "sr": "Mislim da sam zaljubljen.",
+        "cyr": "Мислим да сам заљубљен.",
+        "de": "Ich glaube, ich bin verliebt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: zaljubljena sam."
+    },
+    {
+      "id": "e20-zabavljamo",
+      "sr": "zabavljamo se",
+      "cyr": "забављамо се",
+      "de": "wir sind zusammen",
+      "aussprache": "sabawljamo sse",
+      "bsp": {
+        "sr": "Zabavljamo se već dve godine.",
+        "cyr": "Забављамо се већ две године.",
+        "de": "Wir sind schon zwei Jahre zusammen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-upoznali",
+      "sr": "upoznali smo se…",
+      "cyr": "упознали смо се…",
+      "de": "wir haben uns kennengelernt …",
+      "aussprache": "uposnali ssmo sse",
+      "bsp": {
+        "sr": "Upoznali smo se na fakultetu.",
+        "cyr": "Упознали смо се на факултету.",
+        "de": "Wir haben uns an der Uni kennengelernt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-vencani",
+      "sr": "venčani smo",
+      "cyr": "венчани смо",
+      "de": "wir sind verheiratet",
+      "aussprache": "wentschani ssmo",
+      "bsp": {
+        "sr": "Venčani smo pet godina.",
+        "cyr": "Венчани смо пет година.",
+        "de": "Wir sind seit fünf Jahren verheiratet."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-razveden",
+      "sr": "razveden sam",
+      "cyr": "разведен сам",
+      "de": "ich bin geschieden",
+      "aussprache": "rasweden ssam",
+      "bsp": {
+        "sr": "Razveden sam, imam jedno dete.",
+        "cyr": "Разведен сам, имам једно дете.",
+        "de": "Ich bin geschieden und habe ein Kind."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: razvedena sam."
+    },
+    {
+      "id": "e20-slazemo",
+      "sr": "dobro se slažemo",
+      "cyr": "добро се слажемо",
+      "de": "wir verstehen uns gut",
+      "aussprache": "dobro sse sslazhemo",
+      "bsp": {
+        "sr": "Moj brat i ja se dobro slažemo.",
+        "cyr": "Мој брат и ја се добро слажемо.",
+        "de": "Mein Bruder und ich verstehen uns gut."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "slagati se = sich verstehen, aber auch: einer Meinung sein."
+    },
+    {
+      "id": "e20-svadjamo",
+      "sr": "svađamo se",
+      "cyr": "свађамо се",
+      "de": "wir streiten uns",
+      "aussprache": "sswadjamo sse",
+      "bsp": {
+        "sr": "Ponekad se svađamo oko gluposti.",
+        "cyr": "Понекад се свађамо око глупости.",
+        "de": "Manchmal streiten wir uns über Kleinigkeiten."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-pomirili",
+      "sr": "pomirili smo se",
+      "cyr": "помирили смо се",
+      "de": "wir haben uns versöhnt",
+      "aussprache": "pomirili ssmo sse",
+      "bsp": {
+        "sr": "Posvađali smo se, ali smo se pomirili.",
+        "cyr": "Посвађали смо се, али смо се помирили.",
+        "de": "Wir haben uns gestritten, aber wieder versöhnt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-verujem",
+      "sr": "verujem ti",
+      "cyr": "верујем ти",
+      "de": "ich vertraue dir|ich glaube dir",
+      "aussprache": "werujem ti",
+      "bsp": {
+        "sr": "Verujem ti, ne brini.",
+        "cyr": "Верујем ти, не брини.",
+        "de": "Ich vertraue dir, keine Sorge."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-ljubomoran",
+      "sr": "ljubomoran",
+      "cyr": "љубоморан",
+      "de": "eifersüchtig",
+      "aussprache": "ljubomoran",
+      "bsp": {
+        "sr": "Nisam ljubomoran, samo pitam.",
+        "cyr": "Нисам љубоморан, само питам.",
+        "de": "Ich bin nicht eifersüchtig, ich frage nur."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e20-brinem",
+      "sr": "brinem se za tebe",
+      "cyr": "бринем се за тебе",
+      "de": "ich mache mir Sorgen um dich",
+      "aussprache": "brinem sse sa tebe",
+      "bsp": {
+        "sr": "Brinem se za tebe, javi se.",
+        "cyr": "Бринем се за тебе, јави се.",
+        "de": "Ich mache mir Sorgen um dich, melde dich."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e20-ne-brini",
+      "sr": "ne brini",
+      "cyr": "не брини",
+      "de": "keine Sorge",
+      "aussprache": "ne brini",
+      "bsp": {
+        "sr": "Ne brini, sve će biti u redu.",
+        "cyr": "Не брини, све ће бити у реду.",
+        "de": "Keine Sorge, alles wird gut."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e20-drag",
+      "sr": "drag mi je",
+      "cyr": "драг ми је",
+      "de": "ich mag ihn",
+      "aussprache": "drag mi je",
+      "bsp": {
+        "sr": "Marko mi je jako drag.",
+        "cyr": "Марко ми је јако драг.",
+        "de": "Ich mag Marko sehr."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Wörtlich: er ist mir lieb. Bei Frauen: draga mi je."
+    },
+    {
+      "id": "e20-prijateljstvo",
+      "sr": "prijateljstvo",
+      "cyr": "пријатељство",
+      "de": "Freundschaft",
+      "aussprache": "prijateljsstwo",
+      "bsp": {
+        "sr": "Naše prijateljstvo traje dvadeset godina.",
+        "cyr": "Наше пријатељство траје двадесет година.",
+        "de": "Unsere Freundschaft besteht seit zwanzig Jahren."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Handshake"
+    },
+    {
+      "id": "e20-zagrljaj",
+      "sr": "zagrljaj",
+      "cyr": "загрљај",
+      "de": "Umarmung",
+      "aussprache": "sagrljaj",
+      "bsp": {
+        "sr": "Šaljem ti veliki zagrljaj.",
+        "cyr": "Шаљем ти велики загрљај.",
+        "de": "Ich schicke dir eine große Umarmung."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e20-poljubac",
+      "sr": "poljubac",
+      "cyr": "пољубац",
+      "de": "Kuss",
+      "aussprache": "poljubaz",
+      "bsp": {
+        "sr": "Pozdrav i poljubac svima!",
+        "cyr": "Поздрав и пољубац свима!",
+        "de": "Grüße und einen Kuss an alle!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "needs_review": true
+    },
+    {
+      "id": "e20-pozdrav",
+      "sr": "pozdravi…",
+      "cyr": "поздрави…",
+      "de": "grüß … von mir",
+      "aussprache": "posdrawi",
+      "bsp": {
+        "sr": "Pozdravi mamu!",
+        "cyr": "Поздрави маму!",
+        "de": "Grüß deine Mama von mir!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Im Serbischen ohne „von mir“."
+    },
+    {
+      "id": "e20-tesko-mi",
+      "sr": "teško mi je",
+      "cyr": "тешко ми је",
+      "de": "es fällt mir schwer|es geht mir nicht gut",
+      "aussprache": "teschko mi je",
+      "bsp": {
+        "sr": "Teško mi je bez tebe.",
+        "cyr": "Тешко ми је без тебе.",
+        "de": "Ohne dich ist es schwer für mich."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e20-l1",
+      "titel": "Liebe",
+      "eintraege": [
+        "e20-volim-te",
+        "e20-nedostajes",
+        "e20-zaljubljen",
+        "e20-zabavljamo"
+      ]
+    },
+    {
+      "id": "e20-l2",
+      "titel": "Partnerschaft",
+      "eintraege": [
+        "e20-upoznali",
+        "e20-vencani",
+        "e20-razveden",
+        "e20-slazemo"
+      ]
+    },
+    {
+      "id": "e20-l3",
+      "titel": "Streit",
+      "eintraege": [
+        "e20-svadjamo",
+        "e20-pomirili",
+        "e20-verujem",
+        "e20-ljubomoran"
+      ]
+    },
+    {
+      "id": "e20-l4",
+      "titel": "Sorgen",
+      "eintraege": [
+        "e20-brinem",
+        "e20-ne-brini",
+        "e20-tesko-mi",
+        "e20-drag"
+      ]
+    },
+    {
+      "id": "e20-l5",
+      "titel": "Freundschaft",
+      "eintraege": [
+        "e20-prijateljstvo",
+        "e20-zagrljaj",
+        "e20-poljubac",
+        "e20-pozdrav"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e20-d1",
+      "titel": "Nach einem Streit",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Izvini za juče. Nisam htela da se svađamo.",
+          "de": "Entschuldige wegen gestern. Ich wollte nicht streiten.",
+          "cyr": "Извини за јуче. Нисам хтела да се свађамо."
+        },
+        {
+          "wer": "ich",
+          "sr": "Nema veze, i ja sam bio nervozan.",
+          "de": "Macht nichts, ich war auch nervös.",
+          "falsch": [
+            "Nema veze, ja sam razveden juče.",
+            "Volim te, kabina je levo."
+          ],
+          "cyr": "Нема везе, и ја сам био нервозан."
+        },
+        {
+          "wer": "a",
+          "sr": "Pomirili smo se?",
+          "de": "Haben wir uns wieder vertragen?",
+          "cyr": "Помирили смо се?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Naravno. Daj zagrljaj!",
+          "de": "Natürlich. Lass dich umarmen!",
+          "falsch": [
+            "Naravno, pozdravi zagrljaj.",
+            "Ne brini, ljubomoran sam na tebe."
+          ],
+          "cyr": "Наравно. Дај загрљај!"
+        }
+      ]
+    }
+  ]
+}

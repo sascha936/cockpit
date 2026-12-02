@@ -1,0 +1,443 @@
+{
+  "id": "e16",
+  "nr": 16,
+  "stufe": "A2",
+  "titel": "Reisen und Unterkunft",
+  "beschreibung": "Hotel, Gepäck, Grenze und Urlaub.",
+  "eintraege": [
+    {
+      "id": "e16-putujem",
+      "sr": "putujem",
+      "cyr": "путујем",
+      "de": "ich reise",
+      "aussprache": "putujem",
+      "bsp": {
+        "sr": "Često putujem poslom.",
+        "cyr": "Често путујем послом.",
+        "de": "Ich reise oft beruflich."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Plane"
+    },
+    {
+      "id": "e16-letovanje",
+      "sr": "letovanje",
+      "cyr": "летовање",
+      "de": "Sommerurlaub",
+      "aussprache": "letowanje",
+      "bsp": {
+        "sr": "Gde ideš na letovanje?",
+        "cyr": "Где идеш на летовање?",
+        "de": "Wohin fährst du in den Sommerurlaub?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Winterurlaub: zimovanje."
+    },
+    {
+      "id": "e16-more",
+      "sr": "more",
+      "cyr": "море",
+      "de": "Meer",
+      "aussprache": "more",
+      "bsp": {
+        "sr": "Idemo na more u avgustu.",
+        "cyr": "Идемо на море у августу.",
+        "de": "Im August fahren wir ans Meer."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Waves"
+    },
+    {
+      "id": "e16-plaza",
+      "sr": "plaža",
+      "cyr": "плажа",
+      "de": "Strand",
+      "aussprache": "plazha",
+      "bsp": {
+        "sr": "Plaža je puna ljudi.",
+        "cyr": "Плажа је пуна људи.",
+        "de": "Der Strand ist voller Leute."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Umbrella"
+    },
+    {
+      "id": "e16-planina",
+      "sr": "planina",
+      "cyr": "планина",
+      "de": "Gebirge|Berg",
+      "aussprache": "planina",
+      "bsp": {
+        "sr": "Zimi idemo na planinu.",
+        "cyr": "Зими идемо на планину.",
+        "de": "Im Winter fahren wir in die Berge."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mountain"
+    },
+    {
+      "id": "e16-hotel",
+      "sr": "hotel",
+      "cyr": "хотел",
+      "de": "Hotel",
+      "aussprache": "chotel",
+      "bsp": {
+        "sr": "Hotel je blizu plaže.",
+        "cyr": "Хотел је близу плаже.",
+        "de": "Das Hotel ist nah am Strand."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Hotel"
+    },
+    {
+      "id": "e16-dvokrevetna",
+      "sr": "dvokrevetna soba",
+      "cyr": "двокреветна соба",
+      "de": "Doppelzimmer",
+      "aussprache": "dwokrewetna ssoba",
+      "bsp": {
+        "sr": "Imate li slobodnu dvokrevetnu sobu?",
+        "cyr": "Имате ли слободну двокреветну собу?",
+        "de": "Haben Sie ein freies Doppelzimmer?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Bed"
+    },
+    {
+      "id": "e16-rezervacija",
+      "sr": "rezervacija",
+      "cyr": "резервација",
+      "de": "Reservierung",
+      "aussprache": "reserwazija",
+      "bsp": {
+        "sr": "Imam rezervaciju na ime Jan.",
+        "cyr": "Имам резервацију на име Јан.",
+        "de": "Ich habe eine Reservierung auf den Namen Jan."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-nocenje",
+      "sr": "noćenje",
+      "cyr": "ноћење",
+      "de": "Übernachtung",
+      "aussprache": "notjenje",
+      "bsp": {
+        "sr": "Koliko košta noćenje?",
+        "cyr": "Колико кошта ноћење?",
+        "de": "Was kostet eine Übernachtung?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-ukljucen",
+      "sr": "da li je doručak uključen?",
+      "cyr": "да ли је доручак укључен?",
+      "de": "ist das Frühstück inklusive?",
+      "aussprache": "da li je dorutschak ukljutschen",
+      "bsp": {
+        "sr": "Da li je doručak uključen u cenu?",
+        "cyr": "Да ли је доручак укључен у цену?",
+        "de": "Ist das Frühstück im Preis inbegriffen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e16-pasos",
+      "sr": "pasoš",
+      "cyr": "пасош",
+      "de": "Reisepass",
+      "aussprache": "passosch",
+      "bsp": {
+        "sr": "Pasoš, molim.",
+        "cyr": "Пасош, молим.",
+        "de": "Den Reisepass, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-granica",
+      "sr": "granica",
+      "cyr": "граница",
+      "de": "Grenze",
+      "aussprache": "graniza",
+      "bsp": {
+        "sr": "Na granici je velika gužva.",
+        "cyr": "На граници је велика гужва.",
+        "de": "An der Grenze ist viel los."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-guzva",
+      "sr": "gužva",
+      "cyr": "гужва",
+      "de": "Stau|Gedränge",
+      "aussprache": "guzhwa",
+      "bsp": {
+        "sr": "U gradu je užasna gužva.",
+        "cyr": "У граду је ужасна гужва.",
+        "de": "In der Stadt ist ein furchtbarer Stau."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-prtljag",
+      "sr": "prtljag",
+      "cyr": "пртљаг",
+      "de": "Gepäck",
+      "aussprache": "prtljag",
+      "bsp": {
+        "sr": "Gde mogu da ostavim prtljag?",
+        "cyr": "Где могу да оставим пртљаг?",
+        "de": "Wo kann ich das Gepäck lassen?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-kofer",
+      "sr": "kofer",
+      "cyr": "кофер",
+      "de": "Koffer",
+      "aussprache": "kofer",
+      "bsp": {
+        "sr": "Izgubili su mi kofer.",
+        "cyr": "Изгубили су ми кофер.",
+        "de": "Sie haben meinen Koffer verloren."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-let",
+      "sr": "let",
+      "cyr": "лет",
+      "de": "Flug",
+      "aussprache": "let",
+      "bsp": {
+        "sr": "Let kasni dva sata.",
+        "cyr": "Лет касни два сата.",
+        "de": "Der Flug hat zwei Stunden Verspätung."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Plane"
+    },
+    {
+      "id": "e16-polazak",
+      "sr": "polazak",
+      "cyr": "полазак",
+      "de": "Abfahrt|Abflug",
+      "aussprache": "polasak",
+      "bsp": {
+        "sr": "Polazak je u šest ujutru.",
+        "cyr": "Полазак је у шест ујутру.",
+        "de": "Abfahrt ist um sechs Uhr morgens."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-mapa",
+      "sr": "mapa",
+      "cyr": "мапа",
+      "de": "Stadtplan|Karte",
+      "aussprache": "mapa",
+      "bsp": {
+        "sr": "Imate li mapu grada?",
+        "cyr": "Имате ли мапу града?",
+        "de": "Haben Sie einen Stadtplan?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Map"
+    },
+    {
+      "id": "e16-znamenitosti",
+      "sr": "znamenitosti",
+      "cyr": "знаменитости",
+      "de": "Sehenswürdigkeiten",
+      "aussprache": "snamenitossti",
+      "bsp": {
+        "sr": "Koje znamenitosti preporučujete?",
+        "cyr": "Које знаменитости препоручујете?",
+        "de": "Welche Sehenswürdigkeiten empfehlen Sie?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e16-fotografisem",
+      "sr": "mogu li ovde da fotografišem?",
+      "cyr": "могу ли овде да фотографишем?",
+      "de": "darf ich hier fotografieren?",
+      "aussprache": "mogu li owde da fotografischem",
+      "bsp": {
+        "sr": "Izvinite, mogu li ovde da fotografišem?",
+        "cyr": "Извините, могу ли овде да фотографишем?",
+        "de": "Entschuldigung, darf ich hier fotografieren?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e16-suvenir",
+      "sr": "suvenir",
+      "cyr": "сувенир",
+      "de": "Andenken",
+      "aussprache": "ssuwenir",
+      "bsp": {
+        "sr": "Kupio sam suvenire za porodicu.",
+        "cyr": "Купио сам сувенире за породицу.",
+        "de": "Ich habe Andenken für die Familie gekauft."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Gift"
+    },
+    {
+      "id": "e16-srecan-put",
+      "sr": "srećan put!",
+      "cyr": "срећан пут!",
+      "de": "gute Reise!",
+      "aussprache": "ssretjan put",
+      "bsp": {
+        "sr": "Srećan put i javi se kad stigneš!",
+        "cyr": "Срећан пут и јави се кад стигнеш!",
+        "de": "Gute Reise, und melde dich, wenn du ankommst!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e16-vratio",
+      "sr": "vratio sam se",
+      "cyr": "вратио сам се",
+      "de": "ich bin zurück",
+      "aussprache": "wratio ssam sse",
+      "bsp": {
+        "sr": "Vratio sam se juče sa mora.",
+        "cyr": "Вратио сам се јуче са мора.",
+        "de": "Ich bin gestern vom Meer zurückgekommen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: vratila sam se."
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e16-l1",
+      "titel": "Urlaub",
+      "eintraege": [
+        "e16-putujem",
+        "e16-letovanje",
+        "e16-more",
+        "e16-plaza",
+        "e16-planina"
+      ]
+    },
+    {
+      "id": "e16-l2",
+      "titel": "Im Hotel",
+      "eintraege": [
+        "e16-hotel",
+        "e16-dvokrevetna",
+        "e16-rezervacija",
+        "e16-nocenje",
+        "e16-ukljucen"
+      ]
+    },
+    {
+      "id": "e16-l3",
+      "titel": "Unterwegs",
+      "eintraege": [
+        "e16-pasos",
+        "e16-granica",
+        "e16-guzva",
+        "e16-prtljag",
+        "e16-kofer"
+      ]
+    },
+    {
+      "id": "e16-l4",
+      "titel": "Flug und Abfahrt",
+      "eintraege": [
+        "e16-let",
+        "e16-polazak",
+        "e16-mapa"
+      ]
+    },
+    {
+      "id": "e16-l5",
+      "titel": "Besichtigen",
+      "eintraege": [
+        "e16-znamenitosti",
+        "e16-fotografisem",
+        "e16-suvenir",
+        "e16-srecan-put",
+        "e16-vratio"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e16-d1",
+      "titel": "An der Rezeption",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobro veče, izvolite.",
+          "de": "Guten Abend, bitte schön.",
+          "cyr": "Добро вече, изволите."
+        },
+        {
+          "wer": "ich",
+          "sr": "Dobro veče. Imam rezervaciju na ime Jan.",
+          "de": "Guten Abend. Ich habe eine Reservierung auf den Namen Jan.",
+          "falsch": [
+            "Dobro veče. Imam kofer na ime more.",
+            "Srećan put, molim."
+          ],
+          "cyr": "Добро вече. Имам резервацију на име Јан."
+        },
+        {
+          "wer": "a",
+          "sr": "Da, dvokrevetna soba za tri noći.",
+          "de": "Ja, ein Doppelzimmer für drei Nächte.",
+          "cyr": "Да, двокреветна соба за три ноћи."
+        },
+        {
+          "wer": "ich",
+          "sr": "Da li je doručak uključen?",
+          "de": "Ist das Frühstück inklusive?",
+          "falsch": [
+            "Da li je granica uključena?",
+            "Gde je moj pasoš juče?"
+          ],
+          "cyr": "Да ли је доручак укључен?"
+        },
+        {
+          "wer": "a",
+          "sr": "Jeste, od sedam do deset.",
+          "de": "Ja, von sieben bis zehn.",
+          "cyr": "Јесте, од седам до десет."
+        }
+      ]
+    }
+  ]
+}

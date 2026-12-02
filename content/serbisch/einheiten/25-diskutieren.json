@@ -1,0 +1,399 @@
+{
+  "id": "e25",
+  "nr": 25,
+  "stufe": "B1",
+  "titel": "Diskutieren",
+  "beschreibung": "Argumente bringen, abwägen, nachhaken.",
+  "eintraege": [
+    {
+      "id": "e25-sa-jedne",
+      "sr": "sa jedne strane…",
+      "cyr": "са једне стране…",
+      "de": "einerseits …",
+      "aussprache": "ssa jedne sstrane",
+      "bsp": {
+        "sr": "Sa jedne strane je skupo, sa druge je kvalitetno.",
+        "cyr": "Са једне стране је скупо, са друге је квалитетно.",
+        "de": "Einerseits ist es teuer, andererseits hochwertig."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-sa-druge",
+      "sr": "sa druge strane",
+      "cyr": "са друге стране",
+      "de": "andererseits",
+      "aussprache": "ssa druge sstrane",
+      "bsp": {
+        "sr": "Sa druge strane, imaš pravo.",
+        "cyr": "Са друге стране, имаш право.",
+        "de": "Andererseits hast du recht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-zato-sto",
+      "sr": "zato što",
+      "cyr": "зато што",
+      "de": "weil",
+      "aussprache": "sato schto",
+      "bsp": {
+        "sr": "Ne idem, zato što sam umoran.",
+        "cyr": "Не идем, зато што сам уморан.",
+        "de": "Ich gehe nicht, weil ich müde bin."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-zbog",
+      "sr": "zbog",
+      "cyr": "због",
+      "de": "wegen",
+      "aussprache": "sbog",
+      "bsp": {
+        "sr": "Kasnim zbog saobraćaja.",
+        "cyr": "Касним због саобраћаја.",
+        "de": "Ich komme wegen des Verkehrs zu spät."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "zbog + Genitiv."
+    },
+    {
+      "id": "e25-iako",
+      "sr": "iako",
+      "cyr": "иако",
+      "de": "obwohl",
+      "aussprache": "iako",
+      "bsp": {
+        "sr": "Iako je hladno, idemo napolje.",
+        "cyr": "Иако је хладно, идемо напоље.",
+        "de": "Obwohl es kalt ist, gehen wir raus."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e25-medjutim",
+      "sr": "međutim",
+      "cyr": "међутим",
+      "de": "jedoch",
+      "aussprache": "medjutim",
+      "bsp": {
+        "sr": "Plan je dobar, međutim nemamo novca.",
+        "cyr": "План је добар, међутим немамо новца.",
+        "de": "Der Plan ist gut, allerdings haben wir kein Geld."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e25-na-primer",
+      "sr": "na primer",
+      "cyr": "на пример",
+      "de": "zum Beispiel",
+      "aussprache": "na primer",
+      "bsp": {
+        "sr": "Možemo nešto da kuvamo, na primer pasulj.",
+        "cyr": "Можемо нешто да кувамо, на пример пасуљ.",
+        "de": "Wir können etwas kochen, zum Beispiel Bohneneintopf."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-sta-hoces-da-kazes",
+      "sr": "šta hoćeš da kažeš?",
+      "cyr": "шта хоћеш да кажеш?",
+      "de": "was willst du damit sagen?",
+      "aussprache": "schta chotjesch da kazhesch",
+      "bsp": {
+        "sr": "Šta hoćeš da kažeš time?",
+        "cyr": "Шта хоћеш да кажеш тиме?",
+        "de": "Was willst du damit sagen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e25-ne-mislim-tako",
+      "sr": "ne mislim tako",
+      "cyr": "не мислим тако",
+      "de": "das sehe ich nicht so",
+      "aussprache": "ne misslim tako",
+      "bsp": {
+        "sr": "Razumem te, ali ne mislim tako.",
+        "cyr": "Разумем те, али не мислим тако.",
+        "de": "Ich verstehe dich, aber das sehe ich nicht so."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-delimicno",
+      "sr": "delimično se slažem",
+      "cyr": "делимично се слажем",
+      "de": "ich stimme teilweise zu",
+      "aussprache": "delimitschno sse sslazhem",
+      "bsp": {
+        "sr": "Delimično se slažem sa tobom.",
+        "cyr": "Делимично се слажем са тобом.",
+        "de": "Ich stimme dir teilweise zu."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-poenta",
+      "sr": "poenta je da…",
+      "cyr": "поента је да…",
+      "de": "der Punkt ist, dass …",
+      "aussprache": "poenta je da",
+      "bsp": {
+        "sr": "Poenta je da moramo da se dogovorimo.",
+        "cyr": "Поента је да морамо да се договоримо.",
+        "de": "Der Punkt ist, dass wir uns einigen müssen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-pre-svega",
+      "sr": "pre svega",
+      "cyr": "пре свега",
+      "de": "vor allem|zuallererst",
+      "aussprache": "pre sswega",
+      "bsp": {
+        "sr": "Pre svega, hvala svima što ste došli.",
+        "cyr": "Пре свега, хвала свима што сте дошли.",
+        "de": "Zuallererst danke an alle, dass ihr gekommen seid."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-osim-toga",
+      "sr": "osim toga",
+      "cyr": "осим тога",
+      "de": "außerdem",
+      "aussprache": "ossim toga",
+      "bsp": {
+        "sr": "Osim toga, nemam vremena.",
+        "cyr": "Осим тога, немам времена.",
+        "de": "Außerdem habe ich keine Zeit."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-zapravo",
+      "sr": "zapravo",
+      "cyr": "заправо",
+      "de": "eigentlich|in Wirklichkeit",
+      "aussprache": "saprawo",
+      "bsp": {
+        "sr": "Zapravo, nisam siguran.",
+        "cyr": "Заправо, нисам сигуран.",
+        "de": "Eigentlich bin ich nicht sicher."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e25-u-svakom-slucaju",
+      "sr": "u svakom slučaju",
+      "cyr": "у сваком случају",
+      "de": "auf jeden Fall",
+      "aussprache": "u sswakom sslutschaju",
+      "bsp": {
+        "sr": "U svakom slučaju, javiću ti se.",
+        "cyr": "У сваком случају, јавићу ти се.",
+        "de": "Auf jeden Fall melde ich mich bei dir."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-kako-god",
+      "sr": "kako god",
+      "cyr": "како год",
+      "de": "wie auch immer",
+      "aussprache": "kako god",
+      "bsp": {
+        "sr": "Kako god, idemo dalje.",
+        "cyr": "Како год, идемо даље.",
+        "de": "Wie auch immer, machen wir weiter."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-slazes-li",
+      "sr": "slažeš li se?",
+      "cyr": "слажеш ли се?",
+      "de": "bist du einverstanden?",
+      "aussprache": "sslazhesch li sse",
+      "bsp": {
+        "sr": "Mislim da je bolje sutra. Slažeš li se?",
+        "cyr": "Мислим да је боље сутра. Слажеш ли се?",
+        "de": "Ich denke, morgen ist besser. Bist du einverstanden?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e25-da-budem-iskren",
+      "sr": "da budem iskren…",
+      "cyr": "да будем искрен…",
+      "de": "um ehrlich zu sein …",
+      "aussprache": "da budem isskren",
+      "bsp": {
+        "sr": "Da budem iskren, nije mi se svidelo.",
+        "cyr": "Да будем искрен, није ми се свидело.",
+        "de": "Um ehrlich zu sein, hat es mir nicht gefallen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: da budem iskrena."
+    },
+    {
+      "id": "e25-to-zavisi-od",
+      "sr": "to zavisi od…",
+      "cyr": "то зависи од…",
+      "de": "das hängt ab von …",
+      "aussprache": "to sawissi od",
+      "bsp": {
+        "sr": "To zavisi od cene.",
+        "cyr": "То зависи од цене.",
+        "de": "Das hängt vom Preis ab."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "zavisi od + Genitiv."
+    },
+    {
+      "id": "e25-slazem-ali",
+      "sr": "slažem se, ali…",
+      "cyr": "слажем се, али…",
+      "de": "ich stimme zu, aber …",
+      "aussprache": "sslazhem sse ali",
+      "bsp": {
+        "sr": "Slažem se, ali treba da razmislimo o ceni.",
+        "cyr": "Слажем се, али треба да размислимо о цени.",
+        "de": "Ich stimme zu, aber wir sollten über den Preis nachdenken."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e25-razumem-tvoj-stav",
+      "sr": "razumem tvoj stav",
+      "cyr": "разумем твој став",
+      "de": "ich verstehe deine Position",
+      "aussprache": "rasumem twoj sstaw",
+      "bsp": {
+        "sr": "Razumem tvoj stav, ali imam drugo mišljenje.",
+        "cyr": "Разумем твој став, али имам друго мишљење.",
+        "de": "Ich verstehe deine Position, aber ich habe eine andere Meinung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e25-l1",
+      "titel": "Begründen",
+      "eintraege": [
+        "e25-zato-sto",
+        "e25-zbog",
+        "e25-iako",
+        "e25-medjutim"
+      ]
+    },
+    {
+      "id": "e25-l2",
+      "titel": "Abwägen",
+      "eintraege": [
+        "e25-sa-jedne",
+        "e25-sa-druge",
+        "e25-delimicno",
+        "e25-slazem-ali",
+        "e25-to-zavisi-od"
+      ]
+    },
+    {
+      "id": "e25-l3",
+      "titel": "Strukturieren",
+      "eintraege": [
+        "e25-na-primer",
+        "e25-poenta",
+        "e25-pre-svega",
+        "e25-osim-toga"
+      ]
+    },
+    {
+      "id": "e25-l4",
+      "titel": "Nachhaken",
+      "eintraege": [
+        "e25-sta-hoces-da-kazes",
+        "e25-ne-mislim-tako",
+        "e25-slazes-li",
+        "e25-razumem-tvoj-stav"
+      ]
+    },
+    {
+      "id": "e25-l5",
+      "titel": "Füllwörter",
+      "eintraege": [
+        "e25-zapravo",
+        "e25-u-svakom-slucaju",
+        "e25-kako-god",
+        "e25-da-budem-iskren"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e25-d1",
+      "titel": "Urlaubsdiskussion",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Mislim da je bolje da idemo na more nego na planinu.",
+          "de": "Ich finde, wir sollten lieber ans Meer als in die Berge fahren.",
+          "cyr": "Мислим да је боље да идемо на море него на планину."
+        },
+        {
+          "wer": "ich",
+          "sr": "Delimično se slažem. Sa jedne strane more je lepše, sa druge strane je skuplje.",
+          "de": "Teilweise stimme ich zu. Einerseits ist das Meer schöner, andererseits ist es teurer.",
+          "falsch": [
+            "Delimično se slažem, zato što sam juče more.",
+            "Kako god, na primer planina je reka."
+          ],
+          "cyr": "Делимично се слажем. Са једне стране море је лепше, са друге стране је скупље."
+        },
+        {
+          "wer": "a",
+          "sr": "Iako je skuplje, vredi.",
+          "de": "Auch wenn es teurer ist, lohnt es sich.",
+          "cyr": "Иако је скупље, вреди."
+        },
+        {
+          "wer": "ich",
+          "sr": "U redu, ali onda idemo u septembru, zbog cena.",
+          "de": "In Ordnung, aber dann fahren wir im September, wegen der Preise.",
+          "falsch": [
+            "U redu, ali osim toga sam septembar.",
+            "Poenta je da sam cena."
+          ],
+          "cyr": "У реду, али онда идемо у септембру, због цена."
+        }
+      ]
+    }
+  ]
+}

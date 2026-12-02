@@ -1,0 +1,468 @@
+{
+  "id": "e14",
+  "nr": 14,
+  "stufe": "A2",
+  "titel": "Gesundheit",
+  "beschreibung": "Beschwerden beschreiben, Arzt und Apotheke.",
+  "eintraege": [
+    {
+      "id": "e14-glava",
+      "sr": "boli me glava",
+      "cyr": "боли ме глава",
+      "de": "ich habe Kopfschmerzen",
+      "aussprache": "boli me glawa",
+      "bsp": {
+        "sr": "Boli me glava od jutros.",
+        "cyr": "Боли ме глава од јутрос.",
+        "de": "Ich habe seit heute Morgen Kopfschmerzen."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Muster: boli me + Körperteil."
+    },
+    {
+      "id": "e14-stomak",
+      "sr": "boli me stomak",
+      "cyr": "боли ме стомак",
+      "de": "ich habe Bauchschmerzen",
+      "aussprache": "boli me sstomak",
+      "bsp": {
+        "sr": "Boli me stomak posle ručka.",
+        "cyr": "Боли ме стомак после ручка.",
+        "de": "Nach dem Mittagessen tut mir der Bauch weh."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e14-grlo",
+      "sr": "boli me grlo",
+      "cyr": "боли ме грло",
+      "de": "ich habe Halsschmerzen",
+      "aussprache": "boli me grlo",
+      "bsp": {
+        "sr": "Boli me grlo i kašljem.",
+        "cyr": "Боли ме грло и кашљем.",
+        "de": "Mein Hals tut weh und ich huste."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e14-ledja",
+      "sr": "bole me leđa",
+      "cyr": "боле ме леђа",
+      "de": "mir tut der Rücken weh",
+      "aussprache": "bole me ledja",
+      "bsp": {
+        "sr": "Bole me leđa od sedenja.",
+        "cyr": "Боле ме леђа од седења.",
+        "de": "Mir tut der Rücken vom Sitzen weh."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Leđa ist Plural, daher bole."
+    },
+    {
+      "id": "e14-prehladjen",
+      "sr": "prehlađen sam",
+      "cyr": "прехлађен сам",
+      "de": "ich bin erkältet",
+      "aussprache": "prechladjen ssam",
+      "bsp": {
+        "sr": "Prehlađen sam, ostajem kod kuće.",
+        "cyr": "Прехлађен сам, остајем код куће.",
+        "de": "Ich bin erkältet, ich bleibe zu Hause."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: prehlađena sam."
+    },
+    {
+      "id": "e14-temperatura",
+      "sr": "imam temperaturu",
+      "cyr": "имам температуру",
+      "de": "ich habe Fieber",
+      "aussprache": "imam temperaturu",
+      "bsp": {
+        "sr": "Imam temperaturu, trideset osam.",
+        "cyr": "Имам температуру, тридесет осам.",
+        "de": "Ich habe Fieber, achtunddreißig."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Thermometer"
+    },
+    {
+      "id": "e14-kasljem",
+      "sr": "kašljem",
+      "cyr": "кашљем",
+      "de": "ich huste",
+      "aussprache": "kaschljem",
+      "bsp": {
+        "sr": "Kašljem već tri dana.",
+        "cyr": "Кашљем већ три дана.",
+        "de": "Ich huste schon seit drei Tagen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e14-osecam-lose",
+      "sr": "osećam se loše",
+      "cyr": "осећам се лоше",
+      "de": "ich fühle mich schlecht",
+      "aussprache": "ossetjam sse losche",
+      "bsp": {
+        "sr": "Osećam se loše od juče.",
+        "cyr": "Осећам се лоше од јуче.",
+        "de": "Seit gestern fühle ich mich schlecht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e14-bolje",
+      "sr": "bolje mi je",
+      "cyr": "боље ми је",
+      "de": "es geht mir besser",
+      "aussprache": "bolje mi je",
+      "bsp": {
+        "sr": "Danas mi je bolje, hvala.",
+        "cyr": "Данас ми је боље, хвала.",
+        "de": "Heute geht es mir besser, danke."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e14-doktor",
+      "sr": "idem kod doktora",
+      "cyr": "идем код доктора",
+      "de": "ich gehe zum Arzt",
+      "aussprache": "idem kod doktora",
+      "bsp": {
+        "sr": "Sutra idem kod doktora.",
+        "cyr": "Сутра идем код доктора.",
+        "de": "Morgen gehe ich zum Arzt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Stethoscope"
+    },
+    {
+      "id": "e14-zakazem",
+      "sr": "mogu li da zakažem pregled?",
+      "cyr": "могу ли да закажем преглед?",
+      "de": "kann ich einen Termin vereinbaren?",
+      "aussprache": "mogu li da sakazhem pregled",
+      "bsp": {
+        "sr": "Mogu li da zakažem pregled za ponedeljak?",
+        "cyr": "Могу ли да закажем преглед за понедељак?",
+        "de": "Kann ich einen Termin für Montag vereinbaren?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e14-zubar",
+      "sr": "zubar",
+      "cyr": "зубар",
+      "de": "Zahnarzt",
+      "aussprache": "subar",
+      "bsp": {
+        "sr": "Imam zakazano kod zubara.",
+        "cyr": "Имам заказано код зубара.",
+        "de": "Ich habe einen Termin beim Zahnarzt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e14-bolnica",
+      "sr": "bolnica",
+      "cyr": "болница",
+      "de": "Krankenhaus",
+      "aussprache": "bolniza",
+      "bsp": {
+        "sr": "Gde je najbliža bolnica?",
+        "cyr": "Где је најближа болница?",
+        "de": "Wo ist das nächste Krankenhaus?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Hospital"
+    },
+    {
+      "id": "e14-hitna",
+      "sr": "hitna pomoć",
+      "cyr": "хитна помоћ",
+      "de": "Rettungsdienst|Notarzt",
+      "aussprache": "chitna pomotj",
+      "bsp": {
+        "sr": "Zovite hitnu pomoć!",
+        "cyr": "Зовите хитну помоћ!",
+        "de": "Rufen Sie den Rettungsdienst!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Notruf in Serbien: 194 (Rettung), 112 allgemein."
+    },
+    {
+      "id": "e14-lek",
+      "sr": "lek",
+      "cyr": "лек",
+      "de": "Medikament",
+      "aussprache": "lek",
+      "bsp": {
+        "sr": "Treba mi lek protiv bolova.",
+        "cyr": "Треба ми лек против болова.",
+        "de": "Ich brauche ein Schmerzmittel."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Pill"
+    },
+    {
+      "id": "e14-recept",
+      "sr": "recept",
+      "cyr": "рецепт",
+      "de": "Rezept",
+      "aussprache": "rezept",
+      "bsp": {
+        "sr": "Za ovaj lek treba recept.",
+        "cyr": "За овај лек треба рецепт.",
+        "de": "Für dieses Medikament braucht man ein Rezept."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e14-alergican",
+      "sr": "alergičan sam na…",
+      "cyr": "алергичан сам на…",
+      "de": "ich bin allergisch gegen …",
+      "aussprache": "alergitschan ssam na",
+      "bsp": {
+        "sr": "Alergičan sam na orahe.",
+        "cyr": "Алергичан сам на орахе.",
+        "de": "Ich bin allergisch gegen Walnüsse."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: alergična sam. Danach Akkusativ."
+    },
+    {
+      "id": "e14-povredio",
+      "sr": "povredio sam se",
+      "cyr": "повредио сам се",
+      "de": "ich habe mich verletzt",
+      "aussprache": "powredio ssam sse",
+      "bsp": {
+        "sr": "Povredio sam se na treningu.",
+        "cyr": "Повредио сам се на тренингу.",
+        "de": "Ich habe mich beim Training verletzt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: povredila sam se."
+    },
+    {
+      "id": "e14-noga",
+      "sr": "noga",
+      "cyr": "нога",
+      "de": "Bein|Fuß",
+      "aussprache": "noga",
+      "bsp": {
+        "sr": "Boli me noga.",
+        "cyr": "Боли ме нога.",
+        "de": "Mir tut das Bein weh."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e14-ruka",
+      "sr": "ruka",
+      "cyr": "рука",
+      "de": "Arm|Hand",
+      "aussprache": "ruka",
+      "bsp": {
+        "sr": "Slomio sam ruku.",
+        "cyr": "Сломио сам руку.",
+        "de": "Ich habe mir den Arm gebrochen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e14-odmori-se",
+      "sr": "odmori se",
+      "cyr": "одмори се",
+      "de": "ruh dich aus",
+      "aussprache": "odmori sse",
+      "bsp": {
+        "sr": "Odmori se i pij puno vode.",
+        "cyr": "Одмори се и пиј пуно воде.",
+        "de": "Ruh dich aus und trink viel Wasser."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e14-ozdravi",
+      "sr": "brzo ozdravi!",
+      "cyr": "брзо оздрави!",
+      "de": "gute Besserung!",
+      "aussprache": "brso osdrawi",
+      "bsp": {
+        "sr": "Čuo sam da si bolestan. Brzo ozdravi!",
+        "cyr": "Чуо сам да си болестан. Брзо оздрави!",
+        "de": "Ich habe gehört, dass du krank bist. Gute Besserung!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e14-nazdravlje",
+      "sr": "nazdravlje!",
+      "cyr": "наздравље!",
+      "de": "Gesundheit! (beim Niesen)",
+      "aussprache": "nasdrawlje",
+      "bsp": {
+        "sr": "Apćiha! – Nazdravlje! – Hvala.",
+        "cyr": "Апћиха! – Наздравље! – Хвала.",
+        "de": "Hatschi! – Gesundheit! – Danke."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "needs_review": true
+    },
+    {
+      "id": "e14-zdravlje",
+      "sr": "zdravlje",
+      "cyr": "здравље",
+      "de": "Gesundheit",
+      "aussprache": "sdrawlje",
+      "bsp": {
+        "sr": "Zdravlje je najvažnije.",
+        "cyr": "Здравље је најважније.",
+        "de": "Gesundheit ist das Wichtigste."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e14-l1",
+      "titel": "Schmerzen",
+      "eintraege": [
+        "e14-glava",
+        "e14-stomak",
+        "e14-grlo",
+        "e14-ledja",
+        "e14-noga",
+        "e14-ruka"
+      ]
+    },
+    {
+      "id": "e14-l2",
+      "titel": "Krank sein",
+      "eintraege": [
+        "e14-prehladjen",
+        "e14-temperatura",
+        "e14-kasljem",
+        "e14-osecam-lose",
+        "e14-bolje"
+      ]
+    },
+    {
+      "id": "e14-l3",
+      "titel": "Zum Arzt",
+      "eintraege": [
+        "e14-doktor",
+        "e14-zakazem",
+        "e14-zubar",
+        "e14-bolnica",
+        "e14-hitna"
+      ]
+    },
+    {
+      "id": "e14-l4",
+      "titel": "Apotheke und Unfall",
+      "eintraege": [
+        "e14-lek",
+        "e14-recept",
+        "e14-alergican",
+        "e14-povredio"
+      ]
+    },
+    {
+      "id": "e14-l5",
+      "titel": "Gute Wünsche",
+      "eintraege": [
+        "e14-odmori-se",
+        "e14-ozdravi",
+        "e14-nazdravlje",
+        "e14-zdravlje"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e14-d1",
+      "titel": "Beim Arzt",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobar dan. Šta vas muči?",
+          "de": "Guten Tag. Was fehlt Ihnen?",
+          "cyr": "Добар дан. Шта вас мучи?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Boli me grlo i imam temperaturu.",
+          "de": "Mein Hals tut weh und ich habe Fieber.",
+          "falsch": [
+            "Boli me grlo, hvala lepo.",
+            "Imam temperaturu u kuhinji."
+          ],
+          "cyr": "Боли ме грло и имам температуру."
+        },
+        {
+          "wer": "a",
+          "sr": "Od kada?",
+          "de": "Seit wann?",
+          "cyr": "Од када?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Od juče uveče.",
+          "de": "Seit gestern Abend.",
+          "falsch": [
+            "Za mesec dana.",
+            "Sledeće nedelje."
+          ],
+          "cyr": "Од јуче увече."
+        },
+        {
+          "wer": "a",
+          "sr": "Napisaću vam recept. Odmarajte se.",
+          "de": "Ich schreibe Ihnen ein Rezept. Ruhen Sie sich aus.",
+          "cyr": "Написаћу вам рецепт. Одмарајте се."
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala, doktore.",
+          "de": "Danke, Herr Doktor.",
+          "falsch": [
+            "Nazdravlje, doktore.",
+            "Brzo ozdravi, doktore."
+          ],
+          "cyr": "Хвала, докторе."
+        }
+      ]
+    }
+  ]
+}

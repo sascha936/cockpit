@@ -1,0 +1,389 @@
+{
+  "id": "e23",
+  "nr": 23,
+  "stufe": "A2",
+  "titel": "Wünsche und Pläne",
+  "beschreibung": "Was man gern würde, Bedingungen und Ratschläge.",
+  "eintraege": [
+    {
+      "id": "e23-voleo-bih",
+      "sr": "voleo bih da…",
+      "cyr": "волео бих да…",
+      "de": "ich würde gern …",
+      "aussprache": "woleo bich da",
+      "bsp": {
+        "sr": "Voleo bih da posetim Novi Sad.",
+        "cyr": "Волео бих да посетим Нови Сад.",
+        "de": "Ich würde gern Novi Sad besuchen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: volela bih."
+    },
+    {
+      "id": "e23-da-li-bi",
+      "sr": "da li bi hteo…?",
+      "cyr": "да ли би хтео…?",
+      "de": "würdest du gern …?",
+      "aussprache": "da li bi chteo",
+      "bsp": {
+        "sr": "Da li bi hteo da dođeš sa nama?",
+        "cyr": "Да ли би хтео да дођеш са нама?",
+        "de": "Würdest du gern mit uns kommen?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "An eine Frau: da li bi htela."
+    },
+    {
+      "id": "e23-ako",
+      "sr": "ako",
+      "cyr": "ако",
+      "de": "wenn (falls)",
+      "aussprache": "ako",
+      "bsp": {
+        "sr": "Ako bude lepo vreme, idemo na izlet.",
+        "cyr": "Ако буде лепо време, идемо на излет.",
+        "de": "Wenn das Wetter schön ist, machen wir einen Ausflug."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e23-kad-bih",
+      "sr": "kad bih imao vremena…",
+      "cyr": "кад бих имао времена…",
+      "de": "wenn ich Zeit hätte …",
+      "aussprache": "kad bich imao wremena",
+      "bsp": {
+        "sr": "Kad bih imao vremena, učio bih više.",
+        "cyr": "Кад бих имао времена, учио бих више.",
+        "de": "Wenn ich Zeit hätte, würde ich mehr lernen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: kad bih imala, učila bih."
+    },
+    {
+      "id": "e23-nadam",
+      "sr": "nadam se da…",
+      "cyr": "надам се да…",
+      "de": "ich hoffe, dass …",
+      "aussprache": "nadam sse da",
+      "bsp": {
+        "sr": "Nadam se da ćeš doći.",
+        "cyr": "Надам се да ћеш доћи.",
+        "de": "Ich hoffe, dass du kommst."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-zelim-ti",
+      "sr": "želim ti…",
+      "cyr": "желим ти…",
+      "de": "ich wünsche dir …",
+      "aussprache": "zhelim ti",
+      "bsp": {
+        "sr": "Želim ti lep vikend!",
+        "cyr": "Желим ти леп викенд!",
+        "de": "Ich wünsche dir ein schönes Wochenende!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-odlucio",
+      "sr": "odlučio sam da…",
+      "cyr": "одлучио сам да…",
+      "de": "ich habe beschlossen, …",
+      "aussprache": "odlutschio ssam da",
+      "bsp": {
+        "sr": "Odlučio sam da učim srpski svaki dan.",
+        "cyr": "Одлучио сам да учим српски сваки дан.",
+        "de": "Ich habe beschlossen, jeden Tag Serbisch zu lernen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: odlučila sam."
+    },
+    {
+      "id": "e23-san",
+      "sr": "moj san je da…",
+      "cyr": "мој сан је да…",
+      "de": "mein Traum ist es, …",
+      "aussprache": "moj ssan je da",
+      "bsp": {
+        "sr": "Moj san je da živim pored mora.",
+        "cyr": "Мој сан је да живим поред мора.",
+        "de": "Mein Traum ist es, am Meer zu wohnen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-jedva",
+      "sr": "jedva čekam…",
+      "cyr": "једва чекам…",
+      "de": "ich kann es kaum erwarten",
+      "aussprache": "jedwa tschekam",
+      "bsp": {
+        "sr": "Jedva čekam leto!",
+        "cyr": "Једва чекам лето!",
+        "de": "Ich kann den Sommer kaum erwarten!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-trebalo",
+      "sr": "trebalo bi da…",
+      "cyr": "требало би да…",
+      "de": "man sollte …|wir sollten …",
+      "aussprache": "trebalo bi da",
+      "bsp": {
+        "sr": "Trebalo bi da krenemo, kasno je.",
+        "cyr": "Требало би да кренемо, касно је.",
+        "de": "Wir sollten los, es ist spät."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-moram",
+      "sr": "moram da…",
+      "cyr": "морам да…",
+      "de": "ich muss …",
+      "aussprache": "moram da",
+      "bsp": {
+        "sr": "Moram da idem, vidimo se.",
+        "cyr": "Морам да идем, видимо се.",
+        "de": "Ich muss gehen, wir sehen uns."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-ne-moras",
+      "sr": "ne moraš",
+      "cyr": "не мораш",
+      "de": "du musst nicht",
+      "aussprache": "ne morasch",
+      "bsp": {
+        "sr": "Ne moraš ništa da doneseš.",
+        "cyr": "Не мораш ништа да донесеш.",
+        "de": "Du musst nichts mitbringen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-smem",
+      "sr": "smem li…?",
+      "cyr": "смем ли…?",
+      "de": "darf ich …?",
+      "aussprache": "ssmem li",
+      "bsp": {
+        "sr": "Smem li da uđem?",
+        "cyr": "Смем ли да уђем?",
+        "de": "Darf ich reinkommen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e23-mogli-bismo",
+      "sr": "mogli bismo…",
+      "cyr": "могли бисмо…",
+      "de": "wir könnten …",
+      "aussprache": "mogli bissmo",
+      "bsp": {
+        "sr": "Mogli bismo da odemo na izlet.",
+        "cyr": "Могли бисмо да одемо на излет.",
+        "de": "Wir könnten einen Ausflug machen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-izlet",
+      "sr": "izlet",
+      "cyr": "излет",
+      "de": "Ausflug",
+      "aussprache": "islet",
+      "bsp": {
+        "sr": "U nedelju idemo na izlet na Frušku goru.",
+        "cyr": "У недељу идемо на излет на Фрушку гору.",
+        "de": "Am Sonntag machen wir einen Ausflug auf die Fruška Gora."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Trees"
+    },
+    {
+      "id": "e23-bilo-bi",
+      "sr": "bilo bi lepo",
+      "cyr": "било би лепо",
+      "de": "es wäre schön",
+      "aussprache": "bilo bi lepo",
+      "bsp": {
+        "sr": "Bilo bi lepo da se vidimo opet.",
+        "cyr": "Било би лепо да се видимо опет.",
+        "de": "Es wäre schön, uns wiederzusehen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e23-sta-bi",
+      "sr": "šta bi ti uradio?",
+      "cyr": "шта би ти урадио?",
+      "de": "was würdest du tun?",
+      "aussprache": "schta bi ti uradio",
+      "bsp": {
+        "sr": "Šta bi ti uradio na mom mestu?",
+        "cyr": "Шта би ти урадио на мом месту?",
+        "de": "Was würdest du an meiner Stelle tun?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "An eine Frau: šta bi ti uradila?"
+    },
+    {
+      "id": "e23-na-tvom",
+      "sr": "da sam na tvom mestu…",
+      "cyr": "да сам на твом месту…",
+      "de": "wenn ich an deiner Stelle wäre …",
+      "aussprache": "da ssam na twom messtu",
+      "bsp": {
+        "sr": "Da sam na tvom mestu, ne bih to radio.",
+        "cyr": "Да сам на твом месту, не бих то радио.",
+        "de": "An deiner Stelle würde ich das nicht machen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e23-probacu",
+      "sr": "probaću",
+      "cyr": "пробаћу",
+      "de": "ich versuche es",
+      "aussprache": "probatju",
+      "bsp": {
+        "sr": "Ne znam da li mogu, ali probaću.",
+        "cyr": "Не знам да ли могу, али пробаћу.",
+        "de": "Ich weiß nicht, ob ich es kann, aber ich versuche es."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e23-za-svaki",
+      "sr": "za svaki slučaj",
+      "cyr": "за сваки случај",
+      "de": "für alle Fälle|sicherheitshalber",
+      "aussprache": "sa sswaki sslutschaj",
+      "bsp": {
+        "sr": "Uzmi kišobran, za svaki slučaj.",
+        "cyr": "Узми кишобран, за сваки случај.",
+        "de": "Nimm einen Schirm mit, für alle Fälle."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Umbrella"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e23-l1",
+      "titel": "Wünsche",
+      "eintraege": [
+        "e23-voleo-bih",
+        "e23-da-li-bi",
+        "e23-san",
+        "e23-jedva"
+      ]
+    },
+    {
+      "id": "e23-l2",
+      "titel": "Bedingungen",
+      "eintraege": [
+        "e23-ako",
+        "e23-kad-bih",
+        "e23-bilo-bi",
+        "e23-za-svaki"
+      ]
+    },
+    {
+      "id": "e23-l3",
+      "titel": "Hoffen und wünschen",
+      "eintraege": [
+        "e23-nadam",
+        "e23-zelim-ti",
+        "e23-odlucio",
+        "e23-probacu"
+      ]
+    },
+    {
+      "id": "e23-l4",
+      "titel": "Müssen und dürfen",
+      "eintraege": [
+        "e23-trebalo",
+        "e23-moram",
+        "e23-ne-moras",
+        "e23-smem"
+      ]
+    },
+    {
+      "id": "e23-l5",
+      "titel": "Vorschläge und Rat",
+      "eintraege": [
+        "e23-mogli-bismo",
+        "e23-izlet",
+        "e23-sta-bi",
+        "e23-na-tvom"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e23-d1",
+      "titel": "Ausflug planen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Šta kažeš, da odemo negde za vikend?",
+          "de": "Was meinst du, fahren wir am Wochenende irgendwohin?",
+          "cyr": "Шта кажеш, да одемо негде за викенд?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Voleo bih da vidim Frušku goru. Mogli bismo na izlet.",
+          "de": "Ich würde gern die Fruška Gora sehen. Wir könnten einen Ausflug machen.",
+          "falsch": [
+            "Voleo bih da sam izlet juče.",
+            "Moram da smem, hvala."
+          ],
+          "cyr": "Волео бих да видим Фрушку гору. Могли бисмо на излет."
+        },
+        {
+          "wer": "a",
+          "sr": "Može, ako bude lepo vreme.",
+          "de": "Gern, wenn das Wetter schön ist.",
+          "cyr": "Може, ако буде лепо време."
+        },
+        {
+          "wer": "ich",
+          "sr": "Nadam se da hoće. Jedva čekam!",
+          "de": "Ich hoffe es. Ich kann es kaum erwarten!",
+          "falsch": [
+            "Nadam se da sam bio.",
+            "Za svaki slučaj, laku noć."
+          ],
+          "cyr": "Надам се да хоће. Једва чекам!"
+        }
+      ]
+    }
+  ]
+}

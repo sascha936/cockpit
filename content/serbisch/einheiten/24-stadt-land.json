@@ -1,0 +1,391 @@
+{
+  "id": "e24",
+  "nr": 24,
+  "stufe": "A2",
+  "titel": "Stadt und Land",
+  "beschreibung": "Orte beschreiben, Natur und Stadtleben.",
+  "eintraege": [
+    {
+      "id": "e24-grad",
+      "sr": "grad",
+      "cyr": "град",
+      "de": "Stadt",
+      "aussprache": "grad",
+      "bsp": {
+        "sr": "Beograd je veliki grad.",
+        "cyr": "Београд је велики град.",
+        "de": "Belgrad ist eine große Stadt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Building2"
+    },
+    {
+      "id": "e24-selo",
+      "sr": "selo",
+      "cyr": "село",
+      "de": "Dorf",
+      "aussprache": "sselo",
+      "bsp": {
+        "sr": "Baka živi na selu.",
+        "cyr": "Бака живи на селу.",
+        "de": "Oma lebt auf dem Dorf."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "na selu = auf dem Land, im Dorf."
+    },
+    {
+      "id": "e24-reka",
+      "sr": "reka",
+      "cyr": "река",
+      "de": "Fluss",
+      "aussprache": "reka",
+      "bsp": {
+        "sr": "Beograd leži na dve reke.",
+        "cyr": "Београд лежи на две реке.",
+        "de": "Belgrad liegt an zwei Flüssen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Waves"
+    },
+    {
+      "id": "e24-most",
+      "sr": "most",
+      "cyr": "мост",
+      "de": "Brücke",
+      "aussprache": "mosst",
+      "bsp": {
+        "sr": "Pređimo preko mosta.",
+        "cyr": "Пређимо преко моста.",
+        "de": "Gehen wir über die Brücke."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-park",
+      "sr": "park",
+      "cyr": "парк",
+      "de": "Park",
+      "aussprache": "park",
+      "bsp": {
+        "sr": "Deca se igraju u parku.",
+        "cyr": "Деца се играју у парку.",
+        "de": "Die Kinder spielen im Park."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Trees"
+    },
+    {
+      "id": "e24-crkva",
+      "sr": "crkva",
+      "cyr": "црква",
+      "de": "Kirche",
+      "aussprache": "zrkwa",
+      "bsp": {
+        "sr": "Crkva je iz devetnaestog veka.",
+        "cyr": "Црква је из деветнаестог века.",
+        "de": "Die Kirche stammt aus dem neunzehnten Jahrhundert."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Landmark"
+    },
+    {
+      "id": "e24-manastir",
+      "sr": "manastir",
+      "cyr": "манастир",
+      "de": "Kloster",
+      "aussprache": "manasstir",
+      "bsp": {
+        "sr": "Posetili smo stari manastir.",
+        "cyr": "Посетили смо стари манастир.",
+        "de": "Wir haben ein altes Kloster besucht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-tvrdjava",
+      "sr": "tvrđava",
+      "cyr": "тврђава",
+      "de": "Festung",
+      "aussprache": "twrdjawa",
+      "bsp": {
+        "sr": "Kalemegdan je stara tvrđava.",
+        "cyr": "Калемегдан је стара тврђава.",
+        "de": "Kalemegdan ist eine alte Festung."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Landmark"
+    },
+    {
+      "id": "e24-priroda",
+      "sr": "priroda",
+      "cyr": "природа",
+      "de": "Natur",
+      "aussprache": "priroda",
+      "bsp": {
+        "sr": "Volim da budem u prirodi.",
+        "cyr": "Волим да будем у природи.",
+        "de": "Ich bin gern in der Natur."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Trees"
+    },
+    {
+      "id": "e24-suma",
+      "sr": "šuma",
+      "cyr": "шума",
+      "de": "Wald",
+      "aussprache": "schuma",
+      "bsp": {
+        "sr": "Šetamo kroz šumu.",
+        "cyr": "Шетамо кроз шуму.",
+        "de": "Wir gehen durch den Wald spazieren."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Trees"
+    },
+    {
+      "id": "e24-jezero",
+      "sr": "jezero",
+      "cyr": "језеро",
+      "de": "See",
+      "aussprache": "jesero",
+      "bsp": {
+        "sr": "Jezero je čisto i toplo.",
+        "cyr": "Језеро је чисто и топло.",
+        "de": "Der See ist sauber und warm."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Waves"
+    },
+    {
+      "id": "e24-vazduh",
+      "sr": "vazduh",
+      "cyr": "ваздух",
+      "de": "Luft",
+      "aussprache": "wasduch",
+      "bsp": {
+        "sr": "Na selu je vazduh čist.",
+        "cyr": "На селу је ваздух чист.",
+        "de": "Auf dem Land ist die Luft sauber."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-buka",
+      "sr": "buka",
+      "cyr": "бука",
+      "de": "Lärm",
+      "aussprache": "buka",
+      "bsp": {
+        "sr": "U centru je velika buka.",
+        "cyr": "У центру је велика бука.",
+        "de": "Im Zentrum ist es sehr laut."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-mir",
+      "sr": "mir",
+      "cyr": "мир",
+      "de": "Ruhe|Frieden",
+      "aussprache": "mir",
+      "bsp": {
+        "sr": "Na selu imam mir.",
+        "cyr": "На селу имам мир.",
+        "de": "Auf dem Land habe ich Ruhe."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-saobracaj",
+      "sr": "saobraćaj",
+      "cyr": "саобраћај",
+      "de": "Verkehr",
+      "aussprache": "ssaobratjaj",
+      "bsp": {
+        "sr": "Saobraćaj je užasan u špicu.",
+        "cyr": "Саобраћај је ужасан у шпицу.",
+        "de": "Im Berufsverkehr ist der Verkehr furchtbar."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Car"
+    },
+    {
+      "id": "e24-turisti",
+      "sr": "turisti",
+      "cyr": "туристи",
+      "de": "Touristen",
+      "aussprache": "turissti",
+      "bsp": {
+        "sr": "Leti je ovde puno turista.",
+        "cyr": "Лети је овде пуно туриста.",
+        "de": "Im Sommer sind hier viele Touristen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e24-stari-grad",
+      "sr": "stari grad",
+      "cyr": "стари град",
+      "de": "Altstadt",
+      "aussprache": "sstari grad",
+      "bsp": {
+        "sr": "Stari grad je pun kafića.",
+        "cyr": "Стари град је пун кафића.",
+        "de": "Die Altstadt ist voller Cafés."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e24-blizu-centra",
+      "sr": "blizu centra",
+      "cyr": "близу центра",
+      "de": "in der Nähe des Zentrums",
+      "aussprache": "blisu zentra",
+      "bsp": {
+        "sr": "Stan je blizu centra, ali je mirno.",
+        "cyr": "Стан је близу центра, али је мирно.",
+        "de": "Die Wohnung ist nahe am Zentrum, aber ruhig."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e24-lepo-mesto",
+      "sr": "lepo mesto",
+      "cyr": "лепо место",
+      "de": "ein schöner Ort",
+      "aussprache": "lepo messto",
+      "bsp": {
+        "sr": "Ovo je baš lepo mesto za odmor.",
+        "cyr": "Ово је баш лепо место за одмор.",
+        "de": "Das ist ein wirklich schöner Ort für Urlaub."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e24-vise-volim-selo",
+      "sr": "više volim selo",
+      "cyr": "више волим село",
+      "de": "ich mag lieber das Land",
+      "aussprache": "wische wolim sselo",
+      "bsp": {
+        "sr": "Više volim selo nego grad.",
+        "cyr": "Више волим село него град.",
+        "de": "Ich mag das Land lieber als die Stadt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e24-l1",
+      "titel": "In der Stadt",
+      "eintraege": [
+        "e24-grad",
+        "e24-reka",
+        "e24-most",
+        "e24-park",
+        "e24-stari-grad"
+      ]
+    },
+    {
+      "id": "e24-l2",
+      "titel": "Sehenswertes",
+      "eintraege": [
+        "e24-crkva",
+        "e24-manastir",
+        "e24-tvrdjava",
+        "e24-turisti"
+      ]
+    },
+    {
+      "id": "e24-l3",
+      "titel": "Natur",
+      "eintraege": [
+        "e24-selo",
+        "e24-priroda",
+        "e24-suma",
+        "e24-jezero",
+        "e24-vazduh"
+      ]
+    },
+    {
+      "id": "e24-l4",
+      "titel": "Stadtleben",
+      "eintraege": [
+        "e24-buka",
+        "e24-mir",
+        "e24-saobracaj",
+        "e24-blizu-centra"
+      ]
+    },
+    {
+      "id": "e24-l5",
+      "titel": "Orte vergleichen",
+      "eintraege": [
+        "e24-lepo-mesto",
+        "e24-vise-volim-selo"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e24-d1",
+      "titel": "Stadt oder Land?",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Da li više voliš grad ili selo?",
+          "de": "Magst du lieber die Stadt oder das Land?",
+          "cyr": "Да ли више волиш град или село?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Više volim selo. Tamo je mir i vazduh je čist.",
+          "de": "Ich mag lieber das Land. Dort ist es ruhig und die Luft ist sauber.",
+          "falsch": [
+            "Više volim selo, saobraćaj je mir.",
+            "Grad je reka, hvala."
+          ],
+          "cyr": "Више волим село. Тамо је мир и ваздух је чист."
+        },
+        {
+          "wer": "a",
+          "sr": "Ja ne bih mogao bez grada.",
+          "de": "Ich könnte nicht ohne die Stadt.",
+          "cyr": "Ја не бих могао без града."
+        },
+        {
+          "wer": "ich",
+          "sr": "Razumem, u gradu se više dešava.",
+          "de": "Verstehe, in der Stadt passiert mehr.",
+          "falsch": [
+            "Razumem, šuma je u kafiću.",
+            "Odjednom sam selo."
+          ],
+          "cyr": "Разумем, у граду се више дешава."
+        }
+      ]
+    }
+  ]
+}

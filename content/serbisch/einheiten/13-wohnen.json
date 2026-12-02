@@ -1,0 +1,489 @@
+{
+  "id": "e13",
+  "nr": 13,
+  "stufe": "A2",
+  "titel": "Wohnen und Haushalt",
+  "beschreibung": "Wohnung, Zimmer, Haushalt und Nachbarn.",
+  "eintraege": [
+    {
+      "id": "e13-stan",
+      "sr": "stan",
+      "cyr": "стан",
+      "de": "Wohnung",
+      "aussprache": "sstan",
+      "bsp": {
+        "sr": "Iznajmljujem stan u centru.",
+        "cyr": "Изнајмљујем стан у центру.",
+        "de": "Ich miete eine Wohnung im Zentrum."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Home"
+    },
+    {
+      "id": "e13-kuca",
+      "sr": "kuća",
+      "cyr": "кућа",
+      "de": "Haus",
+      "aussprache": "kutja",
+      "bsp": {
+        "sr": "Imamo kuću sa dvorištem.",
+        "cyr": "Имамо кућу са двориштем.",
+        "de": "Wir haben ein Haus mit Hof."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Home"
+    },
+    {
+      "id": "e13-soba",
+      "sr": "soba",
+      "cyr": "соба",
+      "de": "Zimmer",
+      "aussprache": "ssoba",
+      "bsp": {
+        "sr": "Stan ima tri sobe.",
+        "cyr": "Стан има три собе.",
+        "de": "Die Wohnung hat drei Zimmer."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-kuhinja",
+      "sr": "kuhinja",
+      "cyr": "кухиња",
+      "de": "Küche",
+      "aussprache": "kuchinja",
+      "bsp": {
+        "sr": "Svi sede u kuhinji.",
+        "cyr": "Сви седе у кухињи.",
+        "de": "Alle sitzen in der Küche."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Utensils"
+    },
+    {
+      "id": "e13-kupatilo",
+      "sr": "kupatilo",
+      "cyr": "купатило",
+      "de": "Badezimmer",
+      "aussprache": "kupatilo",
+      "bsp": {
+        "sr": "Kupatilo je pored spavaće sobe.",
+        "cyr": "Купатило је поред спаваће собе.",
+        "de": "Das Bad ist neben dem Schlafzimmer."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Bath"
+    },
+    {
+      "id": "e13-dnevna",
+      "sr": "dnevna soba",
+      "cyr": "дневна соба",
+      "de": "Wohnzimmer",
+      "aussprache": "dnewna ssoba",
+      "bsp": {
+        "sr": "Gledamo televiziju u dnevnoj sobi.",
+        "cyr": "Гледамо телевизију у дневној соби.",
+        "de": "Wir sehen im Wohnzimmer fern."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Sofa"
+    },
+    {
+      "id": "e13-terasa",
+      "sr": "terasa",
+      "cyr": "тераса",
+      "de": "Balkon|Terrasse",
+      "aussprache": "terassa",
+      "bsp": {
+        "sr": "Pijemo kafu na terasi.",
+        "cyr": "Пијемо кафу на тераси.",
+        "de": "Wir trinken Kaffee auf dem Balkon."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Zum Balkon sagt man in Serbien meist terasa."
+    },
+    {
+      "id": "e13-sprat",
+      "sr": "sprat",
+      "cyr": "спрат",
+      "de": "Stockwerk",
+      "aussprache": "ssprat",
+      "bsp": {
+        "sr": "Živim na trećem spratu.",
+        "cyr": "Живим на трећем спрату.",
+        "de": "Ich wohne im dritten Stock."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-lift",
+      "sr": "lift",
+      "cyr": "лифт",
+      "de": "Aufzug",
+      "aussprache": "lift",
+      "bsp": {
+        "sr": "Lift ne radi.",
+        "cyr": "Лифт не ради.",
+        "de": "Der Aufzug funktioniert nicht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-kljuc",
+      "sr": "ključ",
+      "cyr": "кључ",
+      "de": "Schlüssel",
+      "aussprache": "kljutsch",
+      "bsp": {
+        "sr": "Gde su ključevi?",
+        "cyr": "Где су кључеви?",
+        "de": "Wo sind die Schlüssel?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Key"
+    },
+    {
+      "id": "e13-kirija",
+      "sr": "kirija",
+      "cyr": "кирија",
+      "de": "Miete",
+      "aussprache": "kirija",
+      "bsp": {
+        "sr": "Kirija je skupa u Beogradu.",
+        "cyr": "Кирија је скупа у Београду.",
+        "de": "Die Miete ist in Belgrad teuer."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-komsija",
+      "sr": "komšija",
+      "cyr": "комшија",
+      "de": "Nachbar",
+      "aussprache": "komschija",
+      "bsp": {
+        "sr": "Moj komšija je jako fin.",
+        "cyr": "Мој комшија је јако фин.",
+        "de": "Mein Nachbar ist sehr nett."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Nachbarin: komšinica."
+    },
+    {
+      "id": "e13-cistim",
+      "sr": "čistim stan",
+      "cyr": "чистим стан",
+      "de": "ich putze die Wohnung",
+      "aussprache": "tschisstim sstan",
+      "bsp": {
+        "sr": "Subotom čistim stan.",
+        "cyr": "Суботом чистим стан.",
+        "de": "Samstags putze ich die Wohnung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e13-kuvam",
+      "sr": "kuvam",
+      "cyr": "кувам",
+      "de": "ich koche",
+      "aussprache": "kuwam",
+      "bsp": {
+        "sr": "Večeras kuvam ja.",
+        "cyr": "Вечерас кувам ја.",
+        "de": "Heute Abend koche ich."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-sudovi",
+      "sr": "perem sudove",
+      "cyr": "перем судове",
+      "de": "ich spüle (Geschirr)",
+      "aussprache": "perem ssudowe",
+      "bsp": {
+        "sr": "Ti kuvaš, ja perem sudove.",
+        "cyr": "Ти куваш, ја перем судове.",
+        "de": "Du kochst, ich spüle."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e13-ves",
+      "sr": "veš-mašina",
+      "cyr": "веш-машина",
+      "de": "Waschmaschine",
+      "aussprache": "wesch-maschina",
+      "bsp": {
+        "sr": "Veš-mašina je pokvarena.",
+        "cyr": "Веш-машина је покварена.",
+        "de": "Die Waschmaschine ist kaputt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-pokvareno",
+      "sr": "pokvareno je",
+      "cyr": "покварено је",
+      "de": "es ist kaputt",
+      "aussprache": "pokwareno je",
+      "bsp": {
+        "sr": "Grejanje je opet pokvareno.",
+        "cyr": "Грејање је опет покварено.",
+        "de": "Die Heizung ist wieder kaputt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e13-grejanje",
+      "sr": "grejanje",
+      "cyr": "грејање",
+      "de": "Heizung",
+      "aussprache": "grejanje",
+      "bsp": {
+        "sr": "Grejanje radi od oktobra.",
+        "cyr": "Грејање ради од октобра.",
+        "de": "Die Heizung läuft ab Oktober."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-krevet",
+      "sr": "krevet",
+      "cyr": "кревет",
+      "de": "Bett",
+      "aussprache": "krewet",
+      "bsp": {
+        "sr": "Krevet je baš udoban.",
+        "cyr": "Кревет је баш удобан.",
+        "de": "Das Bett ist richtig bequem."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Bed"
+    },
+    {
+      "id": "e13-stolica",
+      "sr": "stolica",
+      "cyr": "столица",
+      "de": "Stuhl",
+      "aussprache": "sstoliza",
+      "bsp": {
+        "sr": "Donesi još jednu stolicu.",
+        "cyr": "Донеси још једну столицу.",
+        "de": "Hol noch einen Stuhl."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Armchair"
+    },
+    {
+      "id": "e13-prozor",
+      "sr": "prozor",
+      "cyr": "прозор",
+      "de": "Fenster",
+      "aussprache": "prosor",
+      "bsp": {
+        "sr": "Otvori prozor, molim te.",
+        "cyr": "Отвори прозор, молим те.",
+        "de": "Mach bitte das Fenster auf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-vrata",
+      "sr": "vrata",
+      "cyr": "врата",
+      "de": "Tür",
+      "aussprache": "wrata",
+      "bsp": {
+        "sr": "Zatvori vrata, hladno je.",
+        "cyr": "Затвори врата, хладно је.",
+        "de": "Mach die Tür zu, es ist kalt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Gibt es nur im Plural: vrata su otvorena."
+    },
+    {
+      "id": "e13-svetlo",
+      "sr": "svetlo",
+      "cyr": "светло",
+      "de": "Licht",
+      "aussprache": "sswetlo",
+      "bsp": {
+        "sr": "Ugasi svetlo kad izlaziš.",
+        "cyr": "Угаси светло кад излазиш.",
+        "de": "Mach das Licht aus, wenn du gehst."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-selim-se",
+      "sr": "selim se",
+      "cyr": "селим се",
+      "de": "ich ziehe um",
+      "aussprache": "sselim sse",
+      "bsp": {
+        "sr": "Sledećeg meseca se selim.",
+        "cyr": "Следећег месеца се селим.",
+        "de": "Nächsten Monat ziehe ich um."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e13-dobrodosli",
+      "sr": "dobrodošli!",
+      "cyr": "добродошли!",
+      "de": "willkommen!",
+      "aussprache": "dobrodoschli",
+      "bsp": {
+        "sr": "Dobrodošli u naš dom!",
+        "cyr": "Добродошли у наш дом!",
+        "de": "Willkommen in unserem Zuhause!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e13-izujem",
+      "sr": "da se izujem?",
+      "cyr": "да се изујем?",
+      "de": "soll ich die Schuhe ausziehen?",
+      "aussprache": "da sse isujem",
+      "bsp": {
+        "sr": "Da se izujem? – Ne moraš.",
+        "cyr": "Да се изујем? – Не мораш.",
+        "de": "Soll ich die Schuhe ausziehen? – Musst du nicht."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "In vielen Wohnungen zieht man die Schuhe aus, oft gibt es Hausschuhe: papuče."
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e13-l1",
+      "titel": "Die Wohnung",
+      "eintraege": [
+        "e13-stan",
+        "e13-kuca",
+        "e13-soba",
+        "e13-kuhinja",
+        "e13-kupatilo",
+        "e13-dnevna"
+      ]
+    },
+    {
+      "id": "e13-l2",
+      "titel": "Im Haus",
+      "eintraege": [
+        "e13-terasa",
+        "e13-sprat",
+        "e13-lift",
+        "e13-kljuc",
+        "e13-kirija",
+        "e13-komsija"
+      ]
+    },
+    {
+      "id": "e13-l3",
+      "titel": "Haushalt",
+      "eintraege": [
+        "e13-cistim",
+        "e13-kuvam",
+        "e13-sudovi",
+        "e13-ves",
+        "e13-pokvareno",
+        "e13-grejanje"
+      ]
+    },
+    {
+      "id": "e13-l4",
+      "titel": "Einrichtung",
+      "eintraege": [
+        "e13-krevet",
+        "e13-stolica",
+        "e13-prozor",
+        "e13-vrata",
+        "e13-svetlo"
+      ]
+    },
+    {
+      "id": "e13-l5",
+      "titel": "Zu Besuch",
+      "eintraege": [
+        "e13-selim-se",
+        "e13-dobrodosli",
+        "e13-izujem"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e13-d1",
+      "titel": "Wohnungsbesichtigung",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobrodošli! Ovo je dnevna soba.",
+          "de": "Willkommen! Das ist das Wohnzimmer.",
+          "cyr": "Добродошли! Ово је дневна соба."
+        },
+        {
+          "wer": "ich",
+          "sr": "Lepo je. Koliko soba ima stan?",
+          "de": "Schön. Wie viele Zimmer hat die Wohnung?",
+          "falsch": [
+            "Lepo je. Koliko imaš godina?",
+            "Pokvareno je, hvala."
+          ],
+          "cyr": "Лепо је. Колико соба има стан?"
+        },
+        {
+          "wer": "a",
+          "sr": "Dve sobe, kuhinju i kupatilo.",
+          "de": "Zwei Zimmer, Küche und Bad.",
+          "cyr": "Две собе, кухињу и купатило."
+        },
+        {
+          "wer": "ich",
+          "sr": "A kolika je kirija?",
+          "de": "Und wie hoch ist die Miete?",
+          "falsch": [
+            "A gde je moj komšija?",
+            "Da se izujem u kuhinji?"
+          ],
+          "cyr": "А колика је кирија?"
+        },
+        {
+          "wer": "a",
+          "sr": "Četiristo evra, sa grejanjem.",
+          "de": "Vierhundert Euro, mit Heizung.",
+          "cyr": "Четиристо евра, са грејањем."
+        }
+      ]
+    }
+  ]
+}

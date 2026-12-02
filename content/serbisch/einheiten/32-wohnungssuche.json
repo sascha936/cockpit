@@ -1,0 +1,387 @@
+{
+  "id": "e32",
+  "nr": 32,
+  "stufe": "B1",
+  "titel": "Wohnungssuche und Verträge",
+  "beschreibung": "Inserate, Besichtigung, Vermieter und Nebenkosten.",
+  "eintraege": [
+    {
+      "id": "e32-oglas",
+      "sr": "oglas",
+      "cyr": "оглас",
+      "de": "Anzeige|Inserat",
+      "aussprache": "oglass",
+      "bsp": {
+        "sr": "Video sam vaš oglas za stan.",
+        "cyr": "Видео сам ваш оглас за стан.",
+        "de": "Ich habe Ihre Anzeige für die Wohnung gesehen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-izdaje",
+      "sr": "da li se stan još izdaje?",
+      "cyr": "да ли се стан још издаје?",
+      "de": "ist die Wohnung noch zu vermieten?",
+      "aussprache": "da li sse sstan josch isdaje",
+      "bsp": {
+        "sr": "Dobar dan, da li se stan još izdaje?",
+        "cyr": "Добар дан, да ли се стан још издаје?",
+        "de": "Guten Tag, ist die Wohnung noch zu vermieten?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e32-pogledam",
+      "sr": "mogu li da pogledam stan?",
+      "cyr": "могу ли да погледам стан?",
+      "de": "kann ich die Wohnung besichtigen?",
+      "aussprache": "mogu li da pogledam sstan",
+      "bsp": {
+        "sr": "Mogu li da pogledam stan sutra posle podne?",
+        "cyr": "Могу ли да погледам стан сутра после подне?",
+        "de": "Kann ich die Wohnung morgen Nachmittag besichtigen?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e32-kvadrata",
+      "sr": "kvadrata",
+      "cyr": "квадрата",
+      "de": "Quadratmeter",
+      "aussprache": "kwadrata",
+      "bsp": {
+        "sr": "Stan ima pedeset kvadrata.",
+        "cyr": "Стан има педесет квадрата.",
+        "de": "Die Wohnung hat fünfzig Quadratmeter."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Umgangssprachlich: kvadrat = Quadratmeter."
+    },
+    {
+      "id": "e32-namesten",
+      "sr": "namešten",
+      "cyr": "намештен",
+      "de": "möbliert",
+      "aussprache": "nameschten",
+      "bsp": {
+        "sr": "Da li je stan namešten?",
+        "cyr": "Да ли је стан намештен?",
+        "de": "Ist die Wohnung möbliert?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-troskovi",
+      "sr": "režije",
+      "cyr": "режије",
+      "de": "Nebenkosten",
+      "aussprache": "rezhije",
+      "bsp": {
+        "sr": "Koliko iznose režije mesečno?",
+        "cyr": "Колико износе режије месечно?",
+        "de": "Wie hoch sind die Nebenkosten im Monat?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Auch: računi (Strom, Wasser, Heizung)."
+    },
+    {
+      "id": "e32-depozit",
+      "sr": "depozit",
+      "cyr": "депозит",
+      "de": "Kaution",
+      "aussprache": "deposit",
+      "bsp": {
+        "sr": "Depozit je jedna kirija.",
+        "cyr": "Депозит је једна кирија.",
+        "de": "Die Kaution beträgt eine Monatsmiete."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-stanodavac",
+      "sr": "stanodavac",
+      "cyr": "станодавац",
+      "de": "Vermieter",
+      "aussprache": "sstanodawaz",
+      "bsp": {
+        "sr": "Stanodavac živi u istoj zgradi.",
+        "cyr": "Станодавац живи у истој згради.",
+        "de": "Der Vermieter wohnt im selben Haus."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Umgangssprachlich: gazda."
+    },
+    {
+      "id": "e32-zgrada",
+      "sr": "zgrada",
+      "cyr": "зграда",
+      "de": "Gebäude|Wohnhaus",
+      "aussprache": "sgrada",
+      "bsp": {
+        "sr": "Zgrada je nova, ima lift.",
+        "cyr": "Зграда је нова, има лифт.",
+        "de": "Das Haus ist neu und hat einen Aufzug."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Building2"
+    },
+    {
+      "id": "e32-kraj",
+      "sr": "kraj",
+      "cyr": "крај",
+      "de": "Viertel|Gegend",
+      "aussprache": "kraj",
+      "bsp": {
+        "sr": "Kakav je kraj? Da li je mirno?",
+        "cyr": "Какав је крај? Да ли је мирно?",
+        "de": "Wie ist das Viertel? Ist es ruhig?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-kucni-ljubimci",
+      "sr": "kućni ljubimci",
+      "cyr": "кућни љубимци",
+      "de": "Haustiere",
+      "aussprache": "kutjni ljubimzi",
+      "bsp": {
+        "sr": "Da li su dozvoljeni kućni ljubimci?",
+        "cyr": "Да ли су дозвољени кућни љубимци?",
+        "de": "Sind Haustiere erlaubt?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Dog"
+    },
+    {
+      "id": "e32-useljenje",
+      "sr": "useljenje",
+      "cyr": "усељење",
+      "de": "Einzug",
+      "aussprache": "usseljenje",
+      "bsp": {
+        "sr": "Kada je moguće useljenje?",
+        "cyr": "Када је могуће усељење?",
+        "de": "Wann ist der Einzug möglich?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-otkazni-rok",
+      "sr": "otkazni rok",
+      "cyr": "отказни рок",
+      "de": "Kündigungsfrist",
+      "aussprache": "otkasni rok",
+      "bsp": {
+        "sr": "Koliki je otkazni rok?",
+        "cyr": "Колики је отказни рок?",
+        "de": "Wie lang ist die Kündigungsfrist?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e32-na-godinu",
+      "sr": "na godinu dana",
+      "cyr": "на годину дана",
+      "de": "für ein Jahr",
+      "aussprache": "na godinu dana",
+      "bsp": {
+        "sr": "Ugovor je na godinu dana.",
+        "cyr": "Уговор је на годину дана.",
+        "de": "Der Vertrag läuft ein Jahr."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e32-parking",
+      "sr": "parking",
+      "cyr": "паркинг",
+      "de": "Parkplatz",
+      "aussprache": "parking",
+      "bsp": {
+        "sr": "Da li ima parking ispred zgrade?",
+        "cyr": "Да ли има паркинг испред зграде?",
+        "de": "Gibt es einen Parkplatz vor dem Haus?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Car"
+    },
+    {
+      "id": "e32-svetao",
+      "sr": "svetao",
+      "cyr": "светао",
+      "de": "hell",
+      "aussprache": "sswetao",
+      "bsp": {
+        "sr": "Stan je svetao i prostran.",
+        "cyr": "Стан је светао и простран.",
+        "de": "Die Wohnung ist hell und geräumig."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-vlazno",
+      "sr": "vlažno",
+      "cyr": "влажно",
+      "de": "feucht",
+      "aussprache": "wlazhno",
+      "bsp": {
+        "sr": "U kupatilu je malo vlažno.",
+        "cyr": "У купатилу је мало влажно.",
+        "de": "Im Bad ist es etwas feucht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e32-razmislicu",
+      "sr": "razmisliću i javiću vam se",
+      "cyr": "размислићу и јавићу вам се",
+      "de": "ich überlege es mir und melde mich",
+      "aussprache": "rasmisslitju i jawitju wam sse",
+      "bsp": {
+        "sr": "Hvala, razmisliću i javiću vam se do petka.",
+        "cyr": "Хвала, размислићу и јавићу вам се до петка.",
+        "de": "Danke, ich überlege es mir und melde mich bis Freitag."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e32-potpisujemo",
+      "sr": "kada potpisujemo ugovor?",
+      "cyr": "када потписујемо уговор?",
+      "de": "wann unterschreiben wir den Vertrag?",
+      "aussprache": "kada potpissujemo ugowor",
+      "bsp": {
+        "sr": "Kada potpisujemo ugovor? – U ponedeljak.",
+        "cyr": "Када потписујемо уговор? – У понедељак.",
+        "de": "Wann unterschreiben wir den Vertrag? – Am Montag."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e32-uzimam",
+      "sr": "uzimam stan",
+      "cyr": "узимам стан",
+      "de": "ich nehme die Wohnung",
+      "aussprache": "usimam sstan",
+      "bsp": {
+        "sr": "Odlučio sam, uzimam stan.",
+        "cyr": "Одлучио сам, узимам стан.",
+        "de": "Ich habe mich entschieden, ich nehme die Wohnung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e32-l1",
+      "titel": "Anfrage",
+      "eintraege": [
+        "e32-oglas",
+        "e32-izdaje",
+        "e32-pogledam",
+        "e32-useljenje"
+      ]
+    },
+    {
+      "id": "e32-l2",
+      "titel": "Die Wohnung",
+      "eintraege": [
+        "e32-kvadrata",
+        "e32-namesten",
+        "e32-svetao",
+        "e32-vlazno"
+      ]
+    },
+    {
+      "id": "e32-l3",
+      "titel": "Kosten",
+      "eintraege": [
+        "e32-troskovi",
+        "e32-depozit",
+        "e32-na-godinu",
+        "e32-otkazni-rok"
+      ]
+    },
+    {
+      "id": "e32-l4",
+      "titel": "Haus und Viertel",
+      "eintraege": [
+        "e32-stanodavac",
+        "e32-zgrada",
+        "e32-kraj",
+        "e32-parking",
+        "e32-kucni-ljubimci"
+      ]
+    },
+    {
+      "id": "e32-l5",
+      "titel": "Entscheiden",
+      "eintraege": [
+        "e32-razmislicu",
+        "e32-uzimam",
+        "e32-potpisujemo"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e32-d1",
+      "titel": "Anruf beim Vermieter",
+      "zeilen": [
+        {
+          "wer": "ich",
+          "sr": "Dobar dan, zovem zbog oglasa. Da li se stan još izdaje?",
+          "de": "Guten Tag, ich rufe wegen der Anzeige an. Ist die Wohnung noch zu vermieten?",
+          "falsch": [
+            "Dobar dan, zovem zbog depozita juče.",
+            "Dobar dan, uzimam oglas."
+          ],
+          "cyr": "Добар дан, зовем због огласа. Да ли се стан још издаје?"
+        },
+        {
+          "wer": "a",
+          "sr": "Izdaje se. Hoćete li da ga pogledate?",
+          "de": "Ja. Möchten Sie sie besichtigen?",
+          "cyr": "Издаје се. Хоћете ли да га погледате?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Može sutra posle podne? I koliko iznose režije?",
+          "de": "Geht es morgen Nachmittag? Und wie hoch sind die Nebenkosten?",
+          "falsch": [
+            "Može, koliko kvadrata ima parking?",
+            "Razmisliću, ja sam stanodavac."
+          ],
+          "cyr": "Може сутра после подне? И колико износе режије?"
+        },
+        {
+          "wer": "a",
+          "sr": "Može u pet. Režije su oko sto evra.",
+          "de": "Um fünf geht es. Die Nebenkosten sind etwa hundert Euro.",
+          "cyr": "Може у пет. Режије су око сто евра."
+        }
+      ]
+    }
+  ]
+}

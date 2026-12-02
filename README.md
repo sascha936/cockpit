@@ -225,7 +225,10 @@ npm run build
 
 ## 13. Serbisch lernen
 
-Reiter **Lernen**: ein Lernpfad mit 12 Einheiten (Begrüßung, Zahlen, Familie, Essen, Einkaufen, Weg, Zeit, Smalltalk, Arbeit, Telefonieren, Meinungen, Vergangenheit/Zukunft). Der Schwerpunkt liegt auf Sprechen und Verstehen. Hintergrund und Vorbilder stehen in `LERN_NOTES.md`.
+Reiter **Lernen**: ein Lernpfad mit 36 Einheiten in drei Stufen. Der Schwerpunkt liegt auf Sprechen und Verstehen.
+- **A1 · Grundlagen** (12 Einheiten): Begrüßung, Zahlen, Familie, Essen, Einkaufen, Weg, Zeit, Smalltalk, Arbeit, Telefonieren, Meinungen, Vergangenheit/Zukunft.
+- **A2 · Alltag** (12): Wohnen, Gesundheit, Freizeit, Reisen, Kleidung, Feste und Bräuche, Tagesablauf, Beziehungen, Bank/Post/Ämter, Erzählen, Wünsche und Pläne, Stadt und Land.
+- **B1 · Gespräche** (12): Diskutieren, Beruf und Karriere, Nachrichten und Gesellschaft, Kultur und Medien, Probleme lösen, Erinnerungen, Gefühle ausdrücken, Wohnungssuche, Reiseberichte, Redewendungen, Höflich und direkt, Ziele und Zukunft. Hintergrund und Vorbilder stehen in `LERN_NOTES.md`.
 
 **So lernst du**
 1. Oben auf **Weiterlernen** tippen. Eine Lektion dauert 3–5 Minuten: neue Wörter kennenlernen, erkennen, bilden, sprechen.
