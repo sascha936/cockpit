@@ -87,9 +87,18 @@ await step('Aufgabe abhaken mit Snackbar', async () => {
   await page.getByText(/^Erledigt · 1/).waitFor();
   await noEmoji('Aufgaben');
 });
-await step('Aktien ohne Key', async () => {
+await step('Aktie ohne Key direkt hinzufügen', async () => {
   await page.getByRole('navigation').getByRole('button', { name: 'Aktien' }).click();
   await page.getByText('Keine Aktien in der Watchlist').waitFor();
+  await page.getByRole('button', { name: 'Aktie hinzufügen' }).click();
+  await page.getByText('Suche braucht einen API-Key').waitFor();
+  await page.getByLabel('Kürzel', { exact: true }).fill('msft');
+  await page.getByLabel('Name').fill('Microsoft');
+  await page.getByRole('button', { name: 'Hinzufügen', exact: true }).click();
+  await page.getByText('MSFT hinzugefügt').waitFor();
+  await page.getByText('Watchlist · 1').waitFor();
+  await page.getByRole('navigation').getByRole('button', { name: 'Aktien' }).click();
+  await page.getByText('API-Key fehlt').waitFor();
 });
 await step('Key und Watchlist', async () => {
   await page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' }).click();
@@ -105,7 +114,7 @@ await step('Key und Watchlist', async () => {
 });
 await step('Aktien mit Kursen und Detail-Sheet', async () => {
   await page.getByRole('navigation').getByRole('button', { name: 'Aktien' }).click();
-  await page.getByText('+1,28 %').waitFor();
+  await page.getByText('+1,28 %').first().waitFor();
   await page.screenshot({ path: `${OUT}/3-aktien.png` });
   await page.getByRole('button', { name: /Apple Inc öffnen/i }).click();
   await page.getByRole('dialog').waitFor();

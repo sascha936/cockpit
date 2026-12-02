@@ -16,6 +16,7 @@ import { TvMarketOverview, TvNewsTimeline } from '../components/TradingView';
 import { changeClass, Disclaimer, Empty, PageHeader, Section } from '../components/ui';
 import { useMarket } from '../lib/market';
 import { useAppState } from '../lib/store';
+import { openSettingsAt } from './Einstellungen';
 
 export function AktienPage({ go }: { go: (t: Tab) => void }) {
   const s = useAppState();
@@ -51,7 +52,13 @@ export function AktienPage({ go }: { go: (t: Tab) => void }) {
       {wl.length === 0 ? (
         <Section>
           <Empty title="Keine Aktien in der Watchlist" text="Aktien über Name, Kürzel oder ISIN suchen und hinzufügen.">
-            <button className="btn" onClick={() => go('einstellungen')}>
+            <button
+              className="btn"
+              onClick={() => {
+                openSettingsAt('watchlist');
+                go('einstellungen');
+              }}
+            >
               Aktie hinzufügen
             </button>
           </Empty>
@@ -59,7 +66,13 @@ export function AktienPage({ go }: { go: (t: Tab) => void }) {
       ) : noKey ? (
         <Section>
           <Empty title="API-Key fehlt" text="Für Kurse und Nachrichten wird ein kostenloser API-Key benötigt, z. B. von Finnhub.">
-            <button className="btn" onClick={() => go('einstellungen')}>
+            <button
+              className="btn"
+              onClick={() => {
+                openSettingsAt('daten');
+                go('einstellungen');
+              }}
+            >
               Key eintragen
             </button>
           </Empty>

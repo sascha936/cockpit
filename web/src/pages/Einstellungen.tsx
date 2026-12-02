@@ -132,34 +132,44 @@ function titleCase(s: string): string {
 
 // ---------- Watchlist ----------
 
-function WatchlistPage() {
+function WatchlistPage({ openData }: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const [q, setQ] = useState('');
   const [results, setResults] = useState<SearchResult[] | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [edit, setEdit] = useState<string | null>(null);
+  const [sym, setSym] = useState('');
+  const [symName, setSymName] = useState('');
   const wl = s.config.watchlist;
+  const hasKey = !!s.secrets.apiKey;
 
-  const add = (symbol: string, name: string) => {
-    const sym = symbol.trim().toUpperCase();
-    if (!sym) return;
-    if (wl.some((w) => w.symbol === sym)) return snack(`${sym} ist bereits in der Watchlist`);
-    updateConfig((c) => ({ ...c, watchlist: [...c.watchlist, { symbol: sym, name: name || sym, important: false }] }));
-    snack(`${sym} hinzugefügt`);
+  const add = (symbol: string, name: string): boolean => {
+    const t = symbol.trim().toUpperCase().replace(/\s+/g, '');
+    if (!t) return false;
+    if (!/^[A-Z0-9.:\-]{1,15}$/.test(t)) {
+      snack('Kürzel enthält ungültige Zeichen');
+      return false;
+    }
+    if (wl.some((w) => w.symbol === t)) {
+      snack(`${t} ist bereits in der Watchlist`);
+      return false;
+    }
+    updateConfig((c) => ({ ...c, watchlist: [...c.watchlist, { symbol: t, name: name.trim() || t, important: false }] }));
+    snack(`${t} hinzugefügt`);
+    return true;
   };
   const search = async () => {
     const p = currentProvider();
-    if (!q.trim()) return;
-    if (!p) {
-      setResults([]);
-      return;
-    }
+    if (!q.trim() || !p) return;
     setBusy(true);
+    setSearchError(null);
     try {
       setResults((await p.search(q.trim())).slice(0, 12));
     } catch (e) {
-      snack((e as Error).message);
+      setResults(null);
+      setSearchError((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -167,38 +177,83 @@ function WatchlistPage() {
 
   return (
     <>
-      <Section foot={!s.secrets.apiKey ? 'Suche benötigt einen API-Key. Kürzel lassen sich auch direkt hinzufügen.' : 'Suche nach Name, Kürzel oder ISIN.'}>
+      <Section title="Suchen" foot={hasKey ? 'Nach Name, Kürzel oder ISIN, z. B. „Apple“ oder „US0378331005“.' : undefined}>
+        {hasKey ? (
+          <>
+            <form
+              className="row"
+              onSubmit={(e) => {
+                e.preventDefault();
+                search();
+              }}
+            >
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, Kürzel oder ISIN" aria-label="Aktie suchen" enterKeyHint="search" style={{ flex: 1 }} />
+              <button className="btn" type="submit" disabled={busy || !q.trim()}>
+                {busy ? 'Sucht …' : 'Suchen'}
+              </button>
+            </form>
+            {searchError && (
+              <div className="row">
+                <div className="row-main row-sub urgent" style={{ marginTop: 0 }}>
+                  {searchError}
+                </div>
+                <button className="btn plain" onClick={search}>
+                  Erneut
+                </button>
+              </div>
+            )}
+            {results && results.length === 0 && (
+              <div className="row">
+                <div className="row-main row-sub" style={{ marginTop: 0 }}>
+                  Keine Treffer. Kürzel unten direkt eintragen.
+                </div>
+              </div>
+            )}
+            {results?.map((r) => (
+              <button key={r.symbol} className="row" onClick={() => add(r.symbol, titleCase(r.description))}>
+                <div className="row-main">
+                  <div className="row-title strong">{r.symbol}</div>
+                  <div className="row-sub ellipsis">{r.description}</div>
+                </div>
+                <Plus size={20} style={{ color: 'var(--accent)' }} aria-label="hinzufügen" />
+              </button>
+            ))}
+          </>
+        ) : (
+          <Empty title="Suche braucht einen API-Key" text="Mit einem kostenlosen Finnhub-Key lassen sich Aktien nach Name oder ISIN finden. Ohne Key das Kürzel unten direkt eintragen.">
+            <button className="btn" onClick={openData}>
+              Key eintragen
+            </button>
+          </Empty>
+        )}
+      </Section>
+
+      <Section title="Kürzel direkt hinzufügen" foot="Börsenkürzel wie AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), SAP (SAP).">
         <form
-          className="row"
           onSubmit={(e) => {
             e.preventDefault();
-            search();
+            if (add(sym, symName)) {
+              setSym('');
+              setSymName('');
+            }
           }}
         >
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suchen" aria-label="Aktie suchen" enterKeyHint="search" style={{ flex: 1 }} />
-          <button className="btn" type="submit" disabled={busy || !q.trim()}>
-            {busy ? 'Sucht …' : 'Suchen'}
-          </button>
+          <Field label="Kürzel">
+            <input value={sym} onChange={(e) => setSym(e.target.value.toUpperCase())} placeholder="AAPL" autoCapitalize="characters" autoCorrect="off" spellCheck={false} aria-label="Kürzel" />
+          </Field>
+          <Field label="Name (optional)">
+            <input value={symName} onChange={(e) => setSymName(e.target.value)} placeholder="Apple" aria-label="Name" />
+          </Field>
+          <div className="row">
+            <button className="btn primary" type="submit" disabled={!sym.trim()}>
+              Hinzufügen
+            </button>
+          </div>
         </form>
-        {results && results.length === 0 && q.trim() && (
-          <button className="row" onClick={() => add(q, q)}>
-            <Plus size={18} className="row-icon" aria-hidden />
-            <span className="row-main row-title">„{q.trim().toUpperCase()}“ als Kürzel hinzufügen</span>
-          </button>
-        )}
-        {results?.map((r) => (
-          <button key={r.symbol} className="row" onClick={() => add(r.symbol, titleCase(r.description))}>
-            <div className="row-main">
-              <div className="row-title strong">{r.symbol}</div>
-              <div className="row-sub ellipsis">{r.description}</div>
-            </div>
-            <Plus size={20} style={{ color: 'var(--accent)' }} aria-label="hinzufügen" />
-          </button>
-        ))}
       </Section>
 
       <Section title={`Watchlist · ${wl.length}`}>
-        {wl.length === 0 && <Empty title="Leer" text="Gefundene Aktien erscheinen hier." />}
+        {wl.length === 0 && <Empty title="Noch keine Aktien" text="Hinzugefügte Aktien erscheinen hier." />}
         {wl.map((w, i) => (
           <div key={w.symbol}>
             <button className="row" onClick={() => setEdit(edit === w.symbol ? null : w.symbol)} aria-expanded={edit === w.symbol}>
@@ -261,7 +316,7 @@ function WatchlistPage() {
 
 // ---------- Kalender ----------
 
-function KalenderPage() {
+function KalenderPage(_p: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const [icsUrl, setIcsUrl] = useState('');
@@ -395,7 +450,7 @@ function KalenderPage() {
 
 // ---------- Schlüsselwörter ----------
 
-function StichwoerterPage() {
+function StichwoerterPage(_p: { openData: () => void }) {
   const s = useAppState();
   const [v, setV] = useState('');
   const kws = s.config.keywords;
@@ -445,7 +500,7 @@ function StichwoerterPage() {
 
 // ---------- Regeln ----------
 
-function RegelnPage() {
+function RegelnPage(_p: { openData: () => void }) {
   const s = useAppState();
   const setRule = (id: string, patch: Partial<Rule>) => updateConfig((c) => ({ ...c, rules: c.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
   return (
@@ -512,7 +567,7 @@ function RegelnPage() {
 
 // ---------- Erinnerungen ----------
 
-function ErinnerungenPage() {
+function ErinnerungenPage(_p: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const offs = s.config.reminders.offsetsMinutes;
@@ -561,7 +616,7 @@ function ErinnerungenPage() {
 
 // ---------- Datenquellen ----------
 
-function DatenPage() {
+function DatenPage(_p: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const st = s.config.stocks;
@@ -643,7 +698,7 @@ function DatenPage() {
 
 // ---------- Scriptable ----------
 
-function ScriptablePage() {
+function ScriptablePage(_p: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const [withTasks, setWithTasks] = useState(false);
@@ -695,7 +750,7 @@ function ScriptablePage() {
 
 // ---------- Sicherung ----------
 
-function SicherungPage() {
+function SicherungPage(_p: { openData: () => void }) {
   const s = useAppState();
   const snack = useSnackbar();
   const [paste, setPaste] = useState('');
@@ -780,7 +835,7 @@ function SicherungPage() {
   );
 }
 
-function InfoPage() {
+function InfoPage(_p: { openData: () => void }) {
   return (
     <Section foot="Version 2.0">
       {[
@@ -817,7 +872,16 @@ const TITLES: Record<Sub, string> = {
 
 export function EinstellungenPage() {
   const s = useAppState();
-  const [sub, setSub] = useState<Sub | null>(null);
+  const [sub, setSub] = useState<Sub | null>(() => {
+    // Sprung aus einer anderen Seite (z. B. „Aktie hinzufügen“)
+    try {
+      const v = sessionStorage.getItem('cockpit.settings.sub') as Sub | null;
+      sessionStorage.removeItem('cockpit.settings.sub');
+      return v && v in TITLES ? v : null;
+    } catch {
+      return null;
+    }
+  });
   const go = (x: Sub | null) => {
     setSub(x);
     window.scrollTo(0, 0);
@@ -827,7 +891,7 @@ export function EinstellungenPage() {
     const Page = { watchlist: WatchlistPage, kalender: KalenderPage, stichwoerter: StichwoerterPage, regeln: RegelnPage, erinnerungen: ErinnerungenPage, daten: DatenPage, scriptable: ScriptablePage, sicherung: SicherungPage, info: InfoPage }[sub];
     return (
       <SubPage title={TITLES[sub]} back={() => go(null)}>
-        <Page />
+        <Page openData={() => go('daten')} />
       </SubPage>
     );
   }
@@ -868,4 +932,13 @@ export function EinstellungenPage() {
       </p>
     </>
   );
+}
+
+/** Einstellungen direkt auf einer Unterseite öffnen. */
+export function openSettingsAt(sub: Sub) {
+  try {
+    sessionStorage.setItem('cockpit.settings.sub', sub);
+  } catch {
+    /* ohne Speicher öffnet die Übersicht */
+  }
 }
