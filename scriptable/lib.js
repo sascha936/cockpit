@@ -2,7 +2,7 @@
 // These must be at the top of the file. Do not edit.
 // icon-color: gray; icon-glyph: cogs;
 // ---------------------------------------------------------------
-// iPhone-Cockpit – gemeinsame Bibliothek (lib.js) v1.0.0
+// Cockpit – gemeinsame Bibliothek (lib.js) v1.0.0
 // AUTOMATISCH ERZEUGT aus shared/src und scriptable/src/lib.entry.js.
 // Nicht von Hand bearbeiten, sondern "npm run build:scriptable" ausführen.
 // Wird von den anderen Skripten mit importModule('lib') geladen.
@@ -31,20 +31,22 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
 // scriptable/src/lib.entry.js
 var lib_entry_exports = {};
 __export(lib_entry_exports, {
+  CHART_RANGES: () => CHART_RANGES,
   CONFIG_VERSION: () => CONFIG_VERSION,
   DEFAULT_KEYWORDS: () => DEFAULT_KEYWORDS,
-  DEMO_COMPANIES: () => DEMO_COMPANIES,
-  DEMO_ISIN: () => DEMO_ISIN,
   DIR_NAME: () => DIR_NAME,
   DISCLAIMER: () => DISCLAIMER,
   FIELD_LABEL: () => FIELD_LABEL,
   KEYCHAIN_KEY: () => KEYCHAIN_KEY,
   NOTIFY_THREAD: () => NOTIFY_THREAD,
   ProviderError: () => ProviderError,
+  SFSymbolImage: () => SFSymbolImage,
   URGENCY_LABEL: () => URGENCY_LABEL,
   VERSION: () => VERSION,
   addDisclaimer: () => addDisclaimer,
+  addSymbol: () => addSymbol,
   buildActionItems: () => buildActionItems,
+  candleTtl: () => candleTtl,
   checkThresholds: () => checkThresholds,
   computePortfolio: () => computePortfolio,
   configExists: () => configExists,
@@ -52,16 +54,16 @@ __export(lib_entry_exports, {
   containsTerm: () => containsTerm,
   createAlphaVantageProvider: () => createAlphaVantageProvider,
   createFinnhubProvider: () => createFinnhubProvider,
-  createMockProvider: () => createMockProvider,
   createProvider: () => createProvider,
+  createTwelveDataProvider: () => createTwelveDataProvider,
   dayDiff: () => dayDiff,
   deadlineText: () => deadlineText,
   defaultConfig: () => defaultConfig,
-  demoEvents: () => demoEvents,
   detectDecimalStyle: () => detectDecimalStyle,
   detectDelimiter: () => detectDelimiter,
   dirPath: () => dirPath,
   emptyCache: () => emptyCache,
+  emptyDetailCache: () => emptyDetailCache,
   eventKey: () => eventKey,
   eventText: () => eventText,
   extractDeadline: () => extractDeadline,
@@ -92,12 +94,13 @@ __export(lib_entry_exports, {
   guessTvSymbol: () => guessTvSymbol,
   http: () => http,
   importConfigText: () => importConfigText,
-  isDemo: () => isDemo,
   isValidIsin: () => isValidIsin,
+  loadCandles: () => loadCandles,
   loadConfig: () => loadConfig,
   loadMarket: () => loadMarket,
   loadMarketCached: () => loadMarketCached,
   loadState: () => loadState,
+  loadStats: () => loadStats,
   makeEventExport: () => makeEventExport,
   makeProvider: () => makeProvider,
   mergeEvents: () => mergeEvents,
@@ -114,12 +117,14 @@ __export(lib_entry_exports, {
   parseNumber: () => parseNumber,
   parseRows: () => parseRows,
   planReminders: () => planReminders,
+  rangeStart: () => rangeStart,
   readJson: () => readJson,
   reminderTimes: () => reminderTimes,
   ruleDeadline: () => ruleDeadline,
   ruleMatches: () => ruleMatches,
   saveConfig: () => saveConfig,
   saveState: () => saveState,
+  seriesChange: () => seriesChange,
   setApiKey: () => setApiKey,
   showAlert: () => showAlert,
   slugId: () => slugId,
@@ -132,6 +137,7 @@ __export(lib_entry_exports, {
   topNews: () => topNews,
   trendArrow: () => trendArrow,
   trendOf: () => trendOf,
+  trimCandles: () => trimCandles,
   truncate: () => truncate,
   upcomingEvents: () => upcomingEvents,
   urgencyOf: () => urgencyOf,
@@ -143,7 +149,7 @@ __export(lib_entry_exports, {
 module.exports = __toCommonJS(lib_entry_exports);
 
 // shared/src/config.ts
-var CONFIG_VERSION = 1;
+var CONFIG_VERSION = 2;
 var DEFAULT_KEYWORDS = [
   "Anmeldung",
   "anmelden",
@@ -159,26 +165,10 @@ function defaultConfig() {
     general: { theme: "auto", refreshMinutes: 30, daysAhead: 14, keywordLeadHours: 24 },
     calendars: { include: [] },
     keywords: [...DEFAULT_KEYWORDS],
-    rules: [
-      {
-        id: "fussball",
-        name: "Fußball-Anmeldung",
-        contains: ["Fußball", "Fussball"],
-        matchIn: "titel",
-        action: "Beim Fußball anmelden",
-        daysBefore: 2,
-        hoursBefore: 0,
-        enabled: true
-      }
-    ],
+    rules: [],
     reminders: { offsetsMinutes: [2880, 1440, 180], dailyTime: "08:00" },
-    stocks: { provider: "mock", newsPerStock: 3, newsDays: 3, defaultThresholdPercent: 3 },
-    watchlist: [
-      { symbol: "AAPL", name: "Apple", tvSymbol: "NASDAQ:AAPL", important: true, thresholdPercent: 2, currency: "USD" },
-      { symbol: "MSFT", name: "Microsoft", tvSymbol: "NASDAQ:MSFT", important: false, currency: "USD" },
-      { symbol: "NVDA", name: "NVIDIA", tvSymbol: "NASDAQ:NVDA", important: true, thresholdPercent: 4, currency: "USD" },
-      { symbol: "SAP", name: "SAP (US-Listing)", tvSymbol: "XETR:SAP", important: false, currency: "USD" }
-    ]
+    stocks: { provider: "finnhub", chartProvider: "twelvedata", newsPerStock: 3, newsDays: 3, defaultThresholdPercent: 3 },
+    watchlist: []
   };
 }
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -268,6 +258,14 @@ function migrateConfig(raw, w) {
     delete out.theme;
     out.version = 1;
     w.push("Konfiguration von Version 0 auf 1 aktualisiert");
+  }
+  if (v <= 1 && out.version <= 1) {
+    const st = isObj(out.stocks) ? { ...out.stocks } : {};
+    if (st.provider === "mock" || st.provider === void 0) st.provider = "finnhub";
+    if (st.chartProvider === void 0) st.chartProvider = "twelvedata";
+    out.stocks = st;
+    out.version = 2;
+    if (v === 1) w.push("Konfiguration von Version 1 auf 2 aktualisiert");
   } else if (v > CONFIG_VERSION) {
     w.push(`Konfiguration hat neuere Version ${v}; unbekannte Felder werden ignoriert`);
   }
@@ -291,7 +289,9 @@ function validateConfig(input) {
     offsets = [...new Set(offsets)].sort((a, b) => b - a);
   }
   const dailyTime = typeof rem.dailyTime === "string" && TIME_RE.test(rem.dailyTime) ? rem.dailyTime : d.reminders.dailyTime;
-  const provider = st.provider === "finnhub" || st.provider === "alphavantage" || st.provider === "mock" ? st.provider : d.stocks.provider;
+  const isProv = (x) => x === "finnhub" || x === "twelvedata" || x === "alphavantage";
+  const provider = isProv(st.provider) ? st.provider : d.stocks.provider;
+  const chartProvider = isProv(st.chartProvider) ? st.chartProvider : d.stocks.chartProvider;
   const rules = Array.isArray(raw.rules) ? raw.rules.map((r, i) => normalizeRule(r, i, w)).filter((r) => r !== null) : d.rules;
   const seen = /* @__PURE__ */ new Set();
   for (const r of rules) {
@@ -319,6 +319,7 @@ function validateConfig(input) {
     reminders: { offsetsMinutes: offsets, dailyTime },
     stocks: {
       provider,
+      chartProvider,
       newsPerStock: num(st.newsPerStock, d.stocks.newsPerStock, 1, 5, "stocks.newsPerStock", w),
       newsDays: num(st.newsDays, d.stocks.newsDays, 1, 30, "stocks.newsDays", w),
       defaultThresholdPercent: num(st.defaultThresholdPercent, d.stocks.defaultThresholdPercent, 0.1, 100, "stocks.defaultThresholdPercent", w)
@@ -337,7 +338,7 @@ function validateConfig(input) {
 function parseConfigText(text) {
   let obj;
   try {
-    obj = JSON.parse(text.trim().replace(/^﻿/, ""));
+    obj = JSON.parse(text.trim().replace(/^\uFEFF/, ""));
   } catch {
     throw new Error("Der Text ist kein gültiges JSON. Bitte den Export aus der Web-App vollständig kopieren.");
   }
@@ -380,7 +381,7 @@ function toIso(v) {
 function parseEventJson(text, source = "scriptable") {
   let obj;
   try {
-    obj = JSON.parse(text.trim().replace(/^﻿/, ""));
+    obj = JSON.parse(text.trim().replace(/^\uFEFF/, ""));
   } catch {
     throw new Error("Kein gültiges JSON. Bitte den kompletten Export aus Scriptable einfügen.");
   }
@@ -435,46 +436,10 @@ function mergeEvents(...lists) {
     }
   return sortEvents([...map.values()]);
 }
-function demoEvents(now = /* @__PURE__ */ new Date()) {
-  const at = (days, h, m = 0) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + days);
-    d.setHours(h, m, 0, 0);
-    return d.toISOString();
-  };
-  const day = (days) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + days);
-    d.setHours(0, 0, 0, 0);
-    return d.toISOString();
-  };
-  const ev = (id, title, start, end, extra = {}) => ({
-    id: `demo-${id}`,
-    title,
-    start,
-    end,
-    allDay: false,
-    source: "demo",
-    calendar: "Demo",
-    ...extra
-  });
-  return [
-    ev("1", "Zahnarzt", at(0, 16, 30), at(0, 17, 15), { location: "Praxis am Markt" }),
-    ev("2", "Fußball Training", at(1, 19), at(1, 20, 30), { location: "Sportplatz" }),
-    ev("3", "Elternabend – Rückmeldung bis spätestens " + shortDate(new Date(Date.parse(at(2, 12)))), at(4, 19), at(4, 21)),
-    ev("4", "Fußball Spiel gegen FC Beispiel", at(5, 15), at(5, 17), { location: "Auswärts" }),
-    ev("5", "Geburtstag Oma", day(6), day(7), { allDay: true }),
-    ev("6", "Team-Meeting", at(3, 10), at(3, 11), { notes: "Bitte RSVP im Teamkanal" }),
-    ev("7", "Konzert", at(9, 20), at(9, 23), { notes: "Frist für Ticketabholung 12:00" })
-  ];
-}
-function shortDate(d) {
-  return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
-}
 
 // shared/src/tasks.ts
 function normalizeText(s) {
-  return s.toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
+  return s.toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
 function escapeRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -582,8 +547,8 @@ function buildActionItems(events, config, opts) {
       items.push({
         id,
         kind: "schluesselwort",
-        title: `Handeln: ${e.title}`,
-        reason: `Schlüsselwort: ${kws.join(", ")}`,
+        title: e.title,
+        reason: `Rückmeldung nötig · ${kws.join(", ")}`,
         deadline: dl.toISOString(),
         eventKey: key,
         eventTitle: e.title,
@@ -651,8 +616,8 @@ function planReminders(items, offsetsMinutes, now, fmtDeadline) {
         id: `${it.id}#${r.offset}`,
         itemId: it.id,
         at: r.at,
-        title: `⚠️ ${it.title}`,
-        body: `Frist: ${fmtDeadline(dl)}` + (it.eventTitle && it.kind !== "schluesselwort" ? ` · ${it.eventTitle}` : "") + ` (${it.reason})`
+        title: it.title,
+        body: `Frist ${fmtDeadline(dl)}` + (it.eventTitle && it.kind !== "schluesselwort" ? ` · ${it.eventTitle}` : "") + ` · ${it.reason}`
       });
     }
   }
@@ -761,682 +726,6 @@ function formatShortWhen(start, allDay, now) {
   const day = diff === 0 ? "" : diff === 1 ? "Morgen" : WEEKDAYS[start.getDay()];
   if (allDay) return diff === 0 ? "Heute" : day;
   return `${day ? day + " " : ""}${formatTime(start)}`;
-}
-
-// shared/src/stocks.ts
-var ProviderError = class extends Error {
-  constructor(kind, message) {
-    super(message);
-    __publicField(this, "kind");
-    this.kind = kind;
-    this.name = "ProviderError";
-  }
-};
-function friendlyError(e) {
-  const kind = e instanceof ProviderError ? e.kind : e?.kind;
-  switch (kind) {
-    case "ratelimit":
-      return "Abruf-Limit der Kurs-API erreicht. Es werden die zuletzt gespeicherten Werte gezeigt – in ein paar Minuten klappt es wieder.";
-    case "auth":
-      return "Der API-Key wurde nicht akzeptiert (oder dieses Kürzel ist im kostenlosen Tarif nicht enthalten). Bitte Key in den Einstellungen prüfen.";
-    case "network":
-      return "Keine Verbindung. Es werden die zuletzt gespeicherten Werte gezeigt.";
-    case "nodata":
-      return "Für dieses Kürzel gibt es keine Daten. Bitte Kürzel prüfen.";
-    default:
-      return "Daten konnten nicht geladen werden. Es werden gespeicherte Werte gezeigt.";
-  }
-}
-function ymd(d) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-async function safeGet(http2, url) {
-  try {
-    return await http2(url);
-  } catch {
-    throw new ProviderError("network", "Netzwerkfehler");
-  }
-}
-function createFinnhubProvider(apiKey, http2) {
-  const base = "https://finnhub.io/api/v1";
-  const tok = `token=${encodeURIComponent(apiKey)}`;
-  const get = async (path) => {
-    const r = await safeGet(http2, `${base}${path}${path.includes("?") ? "&" : "?"}${tok}`);
-    if (r.status === 429) throw new ProviderError("ratelimit", "Rate-Limit");
-    if (r.status === 401 || r.status === 403) throw new ProviderError("auth", "Kein Zugriff");
-    if (r.status >= 400) throw new ProviderError("unknown", `HTTP ${r.status}`);
-    const j = r.json;
-    if (j && typeof j === "object" && !Array.isArray(j) && typeof j.error === "string") {
-      const msg = j.error.toLowerCase();
-      throw new ProviderError(msg.includes("limit") ? "ratelimit" : msg.includes("access") || msg.includes("key") ? "auth" : "unknown", j.error);
-    }
-    return r.json;
-  };
-  return {
-    name: "finnhub",
-    label: "Finnhub",
-    async quote(symbol) {
-      const j = await get(`/quote?symbol=${encodeURIComponent(symbol)}`);
-      if (!j || typeof j.c !== "number" || j.c === 0 && j.pc === 0) throw new ProviderError("nodata", symbol);
-      return {
-        symbol,
-        price: j.c,
-        change: typeof j.d === "number" ? j.d : j.c - j.pc,
-        changePercent: typeof j.dp === "number" ? j.dp : j.pc ? (j.c - j.pc) / j.pc * 100 : 0,
-        prevClose: j.pc,
-        high: j.h,
-        low: j.l,
-        time: j.t ? j.t * 1e3 : Date.now()
-      };
-    },
-    async news(symbol, from, to) {
-      const j = await get(`/company-news?symbol=${encodeURIComponent(symbol)}&from=${ymd(from)}&to=${ymd(to)}`);
-      if (!Array.isArray(j)) return [];
-      return j.filter((n) => n && n.headline && n.url).map((n) => ({
-        id: String(n.id ?? n.url),
-        symbol,
-        headline: String(n.headline),
-        source: String(n.source ?? ""),
-        url: String(n.url),
-        datetime: Number(n.datetime) * 1e3,
-        summary: n.summary ? String(n.summary) : void 0
-      })).sort((a, b) => b.datetime - a.datetime);
-    },
-    async search(query) {
-      const j = await get(`/search?q=${encodeURIComponent(query)}`);
-      return (j?.result ?? []).map((r) => ({ symbol: r.symbol, description: r.description, type: r.type }));
-    }
-  };
-}
-function createAlphaVantageProvider(apiKey, http2) {
-  const base = "https://www.alphavantage.co/query";
-  const get = async (params) => {
-    const r = await safeGet(http2, `${base}?${params}&apikey=${encodeURIComponent(apiKey)}`);
-    if (r.status === 429) throw new ProviderError("ratelimit", "Rate-Limit");
-    if (r.status >= 400) throw new ProviderError("unknown", `HTTP ${r.status}`);
-    const j = r.json;
-    if (j && (typeof j.Note === "string" || typeof j.Information === "string")) {
-      const info = String(j.Note ?? j.Information);
-      throw new ProviderError(/api key|apikey/i.test(info) && !/rate|limit|per day/i.test(info) ? "auth" : "ratelimit", info);
-    }
-    if (j && typeof j["Error Message"] === "string") throw new ProviderError("nodata", String(j["Error Message"]));
-    return j;
-  };
-  const parseAvTime = (s) => {
-    const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/.exec(s);
-    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now();
-  };
-  return {
-    name: "alphavantage",
-    label: "Alpha Vantage",
-    async quote(symbol) {
-      const j = await get(`function=GLOBAL_QUOTE&symbol=${encodeURIComponent(symbol)}`);
-      const q = j["Global Quote"] ?? {};
-      const price = parseFloat(q["05. price"]);
-      if (!Number.isFinite(price)) throw new ProviderError("nodata", symbol);
-      const prev = parseFloat(q["08. previous close"]);
-      return {
-        symbol,
-        price,
-        change: parseFloat(q["09. change"]),
-        changePercent: parseFloat(String(q["10. change percent"] ?? "0").replace("%", "")),
-        prevClose: prev,
-        high: parseFloat(q["03. high"]),
-        low: parseFloat(q["04. low"]),
-        time: q["07. latest trading day"] ? Date.parse(q["07. latest trading day"]) : Date.now()
-      };
-    },
-    async news(symbol, from) {
-      const t = `${ymd(from).replace(/-/g, "")}T0000`;
-      const j = await get(`function=NEWS_SENTIMENT&tickers=${encodeURIComponent(symbol)}&time_from=${t}&sort=LATEST&limit=20`);
-      const feed = j.feed ?? [];
-      return feed.map((n) => ({
-        id: n.url,
-        symbol,
-        headline: n.title,
-        source: n.source,
-        url: n.url,
-        datetime: parseAvTime(n.time_published),
-        summary: n.summary
-      }));
-    },
-    async search(query) {
-      const j = await get(`function=SYMBOL_SEARCH&keywords=${encodeURIComponent(query)}`);
-      const best = j.bestMatches ?? [];
-      return best.map((b) => ({ symbol: b["1. symbol"], description: b["2. name"], type: b["3. type"] }));
-    }
-  };
-}
-function hash(s) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-function rnd(seed) {
-  return hash(seed) % 1e5 / 1e5;
-}
-var DEMO_COMPANIES = [
-  { symbol: "AAPL", description: "APPLE INC", type: "Common Stock" },
-  { symbol: "MSFT", description: "MICROSOFT CORP", type: "Common Stock" },
-  { symbol: "NVDA", description: "NVIDIA CORP", type: "Common Stock" },
-  { symbol: "AMZN", description: "AMAZON.COM INC", type: "Common Stock" },
-  { symbol: "GOOGL", description: "ALPHABET INC-CL A", type: "Common Stock" },
-  { symbol: "TSLA", description: "TESLA INC", type: "Common Stock" },
-  { symbol: "META", description: "META PLATFORMS INC-CLASS A", type: "Common Stock" },
-  { symbol: "SAP", description: "SAP SE-SPONSORED ADR", type: "ADR" },
-  { symbol: "ASML", description: "ASML HOLDING NV-NY REG SHS", type: "ADR" },
-  { symbol: "NVO", description: "NOVO-NORDISK A/S-SPONS ADR", type: "ADR" }
-];
-var DEMO_ISIN = {
-  US0378331005: "AAPL",
-  US5949181045: "MSFT",
-  US67066G1040: "NVDA",
-  US0231351067: "AMZN",
-  US02079K3059: "GOOGL",
-  US88160R1014: "TSLA",
-  US30303M1027: "META",
-  DE0007164600: "SAP",
-  NL0010273215: "ASML",
-  DK0062498333: "NVO"
-};
-var DEMO_HEADLINES = [
-  "{n}: Analysten heben Kursziel nach starken Quartalszahlen an",
-  "{n} kündigt neues Produkt an – Markt reagiert gespalten",
-  "Was die Zinswende für {n} bedeutet",
-  "{n}-Aktie: Großinvestor stockt Position auf",
-  "{n} im Fokus: Neue Regulierungsdebatte in der EU",
-  "Insider-Verkäufe bei {n} sorgen für Gesprächsstoff",
-  "{n} erhöht Dividende überraschend deutlich"
-];
-var DEMO_SOURCES = ["Demo-Finanzen", "Beispiel-Börse", "Muster-News", "Test-Wirtschaft"];
-function createMockProvider(opts = {}) {
-  const now = () => opts.now ? opts.now() : /* @__PURE__ */ new Date();
-  return {
-    name: "mock",
-    label: "Demo-Daten",
-    async quote(symbol) {
-      const s = symbol.toUpperCase();
-      const base = 20 + rnd(s) * 480;
-      const n = now();
-      const day = `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`;
-      const slot = Math.floor(n.getTime() / 3e5);
-      const dayMove = (rnd(`${s}|${day}`) - 0.5) * 8;
-      const wiggle = (rnd(`${s}|${slot}`) - 0.5) * 0.6;
-      const pct = Math.round((dayMove + wiggle) * 100) / 100;
-      const prev = Math.round(base * 100) / 100;
-      const price = Math.round(prev * (1 + pct / 100) * 100) / 100;
-      return {
-        symbol: s,
-        price,
-        change: Math.round((price - prev) * 100) / 100,
-        changePercent: pct,
-        prevClose: prev,
-        high: Math.round(Math.max(price, prev) * 1.01 * 100) / 100,
-        low: Math.round(Math.min(price, prev) * 0.99 * 100) / 100,
-        currency: "USD",
-        time: n.getTime()
-      };
-    },
-    async news(symbol) {
-      const s = symbol.toUpperCase();
-      const name = DEMO_COMPANIES.find((c) => c.symbol === s)?.description.split(/[ -]/)[0] ?? s;
-      const pretty = name.charAt(0) + name.slice(1).toLowerCase();
-      const n = now().getTime();
-      return [0, 1, 2, 3, 4].map((i) => {
-        const h = DEMO_HEADLINES[(hash(s) + i) % DEMO_HEADLINES.length].replace("{n}", pretty);
-        return {
-          id: `demo-${s}-${i}`,
-          symbol: s,
-          headline: `[Demo] ${h}`,
-          source: DEMO_SOURCES[(hash(s) + i) % DEMO_SOURCES.length],
-          url: "https://example.com/",
-          datetime: n - (i * 5 + 1 + hash(s) % 3) * 36e5,
-          summary: "Beispielmeldung im Demo-Modus. Mit einem API-Key erscheinen echte Schlagzeilen."
-        };
-      });
-    },
-    async search(query) {
-      const q = query.trim().toUpperCase();
-      if (!q) return [];
-      if (DEMO_ISIN[q]) return DEMO_COMPANIES.filter((c) => c.symbol === DEMO_ISIN[q]);
-      return DEMO_COMPANIES.filter((c) => c.symbol.includes(q) || c.description.includes(q));
-    }
-  };
-}
-function createProvider(name, apiKey, http2) {
-  if (name === "finnhub" && apiKey) return createFinnhubProvider(apiKey, http2);
-  if (name === "alphavantage" && apiKey) return createAlphaVantageProvider(apiKey, http2);
-  return createMockProvider();
-}
-function thresholdFor(item, config) {
-  return item.thresholdPercent ?? config.stocks.defaultThresholdPercent;
-}
-function checkThresholds(watchlist, quotes, config, allItems = false) {
-  const out = [];
-  for (const w of watchlist) {
-    if (!allItems && !w.important) continue;
-    const q = quotes[w.symbol];
-    if (!q || !Number.isFinite(q.changePercent)) continue;
-    const th = thresholdFor(w, config);
-    if (Math.abs(q.changePercent) >= th)
-      out.push({ symbol: w.symbol, name: w.name, changePercent: q.changePercent, threshold: th, direction: q.changePercent > 0 ? "hoch" : "runter" });
-  }
-  return out.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent));
-}
-function topNews(items, n) {
-  const seen = /* @__PURE__ */ new Set();
-  const out = [];
-  for (const it of [...items].sort((a, b) => b.datetime - a.datetime)) {
-    const k = it.headline.trim().toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(it);
-    if (out.length >= n) break;
-  }
-  return out;
-}
-function guessTvSymbol(item) {
-  if (item.tvSymbol) return item.tvSymbol;
-  const s = item.symbol.toUpperCase();
-  if (s.includes(":")) return s;
-  const m = /^([A-Z0-9.-]+?)\.([A-Z]{1,3})$/.exec(s);
-  if (m) {
-    const ex = { DE: "XETR", F: "FWB", L: "LSE", PA: "EURONEXT", AS: "EURONEXT", SW: "SIX", MI: "MIL", TO: "TSX", VI: "VIE" };
-    if (ex[m[2]]) return `${ex[m[2]]}:${m[1]}`;
-  }
-  return s;
-}
-function guessCurrency(item) {
-  if (item.currency) return item.currency;
-  const s = item.symbol.toUpperCase();
-  if (/\.(DE|F|PA|AS|MI|VI|MC|BR)$/.test(s)) return "EUR";
-  if (/\.L$/.test(s)) return "GBP";
-  if (/\.SW$/.test(s)) return "CHF";
-  return "USD";
-}
-function isValidIsin(isin) {
-  const s = isin.trim().toUpperCase();
-  if (!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(s)) return false;
-  const digits = s.split("").map((c) => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join("");
-  let sum = 0;
-  let dbl = true;
-  for (let i = digits.length - 2; i >= 0; i--) {
-    let d = +digits[i];
-    if (dbl) {
-      d *= 2;
-      if (d > 9) d -= 9;
-    }
-    sum += d;
-    dbl = !dbl;
-  }
-  return (10 - sum % 10) % 10 === +s[11];
-}
-
-// shared/src/market.ts
-function emptyCache() {
-  return { quotes: {}, news: {} };
-}
-async function loadMarket(provider, config, cacheIn, opts = {}) {
-  const now = (opts.now ?? /* @__PURE__ */ new Date()).getTime();
-  let cache = cacheIn && cacheIn.quotes ? cacheIn : emptyCache();
-  if (cache.provider && cache.provider !== provider.name) cache = emptyCache();
-  cache = { provider: provider.name, quotes: { ...cache.quotes }, news: { ...cache.news ?? {} } };
-  const maxAge = config.general.refreshMinutes * 6e4;
-  const items = opts.onlySymbols ? config.watchlist.filter((w) => opts.onlySymbols.includes(w.symbol)) : config.watchlist;
-  const quotes = {};
-  const news = {};
-  const stale = /* @__PURE__ */ new Set();
-  const messages = /* @__PURE__ */ new Set();
-  let blocked = false;
-  const fail = (e) => {
-    messages.add(friendlyError(e));
-    const kind = e instanceof ProviderError ? e.kind : "unknown";
-    if (kind === "ratelimit" || kind === "network" || kind === "auth") blocked = true;
-  };
-  for (const w of items) {
-    const c = cache.quotes[w.symbol];
-    if (c && !opts.force && now - c.fetchedAt < maxAge) {
-      quotes[w.symbol] = c.quote;
-      continue;
-    }
-    if (!blocked) {
-      try {
-        const q = await provider.quote(w.symbol);
-        if (!q.currency && w.currency) q.currency = w.currency;
-        quotes[w.symbol] = q;
-        cache.quotes[w.symbol] = { quote: q, fetchedAt: now };
-        continue;
-      } catch (e) {
-        if (e instanceof ProviderError && e.kind === "nodata") messages.add(`${w.symbol}: ${friendlyError(e)}`);
-        else fail(e);
-      }
-    }
-    if (c) {
-      quotes[w.symbol] = c.quote;
-      stale.add(w.symbol);
-    }
-  }
-  if (opts.withNews) {
-    const from = new Date(now - config.stocks.newsDays * 864e5);
-    const to = new Date(now);
-    for (const w of items.filter((x) => x.important)) {
-      const c = cache.news[w.symbol];
-      if (c && !opts.force && now - c.fetchedAt < maxAge * 2) {
-        news[w.symbol] = topNews(c.items, config.stocks.newsPerStock);
-        continue;
-      }
-      if (!blocked) {
-        try {
-          const list = topNews(await provider.news(w.symbol, from, to), 10);
-          cache.news[w.symbol] = { items: list, fetchedAt: now };
-          news[w.symbol] = topNews(list, config.stocks.newsPerStock);
-          continue;
-        } catch (e) {
-          if (!(e instanceof ProviderError && e.kind === "nodata")) fail(e);
-        }
-      }
-      if (c) {
-        news[w.symbol] = topNews(c.items, config.stocks.newsPerStock);
-        stale.add(w.symbol);
-      }
-    }
-  }
-  const keep = new Set(config.watchlist.map((w) => w.symbol));
-  for (const k of Object.keys(cache.quotes)) if (!keep.has(k)) delete cache.quotes[k];
-  for (const k of Object.keys(cache.news)) if (!keep.has(k)) delete cache.news[k];
-  const times = Object.keys(quotes).map((s) => cache.quotes[s]?.fetchedAt).filter((x) => !!x);
-  return {
-    quotes,
-    news,
-    stale: [...stale],
-    messages: [...messages],
-    cache,
-    fetchedAt: times.length ? Math.min(...times) : null
-  };
-}
-
-// shared/src/csv.ts
-function detectDelimiter(text) {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim()).slice(0, 10);
-  const cands = [";", "	", ",", "|"];
-  let best = ",";
-  let bestScore = -1;
-  for (const d of cands) {
-    const counts = lines.map((l) => splitLine(l, d).length - 1);
-    if (!counts.length || counts[0] === 0) continue;
-    const consistent = counts.filter((c) => c === counts[0]).length;
-    const score = consistent * 100 + counts[0];
-    if (score > bestScore) {
-      bestScore = score;
-      best = d;
-    }
-  }
-  return best;
-}
-function splitLine(line, d) {
-  return parseRows(line, d)[0] ?? [];
-}
-function parseRows(text, d) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let inQ = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inQ) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else inQ = false;
-      } else field += ch;
-    } else if (ch === '"' && field.trim() === "") {
-      inQ = true;
-      field = "";
-    } else if (ch === d) {
-      row.push(field);
-      field = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else field += ch;
-  }
-  if (field !== "" || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some((c) => c !== ""));
-}
-function parseCsv(text, delimiter) {
-  const clean = text.replace(/^﻿/, "");
-  const d = delimiter ?? detectDelimiter(clean);
-  let rows = parseRows(clean, d);
-  if (rows.length && /^sep=/i.test(rows[0][0] ?? "")) rows = rows.slice(1);
-  let h = 0;
-  while (h < rows.length - 1 && rows[h].filter((c) => c && !/^[-+\d.,\s%€$]+$/.test(c)).length < 2) h++;
-  const headers = (rows[h] ?? []).map((x, i) => x || `Spalte ${i + 1}`);
-  const width = headers.length;
-  const body = rows.slice(h + 1).map((r) => {
-    const x = r.slice(0, width);
-    while (x.length < width) x.push("");
-    return x;
-  });
-  return { delimiter: d, headers, rows: body };
-}
-function parseNumber(raw, style) {
-  if (raw === void 0 || raw === null) return null;
-  let s = String(raw).trim();
-  if (!s) return null;
-  let neg = false;
-  if (/^\(.*\)$/.test(s)) {
-    neg = true;
-    s = s.slice(1, -1);
-  }
-  s = s.replace(/[€$£%]|EUR|USD|CHF|GBP|Stk\.?|St\.?/gi, "").replace(/[\s ']/g, "");
-  if (s.startsWith("-")) {
-    neg = !neg;
-    s = s.slice(1);
-  } else if (s.startsWith("+")) s = s.slice(1);
-  if (!/^[\d.,]+$/.test(s)) return null;
-  const lastComma = s.lastIndexOf(",");
-  const lastDot = s.lastIndexOf(".");
-  let st = style;
-  if (lastComma >= 0 && lastDot >= 0) st = lastComma > lastDot ? "komma" : "punkt";
-  else if (!st) {
-    if (lastComma >= 0) st = /^\d{1,3}(,\d{3})+$/.test(s) ? "punkt" : "komma";
-    else if (lastDot >= 0) st = /^\d{1,3}(\.\d{3})+$/.test(s) && s.split(".").length > 2 ? "komma" : "punkt";
-    else st = "punkt";
-  }
-  const norm = st === "komma" ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
-  if ((norm.match(/\./g) ?? []).length > 1) return null;
-  const n = Number(norm);
-  return Number.isFinite(n) ? neg ? -n : n : null;
-}
-function detectDecimalStyle(table) {
-  let komma = 0;
-  let punkt = 0;
-  for (const r of table.rows.slice(0, 50))
-    for (const c of r) {
-      if (/^-?[\d.]*\d,\d{1,4}$/.test(c.replace(/[\s€$%]|EUR|USD/g, ""))) komma++;
-      else if (/^-?[\d,]*\d\.\d{1,4}$/.test(c.replace(/[\s€$%]|EUR|USD/g, ""))) punkt++;
-    }
-  if (komma === punkt) return table.delimiter === ";" ? "komma" : "punkt";
-  return komma > punkt ? "komma" : "punkt";
-}
-var FIELD_LABEL = {
-  name: "Name",
-  isin: "ISIN",
-  ticker: "Ticker/Kürzel",
-  quantity: "Stückzahl",
-  avgPrice: "Einstandskurs (pro Stück)",
-  totalCost: "Einstandswert (gesamt)",
-  currency: "Währung",
-  type: "Art (Kauf/Verkauf)"
-};
-var SYNONYMS = {
-  name: ["name", "wertpapier", "bezeichnung", "titel", "instrument", "security", "asset", "produkt", "description", "wertpapiername"],
-  isin: ["isin"],
-  ticker: ["ticker", "symbol", "kuerzel", "kürzel", "wkn/ticker"],
-  quantity: ["stueck", "stück", "stk", "anzahl", "menge", "quantity", "shares", "bestand", "nominale", "units", "qty", "stückzahl"],
-  avgPrice: ["einstandskurs", "kaufkurs", "durchschnittskurs", "avg", "average", "kurs", "preis", "price", "einstandspreis", "buy in", "buyin", "cost basis per share", "einstand/stk"],
-  totalCost: ["einstandswert", "kaufwert", "investiert", "betrag", "amount", "cost basis", "total cost", "gesamtkosten", "einstand"],
-  currency: ["waehrung", "währung", "currency", "whg"],
-  type: ["typ", "type", "art", "transaktion", "transaction", "vorgang", "buchungsart"]
-};
-function normHeader(h) {
-  return h.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[_\-()]/g, " ").replace(/\s+/g, " ").trim();
-}
-function guessMapping(table) {
-  const m = {};
-  const used = /* @__PURE__ */ new Set();
-  const headers = table.headers.map(normHeader);
-  const order = ["isin", "ticker", "currency", "type", "quantity", "avgPrice", "totalCost", "name"];
-  for (const f of order) {
-    const syns = SYNONYMS[f].map(normHeader);
-    const tests = [
-      (h, s) => h === s,
-      (h, s) => h.startsWith(s + " ") || h.startsWith(s),
-      (h, s) => h.includes(s)
-    ];
-    outer: for (const t of tests)
-      for (const s of syns)
-        for (let i = 0; i < headers.length; i++) {
-          if (used.has(i)) continue;
-          if ((f === "avgPrice" || f === "quantity") && /wert|value|aktuell|current|markt|letzt|last/.test(headers[i])) continue;
-          if (f === "totalCost" && /aktuell|current|markt/.test(headers[i])) continue;
-          if (t(headers[i], s)) {
-            m[f] = i;
-            used.add(i);
-            break outer;
-          }
-        }
-  }
-  if (m.isin === void 0) {
-    for (let i = 0; i < table.headers.length; i++) {
-      if (used.has(i)) continue;
-      const vals = table.rows.slice(0, 20).map((r) => r[i]).filter(Boolean);
-      if (vals.length && vals.every((v) => /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(v.toUpperCase()))) {
-        m.isin = i;
-        used.add(i);
-        break;
-      }
-    }
-  }
-  return m;
-}
-var BUY = /kauf|buy|sparplan|savings|einbuchung|zugang|purchase/i;
-var SELL = /verkauf|sell|ausbuchung|abgang|sale/i;
-function toHoldings(table, mapping, style) {
-  const ds = style ?? detectDecimalStyle(table);
-  const errors = [];
-  if (mapping.quantity === void 0) {
-    return { holdings: [], errors: [{ row: 0, message: "Bitte die Spalte „Stückzahl“ zuordnen." }], mode: "bestand" };
-  }
-  if (mapping.name === void 0 && mapping.isin === void 0 && mapping.ticker === void 0) {
-    return { holdings: [], errors: [{ row: 0, message: "Bitte Name, ISIN oder Ticker zuordnen." }], mode: "bestand" };
-  }
-  const get = (r, f) => mapping[f] !== void 0 ? (r[mapping[f]] ?? "").trim() : "";
-  const isTx = mapping.type !== void 0 && table.rows.some((r) => BUY.test(get(r, "type")) || SELL.test(get(r, "type")));
-  const map = /* @__PURE__ */ new Map();
-  const list = [];
-  table.rows.forEach((r, idx) => {
-    const rowNo = idx + 1;
-    const name = get(r, "name");
-    const isinRaw = get(r, "isin").toUpperCase().replace(/\s/g, "");
-    const isin = /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(isinRaw) ? isinRaw : void 0;
-    const ticker = get(r, "ticker").toUpperCase() || void 0;
-    if (!name && !isin && !ticker) {
-      return;
-    }
-    if (/^(summe|gesamt|total)\b/i.test(name)) return;
-    let qty = parseNumber(get(r, "quantity"), ds);
-    if (qty === null) {
-      errors.push({ row: rowNo, message: `Stückzahl „${get(r, "quantity")}“ ist keine Zahl` });
-      return;
-    }
-    let avg = parseNumber(get(r, "avgPrice"), ds) ?? void 0;
-    const total = parseNumber(get(r, "totalCost"), ds);
-    if (avg === void 0 && total !== null && qty !== 0) avg = Math.abs(total) / Math.abs(qty);
-    const currency = get(r, "currency").toUpperCase() || void 0;
-    const label = name || ticker || isin;
-    if (isTx) {
-      const t = get(r, "type");
-      const sell = SELL.test(t);
-      const buy = !sell && BUY.test(t);
-      if (!buy && !sell) return;
-      qty = Math.abs(qty);
-      const key = isin ?? ticker ?? name.toLowerCase();
-      const h = map.get(key) ?? { rows: [], name: label, isin, ticker, quantity: 0, currency, cost: 0, boughtQty: 0 };
-      h.rows.push(rowNo);
-      if (buy) {
-        h.quantity += qty;
-        if (avg !== void 0) {
-          h.cost += avg * qty;
-          h.boughtQty += qty;
-        }
-      } else h.quantity -= qty;
-      map.set(key, h);
-      return;
-    }
-    if (qty <= 0) {
-      errors.push({ row: rowNo, message: `${label}: Stückzahl ${qty} – übersprungen` });
-      return;
-    }
-    list.push({ rows: [rowNo], name: label, isin, ticker, quantity: qty, ...avg !== void 0 ? { avgPrice: avg } : {}, ...currency ? { currency } : {} });
-  });
-  if (isTx) {
-    for (const h of map.values()) {
-      const q = Math.round(h.quantity * 1e6) / 1e6;
-      if (q <= 0) continue;
-      const { cost, boughtQty, ...rest } = h;
-      list.push({ ...rest, quantity: q, ...boughtQty > 0 ? { avgPrice: cost / boughtQty } : {} });
-    }
-  }
-  return { holdings: list, errors, mode: isTx ? "transaktionen" : "bestand" };
-}
-function computePortfolio(holdings, prices, opts = {}) {
-  const base = (opts.baseCurrency ?? "EUR").toUpperCase();
-  const fx = (amount, from) => {
-    const f = from.toUpperCase();
-    if (f === base) return amount;
-    if (f === "USD" && base === "EUR" && opts.usdToEur) return amount * opts.usdToEur;
-    if (f === "EUR" && base === "USD" && opts.usdToEur) return amount / opts.usdToEur;
-    return void 0;
-  };
-  const positions = holdings.map((h) => {
-    const p = h.symbol ? prices[h.symbol] : void 0;
-    const pv = { holding: h };
-    if (p && Number.isFinite(p.price)) {
-      pv.price = p.price;
-      pv.priceCurrency = p.currency ?? "USD";
-      pv.value = fx(p.price * h.quantity, pv.priceCurrency);
-    }
-    if (h.avgPrice !== void 0) pv.cost = fx(h.avgPrice * h.quantity, h.currency || base);
-    if (pv.value !== void 0 && pv.cost !== void 0) {
-      pv.pl = pv.value - pv.cost;
-      pv.plPercent = pv.cost ? pv.pl / pv.cost * 100 : void 0;
-    }
-    return pv;
-  });
-  const totalValue = positions.reduce((s, p) => s + (p.value ?? 0), 0);
-  for (const p of positions) if (p.value !== void 0 && totalValue > 0) p.share = p.value / totalValue * 100;
-  const withBoth = positions.filter((p) => p.value !== void 0 && p.cost !== void 0);
-  const totalCost = withBoth.reduce((s, p) => s + p.cost, 0);
-  const totalPl = withBoth.reduce((s, p) => s + p.pl, 0);
-  return {
-    positions: positions.sort((a, b) => (b.value ?? -1) - (a.value ?? -1)),
-    totalValue,
-    totalCost,
-    totalPl,
-    totalPlPercent: totalCost ? totalPl / totalCost * 100 : null,
-    missingPrices: positions.filter((p) => p.value === void 0).length
-  };
 }
 
 // shared/src/ics.ts
@@ -1728,6 +1017,795 @@ function normalizeIcsUrl(url) {
   return url.trim().replace(/^webcals?:\/\//i, "https://");
 }
 
+// shared/src/stocks.ts
+var CHART_RANGES = ["1T", "1W", "1M", "1J", "Max"];
+var ProviderError = class extends Error {
+  constructor(kind, message) {
+    super(message);
+    __publicField(this, "kind");
+    this.kind = kind;
+    this.name = "ProviderError";
+  }
+};
+function friendlyError(e) {
+  const kind = e instanceof ProviderError ? e.kind : e?.kind;
+  switch (kind) {
+    case "ratelimit":
+      return "Abruflimit erreicht. Gespeicherte Werte werden angezeigt.";
+    case "auth":
+      return "API-Key ungültig. In den Einstellungen prüfen.";
+    case "plan":
+      return "Im kostenlosen Tarif der Datenquelle nicht enthalten.";
+    case "network":
+      return "Keine Verbindung. Erneut versuchen.";
+    case "nodata":
+      return "Keine Daten für dieses Kürzel.";
+    case "nokey":
+      return "Kein API-Key eingetragen.";
+    default:
+      return "Daten konnten nicht geladen werden. Erneut versuchen.";
+  }
+}
+function ymd(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+async function safeGet(http2, url) {
+  try {
+    return await http2(url);
+  } catch {
+    throw new ProviderError("network", "Netzwerkfehler");
+  }
+}
+var num2 = (v) => {
+  const n = typeof v === "string" ? parseFloat(v) : typeof v === "number" ? v : NaN;
+  return Number.isFinite(n) ? n : void 0;
+};
+function rangeStart(range, now) {
+  const d = new Date(now);
+  switch (range) {
+    case "1T":
+      d.setDate(d.getDate() - 4);
+      return d;
+    case "1W":
+      d.setDate(d.getDate() - 7);
+      return d;
+    case "1M":
+      d.setMonth(d.getMonth() - 1);
+      return d;
+    case "1J":
+      d.setFullYear(d.getFullYear() - 1);
+      return d;
+    default:
+      return /* @__PURE__ */ new Date(0);
+  }
+}
+function trimCandles(c, range, now) {
+  const sorted = [...c].filter((x) => Number.isFinite(x.c) && Number.isFinite(x.t)).sort((a, b) => a.t - b.t);
+  if (range === "1T" && sorted.length) {
+    const last = new Date(sorted[sorted.length - 1].t);
+    const day = `${last.getUTCFullYear()}-${last.getUTCMonth()}-${last.getUTCDate()}`;
+    return sorted.filter((x) => {
+      const d = new Date(x.t);
+      return `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}` === day;
+    });
+  }
+  const from = rangeStart(range, now).getTime();
+  return sorted.filter((x) => x.t >= from);
+}
+function createFinnhubProvider(apiKey, http2) {
+  const base = "https://finnhub.io/api/v1";
+  const tok = `token=${encodeURIComponent(apiKey)}`;
+  const get = async (path, planOn403 = false) => {
+    const r = await safeGet(http2, `${base}${path}${path.includes("?") ? "&" : "?"}${tok}`);
+    if (r.status === 429) throw new ProviderError("ratelimit", "Rate-Limit");
+    if (r.status === 403 && planOn403) throw new ProviderError("plan", "Nicht im Tarif");
+    if (r.status === 401 || r.status === 403) throw new ProviderError("auth", "Kein Zugriff");
+    if (r.status >= 400) throw new ProviderError("unknown", `HTTP ${r.status}`);
+    const j = r.json;
+    if (j && typeof j === "object" && !Array.isArray(j) && typeof j.error === "string") {
+      const msg = j.error.toLowerCase();
+      if (msg.includes("limit")) throw new ProviderError("ratelimit", j.error);
+      if (msg.includes("access")) throw new ProviderError(planOn403 ? "plan" : "auth", j.error);
+      throw new ProviderError(msg.includes("key") ? "auth" : "unknown", j.error);
+    }
+    return r.json;
+  };
+  return {
+    name: "finnhub",
+    label: "Finnhub",
+    async quote(symbol) {
+      const j = await get(`/quote?symbol=${encodeURIComponent(symbol)}`);
+      if (!j || typeof j.c !== "number" || j.c === 0 && j.pc === 0) throw new ProviderError("nodata", symbol);
+      return {
+        symbol,
+        price: j.c,
+        change: typeof j.d === "number" ? j.d : j.c - j.pc,
+        changePercent: typeof j.dp === "number" ? j.dp : j.pc ? (j.c - j.pc) / j.pc * 100 : 0,
+        prevClose: j.pc,
+        open: j.o,
+        high: j.h,
+        low: j.l,
+        time: j.t ? j.t * 1e3 : Date.now()
+      };
+    },
+    async news(symbol, from, to) {
+      const j = await get(`/company-news?symbol=${encodeURIComponent(symbol)}&from=${ymd(from)}&to=${ymd(to)}`);
+      if (!Array.isArray(j)) return [];
+      return j.filter((n) => n && n.headline && n.url).map((n) => ({
+        id: String(n.id ?? n.url),
+        symbol,
+        headline: String(n.headline),
+        source: String(n.source ?? ""),
+        url: String(n.url),
+        datetime: Number(n.datetime) * 1e3,
+        summary: n.summary ? String(n.summary) : void 0
+      })).sort((a, b) => b.datetime - a.datetime);
+    },
+    async search(query) {
+      const j = await get(`/search?q=${encodeURIComponent(query)}`);
+      return (j?.result ?? []).map((r) => ({ symbol: r.symbol, description: r.description, type: r.type }));
+    },
+    async candles(symbol, range, now = /* @__PURE__ */ new Date()) {
+      const res = { "1T": "5", "1W": "30", "1M": "D", "1J": "D", Max: "M" }[range];
+      const from = Math.floor(rangeStart(range, now).getTime() / 1e3);
+      const to = Math.floor(now.getTime() / 1e3);
+      const j = await get(`/stock/candle?symbol=${encodeURIComponent(symbol)}&resolution=${res}&from=${from}&to=${to}`, true);
+      if (!j || j.s !== "ok" || !j.c || !j.t) throw new ProviderError("nodata", symbol);
+      return trimCandles(j.t.map((t, i) => ({ t: t * 1e3, c: j.c[i] })), range, now);
+    },
+    async stats(symbol) {
+      const j = await get(`/stock/metric?symbol=${encodeURIComponent(symbol)}&metric=all`);
+      const m = j?.metric ?? {};
+      return {
+        week52High: num2(m["52WeekHigh"]),
+        week52Low: num2(m["52WeekLow"]),
+        marketCapMio: num2(m.marketCapitalization),
+        pe: num2(m.peTTM ?? m.peBasicExclExtraTTM),
+        dividendYield: num2(m.dividendYieldIndicatedAnnual ?? m.currentDividendYieldTTM),
+        beta: num2(m.beta)
+      };
+    }
+  };
+}
+function createTwelveDataProvider(apiKey, http2) {
+  const base = "https://api.twelvedata.com";
+  const get = async (path) => {
+    const r = await safeGet(http2, `${base}${path}&apikey=${encodeURIComponent(apiKey)}`);
+    const j = r.json;
+    const code = r.status !== 200 ? r.status : j && j.status === "error" ? Number(j.code) : 200;
+    if (code === 429) throw new ProviderError("ratelimit", String(j?.message ?? "Limit"));
+    if (code === 401) throw new ProviderError("auth", String(j?.message ?? "Key"));
+    if (code === 403) throw new ProviderError("plan", String(j?.message ?? "Tarif"));
+    if (code === 400 || code === 404) throw new ProviderError("nodata", String(j?.message ?? "Keine Daten"));
+    if (code >= 400) throw new ProviderError("unknown", `HTTP ${code}`);
+    return j ?? {};
+  };
+  const quoteRaw = (symbol) => get(`/quote?symbol=${encodeURIComponent(symbol)}`);
+  return {
+    name: "twelvedata",
+    label: "Twelve Data",
+    async quote(symbol) {
+      const q = await quoteRaw(symbol);
+      const price = num2(q.close);
+      if (price === void 0) throw new ProviderError("nodata", symbol);
+      const prev = num2(q.previous_close) ?? price;
+      return {
+        symbol,
+        price,
+        change: num2(q.change) ?? price - prev,
+        changePercent: num2(q.percent_change) ?? (prev ? (price - prev) / prev * 100 : 0),
+        prevClose: prev,
+        open: num2(q.open),
+        high: num2(q.high),
+        low: num2(q.low),
+        currency: typeof q.currency === "string" ? q.currency : void 0,
+        time: num2(q.timestamp) ? num2(q.timestamp) * 1e3 : Date.now()
+      };
+    },
+    async news() {
+      return [];
+    },
+    async search(query) {
+      const j = await get(`/symbol_search?symbol=${encodeURIComponent(query)}&outputsize=12`);
+      return (j.data ?? []).map((r) => ({ symbol: r.symbol, description: `${r.instrument_name} (${r.exchange})`, type: r.instrument_type }));
+    },
+    async candles(symbol, range, now = /* @__PURE__ */ new Date()) {
+      const p = { "1T": ["5min", 100], "1W": ["30min", 100], "1M": ["1day", 25], "1J": ["1day", 260], Max: ["1month", 5e3] }[range];
+      const j = await get(`/time_series?symbol=${encodeURIComponent(symbol)}&interval=${p[0]}&outputsize=${p[1]}`);
+      const tz = j.meta?.exchange_timezone;
+      const list = (j.values ?? []).map((v) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(v.datetime);
+        const t = m ? zonedToUtc(+m[1], +m[2], +m[3], m[4] ? +m[4] : 16, m[5] ? +m[5] : 0, 0, tz) : NaN;
+        return { t, c: parseFloat(v.close) };
+      });
+      if (!list.length) throw new ProviderError("nodata", symbol);
+      return trimCandles(list, range, now);
+    },
+    async stats(symbol) {
+      const q = await quoteRaw(symbol);
+      const w = q.fifty_two_week ?? {};
+      return {
+        open: num2(q.open),
+        high: num2(q.high),
+        low: num2(q.low),
+        prevClose: num2(q.previous_close),
+        week52High: num2(w.high),
+        week52Low: num2(w.low),
+        volume: num2(q.volume),
+        exchange: typeof q.exchange === "string" ? q.exchange : void 0,
+        currency: typeof q.currency === "string" ? q.currency : void 0
+      };
+    }
+  };
+}
+function createAlphaVantageProvider(apiKey, http2) {
+  const base = "https://www.alphavantage.co/query";
+  const get = async (params) => {
+    const r = await safeGet(http2, `${base}?${params}&apikey=${encodeURIComponent(apiKey)}`);
+    if (r.status === 429) throw new ProviderError("ratelimit", "Rate-Limit");
+    if (r.status >= 400) throw new ProviderError("unknown", `HTTP ${r.status}`);
+    const j = r.json;
+    if (j && (typeof j.Note === "string" || typeof j.Information === "string")) {
+      const info = String(j.Note ?? j.Information);
+      if (/premium/i.test(info)) throw new ProviderError("plan", info);
+      throw new ProviderError(/api key|apikey/i.test(info) && !/rate|limit|per day/i.test(info) ? "auth" : "ratelimit", info);
+    }
+    if (j && typeof j["Error Message"] === "string") throw new ProviderError("nodata", String(j["Error Message"]));
+    return j;
+  };
+  const parseAvTime = (s) => {
+    const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/.exec(s);
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now();
+  };
+  const series = (obj, tz) => Object.entries(obj ?? {}).map(([k, v]) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(k);
+    return { t: m ? zonedToUtc(+m[1], +m[2], +m[3], m[4] ? +m[4] : 16, m[5] ? +m[5] : 0, 0, tz) : NaN, c: parseFloat(v["4. close"]) };
+  });
+  return {
+    name: "alphavantage",
+    label: "Alpha Vantage",
+    async quote(symbol) {
+      const j = await get(`function=GLOBAL_QUOTE&symbol=${encodeURIComponent(symbol)}`);
+      const q = j["Global Quote"] ?? {};
+      const price = parseFloat(q["05. price"]);
+      if (!Number.isFinite(price)) throw new ProviderError("nodata", symbol);
+      return {
+        symbol,
+        price,
+        change: parseFloat(q["09. change"]),
+        changePercent: parseFloat(String(q["10. change percent"] ?? "0").replace("%", "")),
+        prevClose: parseFloat(q["08. previous close"]),
+        open: num2(q["02. open"]),
+        high: num2(q["03. high"]),
+        low: num2(q["04. low"]),
+        time: q["07. latest trading day"] ? Date.parse(q["07. latest trading day"]) : Date.now()
+      };
+    },
+    async news(symbol, from) {
+      const t = `${ymd(from).replace(/-/g, "")}T0000`;
+      const j = await get(`function=NEWS_SENTIMENT&tickers=${encodeURIComponent(symbol)}&time_from=${t}&sort=LATEST&limit=20`);
+      const feed = j.feed ?? [];
+      return feed.map((n) => ({ id: n.url, symbol, headline: n.title, source: n.source, url: n.url, datetime: parseAvTime(n.time_published), summary: n.summary }));
+    },
+    async search(query) {
+      const j = await get(`function=SYMBOL_SEARCH&keywords=${encodeURIComponent(query)}`);
+      const best = j.bestMatches ?? [];
+      return best.map((b) => ({ symbol: b["1. symbol"], description: b["2. name"], type: b["3. type"] }));
+    },
+    async candles(symbol, range, now = /* @__PURE__ */ new Date()) {
+      const tz = "America/New_York";
+      if (range === "1T" || range === "1W") {
+        const iv = range === "1T" ? "5min" : "60min";
+        const j2 = await get(`function=TIME_SERIES_INTRADAY&symbol=${encodeURIComponent(symbol)}&interval=${iv}&outputsize=full`);
+        return trimCandles(series(j2[`Time Series (${iv})`], tz), range, now);
+      }
+      if (range === "Max") {
+        const j2 = await get(`function=TIME_SERIES_MONTHLY&symbol=${encodeURIComponent(symbol)}`);
+        return trimCandles(series(j2["Monthly Time Series"], tz), range, now);
+      }
+      const j = await get(`function=TIME_SERIES_DAILY&symbol=${encodeURIComponent(symbol)}&outputsize=${range === "1J" ? "full" : "compact"}`);
+      return trimCandles(series(j["Time Series (Daily)"], tz), range, now);
+    },
+    async stats(symbol) {
+      const j = await get(`function=OVERVIEW&symbol=${encodeURIComponent(symbol)}`);
+      const o = j;
+      return {
+        week52High: num2(o["52WeekHigh"]),
+        week52Low: num2(o["52WeekLow"]),
+        marketCapMio: num2(o.MarketCapitalization) !== void 0 ? num2(o.MarketCapitalization) / 1e6 : void 0,
+        pe: num2(o.PERatio),
+        dividendYield: num2(o.DividendYield) !== void 0 ? num2(o.DividendYield) * 100 : void 0,
+        beta: num2(o.Beta),
+        exchange: o.Exchange,
+        currency: o.Currency
+      };
+    }
+  };
+}
+function createProvider(name, apiKey, http2) {
+  if (!apiKey) return null;
+  if (name === "finnhub") return createFinnhubProvider(apiKey, http2);
+  if (name === "twelvedata") return createTwelveDataProvider(apiKey, http2);
+  if (name === "alphavantage") return createAlphaVantageProvider(apiKey, http2);
+  return null;
+}
+function thresholdFor(item, config) {
+  return item.thresholdPercent ?? config.stocks.defaultThresholdPercent;
+}
+function checkThresholds(watchlist, quotes, config, allItems = false) {
+  const out = [];
+  for (const w of watchlist) {
+    if (!allItems && !w.important) continue;
+    const q = quotes[w.symbol];
+    if (!q || !Number.isFinite(q.changePercent)) continue;
+    const th = thresholdFor(w, config);
+    if (Math.abs(q.changePercent) >= th)
+      out.push({ symbol: w.symbol, name: w.name, changePercent: q.changePercent, threshold: th, direction: q.changePercent > 0 ? "hoch" : "runter" });
+  }
+  return out.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent));
+}
+function topNews(items, n) {
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const it of [...items].sort((a, b) => b.datetime - a.datetime)) {
+    const k = it.headline.trim().toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(it);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+function guessTvSymbol(item) {
+  if (item.tvSymbol) return item.tvSymbol;
+  const s = item.symbol.toUpperCase();
+  if (s.includes(":")) return s;
+  const m = /^([A-Z0-9.-]+?)\.([A-Z]{1,3})$/.exec(s);
+  if (m) {
+    const ex = { DE: "XETR", F: "FWB", L: "LSE", PA: "EURONEXT", AS: "EURONEXT", SW: "SIX", MI: "MIL", TO: "TSX", VI: "VIE" };
+    if (ex[m[2]]) return `${ex[m[2]]}:${m[1]}`;
+  }
+  return s;
+}
+function guessCurrency(item) {
+  if (item.currency) return item.currency;
+  const s = item.symbol.toUpperCase();
+  if (/\.(DE|F|PA|AS|MI|VI|MC|BR)$/.test(s)) return "EUR";
+  if (/\.L$/.test(s)) return "GBP";
+  if (/\.SW$/.test(s)) return "CHF";
+  return "USD";
+}
+function isValidIsin(isin) {
+  const s = isin.trim().toUpperCase();
+  if (!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(s)) return false;
+  const digits = s.split("").map((c) => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join("");
+  let sum = 0;
+  let dbl = true;
+  for (let i = digits.length - 2; i >= 0; i--) {
+    let d = +digits[i];
+    if (dbl) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+    dbl = !dbl;
+  }
+  return (10 - sum % 10) % 10 === +s[11];
+}
+
+// shared/src/market.ts
+function emptyCache() {
+  return { quotes: {}, news: {} };
+}
+async function loadMarket(provider, config, cacheIn, opts = {}) {
+  const now = (opts.now ?? /* @__PURE__ */ new Date()).getTime();
+  let cache = cacheIn && cacheIn.quotes ? cacheIn : emptyCache();
+  if (cache.provider && cache.provider !== provider.name) cache = emptyCache();
+  cache = { provider: provider.name, quotes: { ...cache.quotes }, news: { ...cache.news ?? {} } };
+  const maxAge = config.general.refreshMinutes * 6e4;
+  const items = opts.onlySymbols ? config.watchlist.filter((w) => opts.onlySymbols.includes(w.symbol)) : config.watchlist;
+  const quotes = {};
+  const news = {};
+  const stale = /* @__PURE__ */ new Set();
+  const messages = /* @__PURE__ */ new Set();
+  let blocked = false;
+  const fail = (e) => {
+    messages.add(friendlyError(e));
+    const kind = e instanceof ProviderError ? e.kind : "unknown";
+    if (kind === "ratelimit" || kind === "network" || kind === "auth") blocked = true;
+  };
+  for (const w of items) {
+    const c = cache.quotes[w.symbol];
+    if (c && !opts.force && now - c.fetchedAt < maxAge) {
+      quotes[w.symbol] = c.quote;
+      continue;
+    }
+    if (!blocked) {
+      try {
+        const q = await provider.quote(w.symbol);
+        if (!q.currency && w.currency) q.currency = w.currency;
+        quotes[w.symbol] = q;
+        cache.quotes[w.symbol] = { quote: q, fetchedAt: now };
+        continue;
+      } catch (e) {
+        if (e instanceof ProviderError && e.kind === "nodata") messages.add(`${w.symbol}: ${friendlyError(e)}`);
+        else fail(e);
+      }
+    }
+    if (c) {
+      quotes[w.symbol] = c.quote;
+      stale.add(w.symbol);
+    }
+  }
+  if (opts.withNews) {
+    const from = new Date(now - config.stocks.newsDays * 864e5);
+    const to = new Date(now);
+    for (const w of items.filter((x) => x.important)) {
+      const c = cache.news[w.symbol];
+      if (c && !opts.force && now - c.fetchedAt < maxAge * 2) {
+        news[w.symbol] = topNews(c.items, config.stocks.newsPerStock);
+        continue;
+      }
+      if (!blocked) {
+        try {
+          const list = topNews(await provider.news(w.symbol, from, to), 10);
+          cache.news[w.symbol] = { items: list, fetchedAt: now };
+          news[w.symbol] = topNews(list, config.stocks.newsPerStock);
+          continue;
+        } catch (e) {
+          if (!(e instanceof ProviderError && e.kind === "nodata")) fail(e);
+        }
+      }
+      if (c) {
+        news[w.symbol] = topNews(c.items, config.stocks.newsPerStock);
+        stale.add(w.symbol);
+      }
+    }
+  }
+  const keep = new Set(config.watchlist.map((w) => w.symbol));
+  for (const k of Object.keys(cache.quotes)) if (!keep.has(k)) delete cache.quotes[k];
+  for (const k of Object.keys(cache.news)) if (!keep.has(k)) delete cache.news[k];
+  const times = Object.keys(quotes).map((s) => cache.quotes[s]?.fetchedAt).filter((x) => !!x);
+  return {
+    quotes,
+    news,
+    stale: [...stale],
+    messages: [...messages],
+    cache,
+    fetchedAt: times.length ? Math.min(...times) : null
+  };
+}
+function emptyDetailCache() {
+  return { candles: {}, stats: {} };
+}
+function candleTtl(range, refreshMinutes) {
+  if (range === "1T") return refreshMinutes * 6e4;
+  if (range === "1W") return Math.max(refreshMinutes, 60) * 6e4;
+  return 12 * 36e5;
+}
+function prepDetail(cacheIn) {
+  const c = cacheIn && cacheIn.candles ? cacheIn : emptyDetailCache();
+  return { candles: { ...c.candles }, stats: { ...c.stats ?? {} } };
+}
+async function loadCandles(provider, symbol, range, cacheIn, opts = {}) {
+  const now = opts.now ?? /* @__PURE__ */ new Date();
+  const cache = prepDetail(cacheIn);
+  const key = `${provider.name}|${symbol}|${range}`;
+  const hit = cache.candles[key];
+  if (hit && !opts.force && now.getTime() - hit.fetchedAt < candleTtl(range, opts.refreshMinutes ?? 30)) {
+    return { value: hit.candles, stale: false, message: null, cache };
+  }
+  try {
+    const candles = await provider.candles(symbol, range, now);
+    cache.candles[key] = { candles, fetchedAt: now.getTime() };
+    return { value: candles, stale: false, message: null, cache };
+  } catch (e) {
+    return { value: hit ? hit.candles : null, stale: !!hit, message: friendlyError(e), cache };
+  }
+}
+async function loadStats(provider, symbol, cacheIn, opts = {}) {
+  const now = opts.now ?? /* @__PURE__ */ new Date();
+  const cache = prepDetail(cacheIn);
+  const key = `${provider.name}|${symbol}`;
+  const hit = cache.stats[key];
+  if (hit && !opts.force && now.getTime() - hit.fetchedAt < 12 * 36e5) return { value: hit.stats, stale: false, message: null, cache };
+  try {
+    const stats = await provider.stats(symbol);
+    cache.stats[key] = { stats, fetchedAt: now.getTime() };
+    return { value: stats, stale: false, message: null, cache };
+  } catch (e) {
+    return { value: hit ? hit.stats : null, stale: !!hit, message: friendlyError(e), cache };
+  }
+}
+function seriesChange(candles, basis) {
+  if (!candles.length) return null;
+  const first = basis ?? candles[0].c;
+  const last = candles[candles.length - 1].c;
+  if (!first) return null;
+  return { abs: last - first, pct: (last - first) / first * 100 };
+}
+
+// shared/src/csv.ts
+function detectDelimiter(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim()).slice(0, 10);
+  const cands = [";", "	", ",", "|"];
+  let best = ",";
+  let bestScore = -1;
+  for (const d of cands) {
+    const counts = lines.map((l) => splitLine(l, d).length - 1);
+    if (!counts.length || counts[0] === 0) continue;
+    const consistent = counts.filter((c) => c === counts[0]).length;
+    const score = consistent * 100 + counts[0];
+    if (score > bestScore) {
+      bestScore = score;
+      best = d;
+    }
+  }
+  return best;
+}
+function splitLine(line, d) {
+  return parseRows(line, d)[0] ?? [];
+}
+function parseRows(text, d) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else inQ = false;
+      } else field += ch;
+    } else if (ch === '"' && field.trim() === "") {
+      inQ = true;
+      field = "";
+    } else if (ch === d) {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else field += ch;
+  }
+  if (field !== "" || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some((c) => c !== ""));
+}
+function parseCsv(text, delimiter) {
+  const clean = text.replace(/^\uFEFF/, "");
+  const d = delimiter ?? detectDelimiter(clean);
+  let rows = parseRows(clean, d);
+  if (rows.length && /^sep=/i.test(rows[0][0] ?? "")) rows = rows.slice(1);
+  let h = 0;
+  while (h < rows.length - 1 && rows[h].filter((c) => c && !/^[-+\d.,\s%€$]+$/.test(c)).length < 2) h++;
+  const headers = (rows[h] ?? []).map((x, i) => x || `Spalte ${i + 1}`);
+  const width = headers.length;
+  const body = rows.slice(h + 1).map((r) => {
+    const x = r.slice(0, width);
+    while (x.length < width) x.push("");
+    return x;
+  });
+  return { delimiter: d, headers, rows: body };
+}
+function parseNumber(raw, style) {
+  if (raw === void 0 || raw === null) return null;
+  let s = String(raw).trim();
+  if (!s) return null;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) {
+    neg = true;
+    s = s.slice(1, -1);
+  }
+  s = s.replace(/[€$£%]|EUR|USD|CHF|GBP|Stk\.?|St\.?/gi, "").replace(/[\s\u00a0']/g, "");
+  if (s.startsWith("-")) {
+    neg = !neg;
+    s = s.slice(1);
+  } else if (s.startsWith("+")) s = s.slice(1);
+  if (!/^[\d.,]+$/.test(s)) return null;
+  const lastComma = s.lastIndexOf(",");
+  const lastDot = s.lastIndexOf(".");
+  let st = style;
+  if (lastComma >= 0 && lastDot >= 0) st = lastComma > lastDot ? "komma" : "punkt";
+  else if (!st) {
+    if (lastComma >= 0) st = /^\d{1,3}(,\d{3})+$/.test(s) ? "punkt" : "komma";
+    else if (lastDot >= 0) st = /^\d{1,3}(\.\d{3})+$/.test(s) && s.split(".").length > 2 ? "komma" : "punkt";
+    else st = "punkt";
+  }
+  const norm = st === "komma" ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  if ((norm.match(/\./g) ?? []).length > 1) return null;
+  const n = Number(norm);
+  return Number.isFinite(n) ? neg ? -n : n : null;
+}
+function detectDecimalStyle(table) {
+  let komma = 0;
+  let punkt = 0;
+  for (const r of table.rows.slice(0, 50))
+    for (const c of r) {
+      if (/^-?[\d.]*\d,\d{1,4}$/.test(c.replace(/[\s€$%]|EUR|USD/g, ""))) komma++;
+      else if (/^-?[\d,]*\d\.\d{1,4}$/.test(c.replace(/[\s€$%]|EUR|USD/g, ""))) punkt++;
+    }
+  if (komma === punkt) return table.delimiter === ";" ? "komma" : "punkt";
+  return komma > punkt ? "komma" : "punkt";
+}
+var FIELD_LABEL = {
+  name: "Name",
+  isin: "ISIN",
+  ticker: "Ticker/Kürzel",
+  quantity: "Stückzahl",
+  avgPrice: "Einstandskurs (pro Stück)",
+  totalCost: "Einstandswert (gesamt)",
+  currency: "Währung",
+  type: "Art (Kauf/Verkauf)"
+};
+var SYNONYMS = {
+  name: ["name", "wertpapier", "bezeichnung", "titel", "instrument", "security", "asset", "produkt", "description", "wertpapiername"],
+  isin: ["isin"],
+  ticker: ["ticker", "symbol", "kuerzel", "kürzel", "wkn/ticker"],
+  quantity: ["stueck", "stück", "stk", "anzahl", "menge", "quantity", "shares", "bestand", "nominale", "units", "qty", "stückzahl"],
+  avgPrice: ["einstandskurs", "kaufkurs", "durchschnittskurs", "avg", "average", "kurs", "preis", "price", "einstandspreis", "buy in", "buyin", "cost basis per share", "einstand/stk"],
+  totalCost: ["einstandswert", "kaufwert", "investiert", "betrag", "amount", "cost basis", "total cost", "gesamtkosten", "einstand"],
+  currency: ["waehrung", "währung", "currency", "whg"],
+  type: ["typ", "type", "art", "transaktion", "transaction", "vorgang", "buchungsart"]
+};
+function normHeader(h) {
+  return h.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[_\-()]/g, " ").replace(/\s+/g, " ").trim();
+}
+function guessMapping(table) {
+  const m = {};
+  const used = /* @__PURE__ */ new Set();
+  const headers = table.headers.map(normHeader);
+  const order = ["isin", "ticker", "currency", "type", "quantity", "avgPrice", "totalCost", "name"];
+  for (const f of order) {
+    const syns = SYNONYMS[f].map(normHeader);
+    const tests = [
+      (h, s) => h === s,
+      (h, s) => h.startsWith(s + " ") || h.startsWith(s),
+      (h, s) => h.includes(s)
+    ];
+    outer: for (const t of tests)
+      for (const s of syns)
+        for (let i = 0; i < headers.length; i++) {
+          if (used.has(i)) continue;
+          if ((f === "avgPrice" || f === "quantity") && /wert|value|aktuell|current|markt|letzt|last/.test(headers[i])) continue;
+          if (f === "totalCost" && /aktuell|current|markt/.test(headers[i])) continue;
+          if (t(headers[i], s)) {
+            m[f] = i;
+            used.add(i);
+            break outer;
+          }
+        }
+  }
+  if (m.isin === void 0) {
+    for (let i = 0; i < table.headers.length; i++) {
+      if (used.has(i)) continue;
+      const vals = table.rows.slice(0, 20).map((r) => r[i]).filter(Boolean);
+      if (vals.length && vals.every((v) => /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(v.toUpperCase()))) {
+        m.isin = i;
+        used.add(i);
+        break;
+      }
+    }
+  }
+  return m;
+}
+var BUY = /kauf|buy|sparplan|savings|einbuchung|zugang|purchase/i;
+var SELL = /verkauf|sell|ausbuchung|abgang|sale/i;
+function toHoldings(table, mapping, style) {
+  const ds = style ?? detectDecimalStyle(table);
+  const errors = [];
+  if (mapping.quantity === void 0) {
+    return { holdings: [], errors: [{ row: 0, message: "Bitte die Spalte „Stückzahl“ zuordnen." }], mode: "bestand" };
+  }
+  if (mapping.name === void 0 && mapping.isin === void 0 && mapping.ticker === void 0) {
+    return { holdings: [], errors: [{ row: 0, message: "Bitte Name, ISIN oder Ticker zuordnen." }], mode: "bestand" };
+  }
+  const get = (r, f) => mapping[f] !== void 0 ? (r[mapping[f]] ?? "").trim() : "";
+  const isTx = mapping.type !== void 0 && table.rows.some((r) => BUY.test(get(r, "type")) || SELL.test(get(r, "type")));
+  const map = /* @__PURE__ */ new Map();
+  const list = [];
+  table.rows.forEach((r, idx) => {
+    const rowNo = idx + 1;
+    const name = get(r, "name");
+    const isinRaw = get(r, "isin").toUpperCase().replace(/\s/g, "");
+    const isin = /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(isinRaw) ? isinRaw : void 0;
+    const ticker = get(r, "ticker").toUpperCase() || void 0;
+    if (!name && !isin && !ticker) {
+      return;
+    }
+    if (/^(summe|gesamt|total)\b/i.test(name)) return;
+    let qty = parseNumber(get(r, "quantity"), ds);
+    if (qty === null) {
+      errors.push({ row: rowNo, message: `Stückzahl „${get(r, "quantity")}“ ist keine Zahl` });
+      return;
+    }
+    let avg = parseNumber(get(r, "avgPrice"), ds) ?? void 0;
+    const total = parseNumber(get(r, "totalCost"), ds);
+    if (avg === void 0 && total !== null && qty !== 0) avg = Math.abs(total) / Math.abs(qty);
+    const currency = get(r, "currency").toUpperCase() || void 0;
+    const label = name || ticker || isin;
+    if (isTx) {
+      const t = get(r, "type");
+      const sell = SELL.test(t);
+      const buy = !sell && BUY.test(t);
+      if (!buy && !sell) return;
+      qty = Math.abs(qty);
+      const key = isin ?? ticker ?? name.toLowerCase();
+      const h = map.get(key) ?? { rows: [], name: label, isin, ticker, quantity: 0, currency, cost: 0, boughtQty: 0 };
+      h.rows.push(rowNo);
+      if (buy) {
+        h.quantity += qty;
+        if (avg !== void 0) {
+          h.cost += avg * qty;
+          h.boughtQty += qty;
+        }
+      } else h.quantity -= qty;
+      map.set(key, h);
+      return;
+    }
+    if (qty <= 0) {
+      errors.push({ row: rowNo, message: `${label}: Stückzahl ${qty} – übersprungen` });
+      return;
+    }
+    list.push({ rows: [rowNo], name: label, isin, ticker, quantity: qty, ...avg !== void 0 ? { avgPrice: avg } : {}, ...currency ? { currency } : {} });
+  });
+  if (isTx) {
+    for (const h of map.values()) {
+      const q = Math.round(h.quantity * 1e6) / 1e6;
+      if (q <= 0) continue;
+      const { cost, boughtQty, ...rest } = h;
+      list.push({ ...rest, quantity: q, ...boughtQty > 0 ? { avgPrice: cost / boughtQty } : {} });
+    }
+  }
+  return { holdings: list, errors, mode: isTx ? "transaktionen" : "bestand" };
+}
+function computePortfolio(holdings, prices, opts = {}) {
+  const base = (opts.baseCurrency ?? "EUR").toUpperCase();
+  const fx = (amount, from) => {
+    const f = from.toUpperCase();
+    if (f === base) return amount;
+    if (f === "USD" && base === "EUR" && opts.usdToEur) return amount * opts.usdToEur;
+    if (f === "EUR" && base === "USD" && opts.usdToEur) return amount / opts.usdToEur;
+    return void 0;
+  };
+  const positions = holdings.map((h) => {
+    const p = h.symbol ? prices[h.symbol] : void 0;
+    const pv = { holding: h };
+    if (p && Number.isFinite(p.price)) {
+      pv.price = p.price;
+      pv.priceCurrency = p.currency ?? "USD";
+      pv.value = fx(p.price * h.quantity, pv.priceCurrency);
+    }
+    if (h.avgPrice !== void 0) pv.cost = fx(h.avgPrice * h.quantity, h.currency || base);
+    if (pv.value !== void 0 && pv.cost !== void 0) {
+      pv.pl = pv.value - pv.cost;
+      pv.plPercent = pv.cost ? pv.pl / pv.cost * 100 : void 0;
+    }
+    return pv;
+  });
+  const totalValue = positions.reduce((s, p) => s + (p.value ?? 0), 0);
+  for (const p of positions) if (p.value !== void 0 && totalValue > 0) p.share = p.value / totalValue * 100;
+  const withBoth = positions.filter((p) => p.value !== void 0 && p.cost !== void 0);
+  const totalCost = withBoth.reduce((s, p) => s + p.cost, 0);
+  const totalPl = withBoth.reduce((s, p) => s + p.pl, 0);
+  return {
+    positions: positions.sort((a, b) => (b.value ?? -1) - (a.value ?? -1)),
+    totalValue,
+    totalCost,
+    totalPl,
+    totalPlPercent: totalCost ? totalPl / totalCost * 100 : null,
+    missingPrices: positions.filter((p) => p.value === void 0).length
+  };
+}
+
 // scriptable/src/lib.entry.js
 var VERSION = "1.0.0";
 var DIR_NAME = "Cockpit";
@@ -1813,18 +1891,16 @@ async function http(url) {
 function makeProvider(config) {
   return createProvider(config.stocks.provider, getApiKey(), http);
 }
-function isDemo(config) {
-  return makeProvider(config).name === "mock";
-}
 async function loadMarketCached(config, opts) {
   const provider = makeProvider(config);
+  if (!provider) return { quotes: {}, news: {}, stale: [], messages: [], noKey: true, fetchedAt: null };
   const cache = await readJson("aktien-cache.json", null);
   const res = await loadMarket(provider, config, cache, opts || {});
   try {
     writeJson("aktien-cache.json", res.cache);
   } catch (e) {
   }
-  res.demo = provider.name === "mock";
+  res.noKey = false;
   return res;
 }
 function toCalEvent(e) {
@@ -1851,18 +1927,14 @@ async function getEvents(config, now, days) {
     const start = new Date(now.getTime() - 12 * 36e5);
     const raw = await CalendarEvent.between(start, end, cals);
     const events = upcomingEvents(raw.map(toCalEvent), now, span);
-    return { events, demo: false, hint: wanted.length && !cals.length ? "Keiner der gewählten Kalender gefunden." : null };
+    return { events, denied: false, hint: wanted.length && !cals.length ? "Keiner der gewählten Kalender gefunden." : null };
   } catch (e) {
-    return {
-      events: upcomingEvents(demoEvents(now), now, span),
-      demo: true,
-      hint: "Kein Kalenderzugriff – Demo-Termine. Erlaube Scriptable den Kalender in den iPhone-Einstellungen."
-    };
+    return { events: [], denied: true, hint: "Kein Zugriff auf den Kalender. In den iPhone-Einstellungen unter Scriptable erlauben." };
   }
 }
 async function getActionItems(config, now) {
   now = now || /* @__PURE__ */ new Date();
-  const { events, demo, hint } = await getEvents(config, now);
+  const { events, denied, hint } = await getEvents(config, now);
   const state = await loadState();
   const manual = (config.tasks || []).map((t) => ({
     id: t.id,
@@ -1872,7 +1944,7 @@ async function getActionItems(config, now) {
     createdAt: ""
   }));
   const items = buildActionItems(events, config, { now, doneIds: state.doneIds, manualTasks: manual });
-  return { items, events, demo, hint, state };
+  return { items, events, denied, hint, state };
 }
 function deadlineText(iso, now) {
   return formatDeadline(new Date(iso), now || /* @__PURE__ */ new Date());
@@ -1885,14 +1957,14 @@ function palette(config) {
     return Color.dynamic(new Color(light), new Color(dark));
   };
   return {
-    bg: pick("#FFFFFF", "#1C1C1E"),
-    text: pick("#111111", "#F2F2F7"),
-    sub: pick("#5C5C66", "#AEAEB2"),
-    accent: pick("#0A64D2", "#4DA3FF"),
-    red: pick("#C8102E", "#FF5A5F"),
-    redBg: pick("#FDE7EA", "#3A1C20"),
-    green: pick("#0F7B3F", "#34C759"),
-    line: pick("#E5E5EA", "#3A3A3C")
+    bg: pick("#FFFFFF", "#16181D"),
+    text: pick("#14161B", "#ECEEF2"),
+    sub: pick("#636B78", "#9198A5"),
+    accent: pick("#2F5BD8", "#7C9BFF"),
+    red: pick("#C42B2B", "#FF6961"),
+    redBg: pick("#FBEDED", "#3A2224"),
+    green: pick("#1E7F4F", "#4CC38A"),
+    line: pick("#E3E6EB", "#2B2F37")
   };
 }
 function fonts() {
@@ -1907,6 +1979,20 @@ function fonts() {
 }
 function familyOf(cfg) {
   return cfg && cfg.widgetFamily || "medium";
+}
+function SFSymbolImage(name, size) {
+  const s = SFSymbol.named(name);
+  s.applyFont(Font.systemFont(size || 20));
+  return s.image;
+}
+function addSymbol(stack, name, size, color) {
+  const s = SFSymbol.named(name);
+  if (!s) return null;
+  s.applyFont(Font.systemFont(size));
+  const img = stack.addImage(s.image);
+  img.imageSize = new Size(size, size);
+  if (color) img.tintColor = color;
+  return img;
 }
 function addDisclaimer(widget, pal) {
   const t = widget.addText(DISCLAIMER);

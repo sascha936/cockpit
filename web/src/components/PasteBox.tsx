@@ -1,37 +1,51 @@
 import { useState } from 'react';
+import { ClipboardPaste } from 'lucide-react';
 import { readClipboard } from '../lib/clipboard';
 
 /**
- * Einfügen aus der Zwischenablage. Versucht zuerst direkt zu lesen (iOS fragt „Einsetzen?“),
- * sonst erscheint ein Textfeld zum manuellen Einfügen (lange tippen → Einsetzen).
+ * Einfügen aus der Zwischenablage. Liest direkt (iOS fragt „Einsetzen?“),
+ * sonst erscheint ein Textfeld zum manuellen Einfügen.
  */
 export function PasteButton({ label, onText }: { label: string; onText: (t: string) => void }) {
   const [manual, setManual] = useState(false);
   const [text, setText] = useState('');
   return (
-    <div>
+    <>
       <button
-        className="primary"
+        className="btn"
         onClick={async () => {
           const t = await readClipboard();
           if (t && t.trim()) onText(t);
           else setManual(true);
         }}
       >
-        📋 {label}
+        <ClipboardPaste size={18} strokeWidth={1.75} aria-hidden />
+        {label}
       </button>
       {manual && (
-        <div className="card">
-          <label htmlFor="paste">Hier einfügen (lange tippen → „Einsetzen“)</label>
-          <textarea id="paste" value={text} onChange={(e) => setText(e.target.value)} placeholder='{"format":"cockpit-termine", ...}' />
-          <div className="row" style={{ marginTop: 8 }}>
-            <button className="primary" disabled={!text.trim()} onClick={() => { onText(text); setText(''); setManual(false); }}>
+        <div className="group" style={{ width: '100%', marginTop: 'var(--s2)' }}>
+          <label className="field">
+            <span className="field-label">Export aus Scriptable hier einfügen</span>
+            <textarea value={text} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <div className="row" style={{ justifyContent: 'flex-end', gap: 'var(--s2)' }}>
+            <button className="btn plain" onClick={() => setManual(false)}>
+              Abbrechen
+            </button>
+            <button
+              className="btn primary"
+              disabled={!text.trim()}
+              onClick={() => {
+                onText(text);
+                setText('');
+                setManual(false);
+              }}
+            >
               Übernehmen
             </button>
-            <button onClick={() => setManual(false)}>Abbrechen</button>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

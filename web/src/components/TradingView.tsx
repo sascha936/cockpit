@@ -37,7 +37,7 @@ function TvEmbed({ script, config, height, label }: { script: string; config: Re
     const copy = document.createElement('div');
     copy.className = 'tradingview-widget-copyright';
     copy.innerHTML =
-      '<a href="https://de.tradingview.com/" rel="noopener nofollow" target="_blank">Charts &amp; Daten von TradingView</a>';
+      '<a href="https://de.tradingview.com/" rel="noopener nofollow" target="_blank">Daten von TradingView</a>';
     el.appendChild(copy);
     const s = document.createElement('script');
     s.src = BASE + script;
@@ -57,24 +57,6 @@ function TvEmbed({ script, config, height, label }: { script: string; config: Re
 }
 
 const common = (theme: 'light' | 'dark') => ({ colorTheme: theme, isTransparent: true, locale: 'de_DE' });
-
-export function TvTickerTape({ items }: { items: WatchItem[] }) {
-  const theme = useTvTheme();
-  if (!items.length) return null;
-  return (
-    <TvEmbed
-      script="embed-widget-ticker-tape.js"
-      height={46}
-      label="TradingView Ticker-Leiste"
-      config={{
-        ...common(theme),
-        symbols: items.map((w) => ({ proName: guessTvSymbol(w), title: w.name })),
-        showSymbolLogo: true,
-        displayMode: 'adaptive',
-      }}
-    />
-  );
-}
 
 export function TvMarketOverview({ items }: { items: WatchItem[] }) {
   const theme = useTvTheme();
@@ -96,18 +78,6 @@ export function TvMarketOverview({ items }: { items: WatchItem[] }) {
         showFloatingTooltip: false,
         tabs: [tab('Watchlist', items), ...(important.length ? [tab('Wichtig', important)] : [])],
       }}
-    />
-  );
-}
-
-export function TvMiniChart({ item }: { item: WatchItem }) {
-  const theme = useTvTheme();
-  return (
-    <TvEmbed
-      script="embed-widget-mini-symbol-overview.js"
-      height={220}
-      label={`TradingView Mini-Chart ${item.name}`}
-      config={{ ...common(theme), symbol: guessTvSymbol(item), width: '100%', height: 220, dateRange: '1M', autosize: false, chartOnly: false, noTimeScale: false }}
     />
   );
 }

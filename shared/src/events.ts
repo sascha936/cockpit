@@ -1,5 +1,5 @@
 /** Einheitliches Terminformat für alle Quellen. */
-export type EventSource = 'scriptable' | 'google' | 'ics' | 'demo';
+export type EventSource = 'scriptable' | 'google' | 'ics';
 
 export interface CalEvent {
   /** Eindeutige ID der Quelle (bei Serien für alle Vorkommen gleich) */
@@ -42,7 +42,7 @@ function toIso(v: unknown): string | null {
 export function parseEventJson(text: string, source: EventSource = 'scriptable'): CalEvent[] {
   let obj: unknown;
   try {
-    obj = JSON.parse(text.trim().replace(/^﻿/, ''));
+    obj = JSON.parse(text.trim().replace(/^\uFEFF/, ''));
   } catch {
     throw new Error('Kein gültiges JSON. Bitte den kompletten Export aus Scriptable einfügen.');
   }
@@ -102,36 +102,4 @@ export function mergeEvents(...lists: CalEvent[][]): CalEvent[] {
       if (!map.has(k)) map.set(k, e);
     }
   return sortEvents([...map.values()]);
-}
-
-/** Demo-Termine relativ zu "jetzt", damit sofort etwas zu sehen ist. */
-export function demoEvents(now = new Date()): CalEvent[] {
-  const at = (days: number, h: number, m = 0) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + days);
-    d.setHours(h, m, 0, 0);
-    return d.toISOString();
-  };
-  const day = (days: number) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + days);
-    d.setHours(0, 0, 0, 0);
-    return d.toISOString();
-  };
-  const ev = (id: string, title: string, start: string, end: string, extra: Partial<CalEvent> = {}): CalEvent => ({
-    id: `demo-${id}`, title, start, end, allDay: false, source: 'demo', calendar: 'Demo', ...extra,
-  });
-  return [
-    ev('1', 'Zahnarzt', at(0, 16, 30), at(0, 17, 15), { location: 'Praxis am Markt' }),
-    ev('2', 'Fußball Training', at(1, 19), at(1, 20, 30), { location: 'Sportplatz' }),
-    ev('3', 'Elternabend – Rückmeldung bis spätestens ' + shortDate(new Date(Date.parse(at(2, 12)))), at(4, 19), at(4, 21)),
-    ev('4', 'Fußball Spiel gegen FC Beispiel', at(5, 15), at(5, 17), { location: 'Auswärts' }),
-    ev('5', 'Geburtstag Oma', day(6), day(7), { allDay: true }),
-    ev('6', 'Team-Meeting', at(3, 10), at(3, 11), { notes: 'Bitte RSVP im Teamkanal' }),
-    ev('7', 'Konzert', at(9, 20), at(9, 23), { notes: 'Frist für Ticketabholung 12:00' }),
-  ];
-}
-
-function shortDate(d: Date): string {
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
 }

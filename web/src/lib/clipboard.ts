@@ -54,7 +54,7 @@ export function readFileText(file: File): Promise<string> {
       const buf = r.result as ArrayBuffer;
       // UTF-8 versuchen, bei Ersatzzeichen Windows-1252 (Excel-Exporte)
       let text = new TextDecoder('utf-8').decode(buf);
-      if (text.includes('�')) {
+      if (text.includes('\uFFFD')) {
         try {
           text = new TextDecoder('windows-1252').decode(buf);
         } catch {

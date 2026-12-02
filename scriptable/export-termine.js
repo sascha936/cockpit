@@ -3,7 +3,7 @@
 // icon-color: purple; icon-glyph: file-export;
 /* global importModule, Script, Pasteboard, Alert, config */
 // ---------------------------------------------------------------
-// iPhone-Cockpit – Termine für die Web-App exportieren
+// Cockpit – Termine für die Web-App exportieren
 // Kopiert deine nächsten Termine als JSON in die Zwischenablage.
 // Danach in der Web-App: Termine → „Aus Scriptable einfügen“.
 // Die Daten bleiben auf deinem Gerät (nur Zwischenablage).
@@ -34,13 +34,13 @@ async function main() {
     if (d > 0 && d <= 365) days = d;
   }
 
-  const { events, demo, hint } = await lib.getEvents(cfg, now, days);
+  const { events, denied, hint } = await lib.getEvents(cfg, now, days);
   const list = events.map((e) => (withNotes ? e : { ...e, notes: undefined }));
   const json = JSON.stringify(lib.makeEventExport(list, now));
   Pasteboard.copy(json);
 
-  const msg = `${list.length} Termine (nächste ${days} Tage) sind in der Zwischenablage.\n\nJetzt die Web-App öffnen → Termine → „Aus Scriptable einfügen“.` + (demo ? `\n\n${hint}` : '');
-  if (interactive) await lib.showAlert('Kopiert ✅', msg);
+  const msg = denied ? hint : `${list.length} Termine der nächsten ${days} Tage. In der Web-App unter Termine „Einfügen“ wählen.`;
+  if (interactive) await lib.showAlert(denied ? 'Kein Kalenderzugriff' : 'Kopiert', msg);
   Script.setShortcutOutput(json);
 }
 

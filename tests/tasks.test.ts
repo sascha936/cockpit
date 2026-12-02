@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultConfig, validateConfig } from '../shared/src/config';
+import { testConfig } from './helpers';
 import type { CalEvent } from '../shared/src/events';
 import {
   buildActionItems,
@@ -19,7 +20,7 @@ const ev = (title: string, start: string, extra: Partial<CalEvent> = {}): CalEve
   title,
   start: new Date(start).toISOString(),
   allDay: false,
-  source: 'demo',
+  source: 'scriptable',
   ...extra,
 });
 
@@ -76,7 +77,7 @@ describe('Fristen aus Text', () => {
 });
 
 describe('Regeln', () => {
-  const rule = defaultConfig().rules[0];
+  const rule = testConfig().rules[0];
   it('Frist 2 Tage vorher', () => {
     const d = ruleDeadline(rule, new Date('2026-11-25T19:00:00+01:00'));
     expect(d.toISOString()).toBe(new Date('2026-11-23T19:00:00+01:00').toISOString());
@@ -96,7 +97,7 @@ describe('Regeln', () => {
 
 describe('Aufgabenliste', () => {
   const now = new Date('2026-11-19T12:00:00+01:00');
-  const cfg = defaultConfig();
+  const cfg = testConfig();
   const events = [
     ev('Fußball Training', '2026-11-20T19:00:00+01:00'),
     ev('Elternabend', '2026-11-26T19:00:00+01:00', { notes: 'Rückmeldung bis spätestens 22.11.' }),
@@ -189,7 +190,7 @@ describe('Erinnerungen', () => {
     expect(reminderTimes(new Date('2026-11-19T10:00:00+01:00'), [180], now)).toEqual([]);
   });
   it('planReminders mit stabilen IDs', () => {
-    const items = buildActionItems([ev('Fußball', '2026-11-25T19:00:00+01:00')], defaultConfig(), { now });
+    const items = buildActionItems([ev('Fußball', '2026-11-25T19:00:00+01:00')], testConfig(), { now });
     const plan = planReminders(items, [2880, 1440, 180], now, (d) => d.toISOString());
     expect(plan.map((p) => p.id)).toEqual([`${items[0].id}#2880`, `${items[0].id}#1440`, `${items[0].id}#180`]);
     expect(plan[0].title).toContain('Beim Fußball anmelden');

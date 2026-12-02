@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { defaultConfig, validateConfig } from '../shared/src/config';
-import { loadMarket } from '../shared/src/market';
+import { validateConfig } from '../shared/src/config';
+import { loadCandles, loadMarket, loadStats, seriesChange } from '../shared/src/market';
+import { testConfig } from './helpers';
 import {
-  checkThresholds, createAlphaVantageProvider, createFinnhubProvider, createMockProvider, createProvider,
-  friendlyError, guessCurrency, guessTvSymbol, ProviderError, topNews, type HttpGet, type Quote,
+  checkThresholds, createAlphaVantageProvider, createFinnhubProvider, createProvider, createTwelveDataProvider, trimCandles,
+  friendlyError, guessCurrency, guessTvSymbol, ProviderError, topNews, type Candle, type HttpGet, type Quote, type StockProvider,
 } from '../shared/src/stocks';
 
 const now = new Date('2026-11-19T15:00:00Z');
@@ -25,26 +26,45 @@ function fakeHttp(routes: Record<string, { status?: number; json: unknown } | ((
   return f;
 }
 
-describe('Mock-Provider', () => {
-  const p = createMockProvider({ now: () => now });
-  it('liefert stabile, plausible Kurse', async () => {
-    const a = await p.quote('AAPL');
-    const b = await p.quote('AAPL');
-    expect(a).toEqual(b);
-    expect(a.price).toBeGreaterThan(0);
-    expect(Math.abs(a.changePercent)).toBeLessThan(5);
-    expect(a.price).toBeCloseTo(a.prevClose * (1 + a.changePercent / 100), 1);
-  });
-  it('liefert Demo-News und Suche (auch per ISIN)', async () => {
-    const n = await p.news('NVDA', now, now);
-    expect(n).toHaveLength(5);
-    expect(n[0].headline).toMatch(/^\[Demo\]/);
-    expect((await p.search('micro'))[0].symbol).toBe('MSFT');
-    expect((await p.search('US0378331005'))[0].symbol).toBe('AAPL');
-  });
-  it('createProvider fällt ohne Key auf Demo zurück', () => {
-    expect(createProvider('finnhub', '', fakeHttp({})).name).toBe('mock');
-    expect(createProvider('finnhub', 'k', fakeHttp({})).name).toBe('finnhub');
+/** Test-Doppel einer Datenquelle (nur in Tests) */
+function stubProvider(opts: { fail?: ProviderError; name?: 'finnhub' | 'twelvedata' } = {}): StockProvider & { calls: number } {
+  const p = {
+    name: opts.name ?? 'finnhub',
+    label: 'Stub',
+    calls: 0,
+    async quote(symbol: string): Promise<Quote> {
+      p.calls++;
+      if (opts.fail) throw opts.fail;
+      const base = symbol.charCodeAt(0) + 100;
+      return { symbol, price: base * 1.01, change: base * 0.01, changePercent: 1, prevClose: base, time: now.getTime(), currency: 'USD' };
+    },
+    async news(symbol: string) {
+      p.calls++;
+      if (opts.fail) throw opts.fail;
+      return [0, 1, 2, 3, 4].map((i) => ({ id: `${symbol}${i}`, symbol, headline: `${symbol} Meldung ${i}`, source: 'Q', url: 'https://n', datetime: now.getTime() - i * 3600000 }));
+    },
+    async search() {
+      return [];
+    },
+    async candles(): Promise<Candle[]> {
+      p.calls++;
+      if (opts.fail) throw opts.fail;
+      return [{ t: 1, c: 10 }, { t: 2, c: 11 }];
+    },
+    async stats() {
+      p.calls++;
+      return { beta: 1.1 };
+    },
+  };
+  return p;
+}
+
+describe('Datenquelle wählen', () => {
+  it('ohne Key gibt es keine Datenquelle', () => {
+    expect(createProvider('finnhub', '', fakeHttp({}))).toBeNull();
+    expect(createProvider('finnhub', 'k', fakeHttp({}))!.name).toBe('finnhub');
+    expect(createProvider('twelvedata', 'k', fakeHttp({}))!.name).toBe('twelvedata');
+    expect(createProvider('alphavantage', 'k', fakeHttp({}))!.name).toBe('alphavantage');
   });
 });
 
@@ -91,7 +111,7 @@ describe('Alpha Vantage', () => {
 });
 
 describe('Schwellen & News-Auswahl', () => {
-  const cfg = defaultConfig(); // AAPL wichtig (2 %), NVDA wichtig (4 %), MSFT nicht wichtig
+  const cfg = testConfig(); // AAPL wichtig (2 %), NVDA wichtig (4 %), MSFT nicht wichtig
   const q = (cp: number): Quote => ({ symbol: '', price: 1, change: 0, changePercent: cp, prevClose: 1, time: 0 });
   it('meldet nur wichtige Aktien über ihrer Schwelle', () => {
     const a = checkThresholds(cfg.watchlist, { AAPL: q(-2.5), NVDA: q(3.9), MSFT: q(10) }, cfg);
@@ -115,33 +135,32 @@ describe('Schwellen & News-Auswahl', () => {
     expect(guessCurrency({ symbol: 'AAPL' })).toBe('USD');
   });
   it('freundliche Fehlertexte', () => {
-    expect(friendlyError(new ProviderError('ratelimit', ''))).toMatch(/Limit/);
-    expect(friendlyError(new Error('x'))).toMatch(/gespeicherte/);
+    expect(friendlyError(new ProviderError('ratelimit', ''))).toBe('Abruflimit erreicht. Gespeicherte Werte werden angezeigt.');
+    expect(friendlyError(new Error('x'))).toMatch(/Erneut versuchen/);
   });
 });
 
 describe('Laden mit Zwischenspeicher', () => {
-  const cfg = defaultConfig();
+  const cfg = testConfig();
   it('nutzt frischen Cache ohne Abruf', async () => {
-    const first = await loadMarket(createMockProvider({ now: () => now }), cfg, null, { now, withNews: true });
+    const p = stubProvider();
+    const first = await loadMarket(p, cfg, null, { now, withNews: true });
     expect(Object.keys(first.quotes)).toEqual(['AAPL', 'MSFT', 'NVDA', 'SAP']);
     expect(Object.keys(first.news)).toEqual(['AAPL', 'NVDA']);
     expect(first.news.AAPL).toHaveLength(3);
-    const http = fakeHttp({});
-    const fh = createFinnhubProvider('K', http);
-    // anderer Provider → Cache wird verworfen; gleicher Provider-Name simulieren
-    const res = await loadMarket(fh, cfg, { ...first.cache, provider: 'finnhub' }, { now: new Date(now.getTime() + 60000), withNews: true });
-    expect(http.calls).toHaveLength(0);
+    const calls = p.calls;
+    const res = await loadMarket(p, cfg, first.cache, { now: new Date(now.getTime() + 60000), withNews: true });
+    expect(p.calls).toBe(calls);
     expect(res.quotes.AAPL).toEqual(first.quotes.AAPL);
   });
   it('bei Rate-Limit: alte Werte + Hinweis, keine weiteren Abrufe', async () => {
-    const old = await loadMarket(createMockProvider({ now: () => now }), cfg, null, { now });
+    const old = await loadMarket(stubProvider(), cfg, null, { now });
     const http = fakeHttp({ '/quote': { status: 429, json: {} } });
     const later = new Date(now.getTime() + 3 * 3600000);
-    const res = await loadMarket(createFinnhubProvider('K', http), cfg, { ...old.cache, provider: 'finnhub' }, { now: later });
+    const res = await loadMarket(createFinnhubProvider('K', http), cfg, old.cache, { now: later });
     expect(http.calls).toHaveLength(1);
     expect(res.stale.sort()).toEqual(['AAPL', 'MSFT', 'NVDA', 'SAP']);
-    expect(res.messages[0]).toMatch(/Limit/);
+    expect(res.messages[0]).toMatch(/Abruflimit/);
     expect(res.quotes.MSFT).toEqual(old.quotes.MSFT);
   });
   it('unbekanntes Kürzel: Hinweis, Rest lädt weiter', async () => {
@@ -149,12 +168,85 @@ describe('Laden mit Zwischenspeicher', () => {
     const res = await loadMarket(createFinnhubProvider('K', http), cfg, null, { now });
     expect(Object.keys(res.quotes).sort()).toEqual(['AAPL', 'NVDA', 'SAP']);
     expect(res.messages[0]).toMatch(/^MSFT:/);
-    expect(res.quotes.AAPL.currency).toBe('USD');
   });
   it('anderer Provider verwirft Cache; entfernte Kürzel verschwinden', async () => {
-    const r1 = await loadMarket(createMockProvider({ now: () => now }), cfg, null, { now });
+    const r1 = await loadMarket(stubProvider(), cfg, null, { now });
     const cfg2 = validateConfig({ ...cfg, watchlist: [{ symbol: 'AAPL', name: 'Apple', important: false }] }).config;
-    const r2 = await loadMarket(createMockProvider({ now: () => now }), cfg2, r1.cache, { now });
+    const r2 = await loadMarket(stubProvider(), cfg2, r1.cache, { now });
     expect(Object.keys(r2.cache.quotes)).toEqual(['AAPL']);
+    const r3 = await loadMarket(stubProvider({ name: 'twelvedata' }), cfg2, r2.cache, { now });
+    expect(r3.cache.provider).toBe('twelvedata');
+  });
+});
+
+describe('Kursverlauf', () => {
+  it('Twelve Data: Zeitreihe mit Börsen-Zeitzone, 1T nur letzter Handelstag', async () => {
+    const http = fakeHttp({
+      time_series: {
+        json: {
+          meta: { exchange_timezone: 'America/New_York' },
+          status: 'ok',
+          values: [
+            { datetime: '2026-11-18 15:55:00', close: '191.0' },
+            { datetime: '2026-11-18 09:30:00', close: '188.0' },
+            { datetime: '2026-11-17 15:55:00', close: '187.0' },
+          ],
+        },
+      },
+    });
+    const c = await createTwelveDataProvider('K', http).candles('AAPL', '1T', now);
+    expect(c.map((x) => x.c)).toEqual([188, 191]);
+    expect(new Date(c[0].t).toISOString()).toBe('2026-11-18T14:30:00.000Z');
+    expect(http.calls[0]).toContain('interval=5min');
+  });
+  it('Twelve Data: Fehlercodes', async () => {
+    const p = (code: number) => createTwelveDataProvider('K', fakeHttp({ time_series: { json: { status: 'error', code, message: 'x' } } }));
+    await expect(p(429).candles('A', '1M', now)).rejects.toMatchObject({ kind: 'ratelimit' });
+    await expect(p(401).candles('A', '1M', now)).rejects.toMatchObject({ kind: 'auth' });
+    await expect(p(404).candles('A', '1M', now)).rejects.toMatchObject({ kind: 'nodata' });
+  });
+  it('Twelve Data: Kurs und Kennzahlen', async () => {
+    const http = fakeHttp({
+      '/quote': { json: { close: '100.5', previous_close: '100', change: '0.5', percent_change: '0.5', open: '99', high: '101', low: '98', volume: '1200', exchange: 'NASDAQ', currency: 'USD', fifty_two_week: { low: '80', high: '120' } } },
+    });
+    const p = createTwelveDataProvider('K', http);
+    expect(await p.quote('AAPL')).toMatchObject({ price: 100.5, changePercent: 0.5, currency: 'USD' });
+    expect(await p.stats('AAPL')).toMatchObject({ week52High: 120, week52Low: 80, volume: 1200, exchange: 'NASDAQ' });
+  });
+  it('Finnhub: Kursverlauf im Gratis-Tarif → verständlicher Hinweis', async () => {
+    const p = createFinnhubProvider('K', fakeHttp({ '/stock/candle': { status: 403, json: { error: "You don't have access to this resource." } } }));
+    await expect(p.candles('AAPL', '1M', now)).rejects.toMatchObject({ kind: 'plan' });
+    expect(friendlyError(new ProviderError('plan', ''))).toMatch(/kostenlosen Tarif/);
+  });
+  it('Finnhub: Kennzahlen', async () => {
+    const p = createFinnhubProvider('K', fakeHttp({ '/stock/metric': { json: { metric: { '52WeekHigh': 200, '52WeekLow': 150, marketCapitalization: 2850000, peTTM: 31.2, beta: 1.2 } } } }));
+    expect(await p.stats('AAPL')).toMatchObject({ week52High: 200, marketCapMio: 2850000, pe: 31.2, beta: 1.2 });
+  });
+  it('trimCandles filtert Zeitraum und sortiert', () => {
+    const day = 86400000;
+    const c = [{ t: now.getTime() - 40 * day, c: 1 }, { t: now.getTime() - 2 * day, c: 3 }, { t: now.getTime() - 10 * day, c: 2 }];
+    expect(trimCandles(c, '1M', now).map((x) => x.c)).toEqual([2, 3]);
+    expect(trimCandles(c, 'Max', now).map((x) => x.c)).toEqual([1, 2, 3]);
+  });
+  it('loadCandles nutzt Cache und fällt bei Fehler auf gespeicherte Werte zurück', async () => {
+    const ok = stubProvider();
+    const r1 = await loadCandles(ok, 'AAPL', '1M', null, { now });
+    expect(r1.value).toHaveLength(2);
+    const calls = ok.calls;
+    await loadCandles(ok, 'AAPL', '1M', r1.cache, { now });
+    expect(ok.calls).toBe(calls);
+    const bad = stubProvider({ fail: new ProviderError('network', '') });
+    const r2 = await loadCandles(bad, 'AAPL', '1M', r1.cache, { now: new Date(now.getTime() + 2 * 86400000) });
+    expect(r2.value).toHaveLength(2);
+    expect(r2.stale).toBe(true);
+    expect(r2.message).toMatch(/Keine Verbindung/);
+    const r3 = await loadCandles(bad, 'MSFT', '1J', null, { now });
+    expect(r3.value).toBeNull();
+    expect((await loadStats(ok, 'AAPL', null, { now })).value).toEqual({ beta: 1.1 });
+  });
+  it('seriesChange', () => {
+    expect(seriesChange([{ t: 1, c: 100 }, { t: 2, c: 110 }])).toEqual({ abs: 10, pct: 10 });
+    expect(seriesChange([{ t: 1, c: 100 }], 80)!.pct).toBeCloseTo(25);
+    expect(seriesChange([])).toBeNull();
   });
 });

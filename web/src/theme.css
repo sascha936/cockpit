@@ -1,0 +1,136 @@
+/*
+ * Design-Tokens – die einzige Stelle für Farben, Abstände, Schrift, Radien und Bewegung.
+ * Raster: 4/8 pt. Eine Akzentfarbe, neutrale Graustufen mit leichtem Blaustich.
+ * Grün/Rot nur für Kursveränderung und Fristen.
+ * Die Scriptable-Widgets nutzen dieselben Farbwerte (scriptable/src/lib.entry.js → palette).
+ */
+:root {
+  /* Farben – hell */
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eceef2;
+  --surface-pressed: #e4e7ec;
+  --segment-on: #ffffff;
+  --text: #14161b;
+  --text-2: #636b78;
+  --text-3: #8c93a0;
+  --separator: #e3e6eb;
+  --accent: #2f5bd8;
+  --accent-soft: #e8eefc;
+  --on-accent: #ffffff;
+  --pos: #1e7f4f;
+  --neg: #c42b2b;
+  --neg-soft: #fbeded;
+  --snackbar-bg: #22252c;
+  --snackbar-text: #f4f5f7;
+  --snackbar-action: #a9bcff;
+  --scrim: rgba(10, 12, 16, 0.32);
+  --sheet-shadow: 0 -1px 0 rgba(10, 12, 16, 0.06), 0 -8px 24px rgba(10, 12, 16, 0.08);
+  color-scheme: light;
+
+  /* Abstände (4/8-pt-Raster) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --gutter: 16px;
+
+  /* Schrift */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-large-title: 32px;
+  --lh-large-title: 38px;
+  --fs-price: 34px;
+  --fs-title: 22px;
+  --lh-title: 28px;
+  --fs-headline: 17px;
+  --fs-body: 17px;
+  --lh-body: 22px;
+  --fs-callout: 16px;
+  --fs-subhead: 15px;
+  --lh-subhead: 20px;
+  --fs-footnote: 13px;
+  --lh-footnote: 18px;
+  --fs-caption: 11px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Formen */
+  --radius-group: 12px;
+  --radius-control: 10px;
+  --radius-sheet: 14px;
+  --hairline: 0.5px;
+  --row-min: 52px;
+  --tap: 44px;
+  --tabbar-h: 56px;
+
+  /* Bewegung */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 350ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='hell']):not([data-theme='light']) {
+    --bg: #0e0f12;
+    --surface: #16181d;
+    --surface-2: #22252c;
+    --surface-pressed: #2a2e36;
+    --segment-on: #3a3e47;
+    --text: #eceef2;
+    --text-2: #9198a5;
+    --text-3: #6b7280;
+    --separator: #2b2f37;
+    --accent: #7c9bff;
+    --accent-soft: #1d2540;
+    --on-accent: #0e0f12;
+    --pos: #4cc38a;
+    --neg: #ff6961;
+    --neg-soft: #3a2224;
+    --snackbar-bg: #eceef2;
+    --snackbar-text: #14161b;
+    --snackbar-action: #2f5bd8;
+    --scrim: rgba(0, 0, 0, 0.5);
+    --sheet-shadow: 0 -1px 0 rgba(255, 255, 255, 0.04);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dunkel'],
+:root[data-theme='dark'] {
+  --bg: #0e0f12;
+  --surface: #16181d;
+  --surface-2: #22252c;
+  --surface-pressed: #2a2e36;
+  --segment-on: #3a3e47;
+  --text: #eceef2;
+  --text-2: #9198a5;
+  --text-3: #6b7280;
+  --separator: #2b2f37;
+  --accent: #7c9bff;
+  --accent-soft: #1d2540;
+  --on-accent: #0e0f12;
+  --pos: #4cc38a;
+  --neg: #ff6961;
+  --neg-soft: #3a2224;
+  --snackbar-bg: #eceef2;
+  --snackbar-text: #14161b;
+  --snackbar-action: #2f5bd8;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --sheet-shadow: 0 -1px 0 rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -3,41 +3,40 @@
 // icon-color: blue; icon-glyph: calendar-alt;
 /* global importModule, ListWidget, Script, config, args, UITable, UITableRow, Font, Safari */
 // ---------------------------------------------------------------
-// iPhone-Cockpit – Termine-Widget
+// Cockpit – Termine (Widget)
 // Größen: klein, mittel, groß, Sperrbildschirm (rechteckig, rund, Zeile).
-// Rote Zeile oben = Termine, bei denen du noch handeln musst.
-// Im App-Modus: Liste aller kommenden Termine.
+// Rot markiert: Termine, bei denen noch etwas zu tun ist.
+// In der App: Liste aller kommenden Termine.
 // ---------------------------------------------------------------
 const lib = importModule('lib');
 
 const now = new Date();
 const { config: cfg } = await lib.loadConfig();
-const { items, events, demo, hint } = await lib.getActionItems(cfg, now);
+const { items, events, denied, hint } = await lib.getActionItems(cfg, now);
 const urgent = lib.urgentItems(items, now);
+const openKeys = new Set(items.filter((i) => !i.done && i.eventKey).map((i) => i.eventKey));
 const pal = lib.palette(cfg);
 const f = lib.fonts();
 
-function eventLine(stack, e, opts) {
+function eventRow(w, e, compact) {
   const start = new Date(e.start);
-  const flagged = items.some((i) => !i.done && i.eventKey === lib.eventKey(e));
-  const row = stack.addStack();
+  const flagged = openKeys.has(lib.eventKey(e));
+  const row = w.addStack();
   row.layoutHorizontally();
   row.centerAlignContent();
-  const when = row.addText(
-    opts.compact ? lib.formatShortWhen(start, e.allDay, now) : lib.formatEventWhen(start, e.allDay, now),
-  );
+  if (flagged) {
+    lib.addSymbol(row, 'circle.fill', 6, pal.red);
+    row.addSpacer(5);
+  }
+  const when = row.addText(compact ? lib.formatShortWhen(start, e.allDay, now) : lib.formatEventWhen(start, e.allDay, now));
   when.font = f.small;
   when.textColor = flagged ? pal.red : pal.sub;
   when.lineLimit = 1;
-  if (!opts.compact) {
-    row.addSpacer(6);
-  }
-  const box = opts.compact ? stack : row;
-  const t = box.addText((flagged ? '⚠︎ ' : '') + e.title);
-  t.font = opts.bold ? f.bodyBold : f.body;
-  t.textColor = flagged ? pal.red : pal.text;
+  const t = w.addText(e.title);
+  t.font = f.bodyBold;
+  t.textColor = pal.text;
   t.lineLimit = 1;
-  stack.addSpacer(opts.gap);
+  w.addSpacer(compact ? 4 : 6);
 }
 
 function header(w, title) {
@@ -45,51 +44,38 @@ function header(w, title) {
   h.centerAlignContent();
   const t = h.addText(title);
   t.font = f.title;
-  t.textColor = pal.accent;
+  t.textColor = pal.text;
   h.addSpacer();
-  if (demo) {
-    const d = h.addText('Demo');
-    d.font = f.tiny;
-    d.textColor = pal.sub;
+  if (urgent.length) {
+    lib.addSymbol(h, 'exclamationmark.circle.fill', 13, pal.red);
+    h.addSpacer(3);
+    const n = h.addText(String(urgent.length));
+    n.font = f.bodyBold;
+    n.textColor = pal.red;
   }
-  w.addSpacer(4);
+  w.addSpacer(8);
 }
 
-function urgentBanner(w, max) {
-  if (!urgent.length) return;
-  const b = w.addStack();
-  b.layoutVertically();
-  b.backgroundColor = pal.redBg;
-  b.cornerRadius = 8;
-  b.setPadding(4, 6, 4, 6);
-  const t = b.addText(`⚠️ ${urgent.length} offen`);
-  t.font = f.bodyBold;
-  t.textColor = pal.red;
-  for (const it of urgent.slice(0, max)) {
-    const x = b.addText(`${it.title} · ${lib.formatRelative(new Date(it.deadline), now)}`);
-    x.font = f.small;
-    x.textColor = pal.red;
-    x.lineLimit = 1;
-  }
-  w.addSpacer(6);
+function message(w, text) {
+  const t = w.addText(text);
+  t.font = f.small;
+  t.textColor = pal.sub;
 }
 
 function buildWidget(family) {
   const w = new ListWidget();
   w.backgroundColor = pal.bg;
   w.refreshAfterDate = new Date(now.getTime() + cfg.general.refreshMinutes * 60000);
+  const next = events[0];
 
   if (family === 'accessoryInline') {
-    const next = events[0];
-    w.addText(
-      (urgent.length ? `⚠️${urgent.length} · ` : '') + (next ? `${lib.formatTime(new Date(next.start))} ${next.title}` : 'Keine Termine'),
-    );
+    w.addText(next ? `${lib.formatShortWhen(new Date(next.start), next.allDay, now)} ${next.title}` : 'Keine Termine');
     return w;
   }
   if (family === 'accessoryCircular') {
     w.addSpacer();
-    const n = w.addText(urgent.length ? `⚠️${urgent.length}` : `${events.length}`);
-    n.font = Font.boldSystemFont(16);
+    const n = w.addText(String(urgent.length || events.length));
+    n.font = Font.boldSystemFont(18);
     n.centerAlignText();
     const l = w.addText(urgent.length ? 'offen' : 'Termine');
     l.font = Font.systemFont(9);
@@ -99,43 +85,26 @@ function buildWidget(family) {
   }
   if (family === 'accessoryRectangular') {
     if (urgent.length) {
-      const u = w.addText(`⚠️ ${lib.truncate(urgent[0].title, 28)}`);
+      const u = w.addText(`${urgent.length} offen · ${lib.truncate(urgent[0].title, 22)}`);
       u.font = Font.boldSystemFont(12);
       u.lineLimit = 1;
     }
     for (const e of events.slice(0, urgent.length ? 2 : 3)) {
-      const s = new Date(e.start);
-      const t = w.addText(`${lib.formatShortWhen(s, e.allDay, now)} ${e.title}`);
+      const t = w.addText(`${lib.formatShortWhen(new Date(e.start), e.allDay, now)}  ${e.title}`);
       t.font = Font.systemFont(12);
       t.lineLimit = 1;
     }
-    if (!events.length && !urgent.length) w.addText('Keine Termine');
+    if (!events.length && !urgent.length) w.addText(denied ? 'Kein Kalenderzugriff' : 'Keine Termine');
     return w;
   }
 
-  w.setPadding(12, 12, 12, 12);
-  const limits = { small: [2, 1, 3], medium: [2, 1, 4], large: [3, 3, 9], extraLarge: [3, 3, 9] }[family] || [2, 1, 4];
-  header(w, family === 'small' ? 'Termine' : 'Nächste Termine');
-  if (family !== 'small') urgentBanner(w, limits[1]);
-  else if (urgent.length) {
-    const u = w.addText(`⚠️ ${urgent.length} offen`);
-    u.font = f.bodyBold;
-    u.textColor = pal.red;
-    w.addSpacer(4);
-  }
-  const room = Math.max(1, limits[2] - (urgent.length && family !== 'small' ? Math.min(urgent.length, limits[1]) + 1 : 0));
-  if (!events.length) {
-    const t = w.addText('Keine Termine 🎉');
-    t.font = f.body;
-    t.textColor = pal.sub;
-  }
-  for (const e of events.slice(0, room)) eventLine(w, e, { compact: family === 'small', bold: false, gap: family === 'small' ? 3 : 4 });
+  w.setPadding(14, 14, 14, 14);
+  const max = { small: 3, medium: 3, large: 8, extraLarge: 8 }[family] || 3;
+  header(w, 'Termine');
+  if (denied) message(w, hint);
+  else if (!events.length) message(w, `Keine Termine in den nächsten ${cfg.general.daysAhead} Tagen.`);
+  for (const e of events.slice(0, max)) eventRow(w, e, family === 'small');
   w.addSpacer();
-  if (hint && family === 'large') {
-    const h = w.addText(hint);
-    h.font = f.tiny;
-    h.textColor = pal.sub;
-  }
   return w;
 }
 
@@ -144,23 +113,30 @@ async function showTable() {
   table.showSeparators = true;
   const head = new UITableRow();
   head.isHeader = true;
-  head.addText(`Termine (nächste ${cfg.general.daysAhead} Tage)`, hint || (demo ? 'Demo-Daten' : ''));
+  head.height = 52;
+  head.addText('Termine', hint || `Nächste ${cfg.general.daysAhead} Tage`).titleFont = Font.boldSystemFont(22);
   table.addRow(head);
   if (urgent.length) {
     const r = new UITableRow();
-    r.backgroundColor = pal.redBg;
-    r.addText(`⚠️ ${urgent.length} Aufgabe(n) offen`, 'Tippen für Details (Skript „aufgaben“)');
+    r.height = 52;
+    const c = r.addText(`${urgent.length} offene Aufgabe${urgent.length === 1 ? '' : 'n'}`, 'Öffnet „aufgaben“');
+    c.titleColor = pal.red;
     r.onSelect = () => Safari.open('scriptable:///run/' + encodeURIComponent('aufgaben'));
     r.dismissOnSelect = false;
+    table.addRow(r);
+  }
+  if (!events.length) {
+    const r = new UITableRow();
+    r.addText(denied ? 'Kein Kalenderzugriff' : 'Keine Termine', denied ? hint : '');
     table.addRow(r);
   }
   for (const e of events) {
     const r = new UITableRow();
     r.height = 60;
-    const flagged = items.some((i) => !i.done && i.eventKey === lib.eventKey(e));
-    const c = r.addText((flagged ? '⚠️ ' : '') + e.title, `${lib.formatEventWhen(new Date(e.start), e.allDay, now)}${e.location ? ' · ' + e.location : ''}`);
+    const flagged = openKeys.has(lib.eventKey(e));
+    const c = r.addText(e.title, `${lib.formatEventWhen(new Date(e.start), e.allDay, now)}${e.location ? ' · ' + e.location : ''}`);
     c.titleFont = f.bodyBold;
-    if (flagged) c.titleColor = pal.red;
+    c.subtitleColor = flagged ? pal.red : pal.sub;
     table.addRow(r);
   }
   await table.present(false);
@@ -169,7 +145,6 @@ async function showTable() {
 if (config.runsInWidget || config.runsInAccessoryWidget) {
   Script.setWidget(buildWidget(lib.familyOf(config)));
 } else if (config.runsInApp) {
-  // In der App: Liste aller Termine (Widget-Vorschau mit Parameter ?vorschau=1)
   if (args.queryParameters && args.queryParameters.vorschau) await buildWidget('medium').presentMedium();
   await showTable();
 } else {

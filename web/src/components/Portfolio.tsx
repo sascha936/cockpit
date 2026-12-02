@@ -1,21 +1,14 @@
 import { useEffect, useState } from 'react';
-import {
-  computePortfolio,
-  formatMoney,
-  formatNumber,
-  formatPercent,
-  formatPrice,
-  type Holding,
-  type MarketResult,
-} from '../../../shared/src/index';
+import { FileUp, RefreshCw } from 'lucide-react';
+import { computePortfolio, formatMoney, formatNumber, formatPercent, formatPrice, type Holding, type MarketResult } from '../../../shared/src/index';
 import { loadPortfolioQuotes } from '../lib/market';
 import { updateConfig, updateLocal, useAppState } from '../lib/store';
 import { CsvImport } from './CsvImport';
-import { useToast } from './ui';
+import { changeClass, Empty, Section, useSnackbar } from './ui';
 
 export function Portfolio() {
   const s = useAppState();
-  const toast = useToast();
+  const snack = useSnackbar();
   const [importing, setImporting] = useState(false);
   const [res, setRes] = useState<MarketResult | null>(null);
   const holdings = s.local.holdings;
@@ -32,93 +25,102 @@ export function Portfolio() {
   const save = (list: Holding[], mode: 'ersetzen' | 'ergaenzen') => {
     updateLocal((l) => ({ ...l, holdings: mode === 'ersetzen' ? list : [...l.holdings, ...list] }));
     setImporting(false);
-    toast(`✅ ${list.length} Positionen gespeichert (nur auf diesem Gerät)`);
+    snack(list.length === 1 ? '1 Position gespeichert' : `${list.length} Positionen gespeichert`);
   };
+
+  if (importing) return <CsvImport onDone={save} onCancel={() => setImporting(false)} />;
+
+  if (!holdings.length)
+    return (
+      <Section title="Depot">
+        <Empty title="Kein Depot hinterlegt" text="Optional: CSV-Export des Brokers importieren, um Wert, Gewinn/Verlust und Anteile zu sehen. Die Daten bleiben auf diesem Gerät.">
+          <button className="btn" onClick={() => setImporting(true)}>
+            <FileUp size={18} strokeWidth={1.75} aria-hidden />
+            CSV importieren
+          </button>
+        </Empty>
+      </Section>
+    );
 
   return (
     <>
-      <h2>Mein Depot</h2>
-      {importing ? (
-        <CsvImport onDone={save} onCancel={() => setImporting(false)} />
-      ) : holdings.length === 0 ? (
-        <div className="card">
-          <p>Optional: Importiere eine CSV-Datei aus deinem Broker, um Wert, Gewinn/Verlust und Anteile zu sehen. Die Daten bleiben nur auf diesem Gerät.</p>
-          <button className="primary" onClick={() => setImporting(true)}>📄 CSV importieren</button>
-        </div>
-      ) : (
-        <>
-          <div className="card">
-            <div className="spread">
-              <span className="sub">Gesamtwert</span>
-              <b style={{ fontSize: 24 }}>{formatMoney(pf.totalValue)}</b>
-            </div>
+      <Section
+        title="Depot"
+        action={
+          <button className="section-link" onClick={() => setImporting(true)}>
+            Importieren
+          </button>
+        }
+        foot={`USD-Kurse umgerechnet mit 1 $ = ${formatNumber(s.local.usdToEur, 4)} €.${pf.missingPrices ? ` ${pf.missingPrices} Position(en) ohne Kurs.` : ''}`}
+      >
+        <div className="row">
+          <div className="row-main">
+            <div className="row-sub" style={{ marginTop: 0 }}>Gesamtwert</div>
+            <div className="price-big" style={{ fontSize: 28, lineHeight: '34px' }}>{formatMoney(pf.totalValue)}</div>
             {pf.totalPlPercent !== null && (
-              <div className="spread">
-                <span className="sub">Gewinn/Verlust</span>
-                <b className={pf.totalPl >= 0 ? 'green-text' : 'red-text'}>
-                  {formatMoney(pf.totalPl)} ({formatPercent(pf.totalPlPercent)})
-                </b>
+              <div className={`quote-change ${changeClass(pf.totalPl)}`}>
+                {formatMoney(pf.totalPl)} ({formatPercent(pf.totalPlPercent)})
               </div>
             )}
-            {pf.missingPrices > 0 && <p className="sub small">{pf.missingPrices} Position(en) ohne Kurs (Ticker fehlt oder nicht verfügbar).</p>}
-            <p className="sub small">USD-Kurse umgerechnet mit 1 $ = {formatNumber(s.local.usdToEur, 4)} € (Einstellungen).</p>
           </div>
-          <div className="scroll-x card" style={{ padding: 8 }}>
-            <table className="grid">
-              <thead>
-                <tr>
-                  <th>Position</th>
-                  <th className="num">Wert</th>
-                  <th className="num">G/V</th>
-                  <th className="num">Anteil</th>
+          <button className="icon-btn" aria-label="Depotkurse aktualisieren" onClick={() => loadPortfolioQuotes(symbols, true).then(setRes)}>
+            <RefreshCw size={20} strokeWidth={1.75} />
+          </button>
+        </div>
+        <div className="scroll-x">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th className="r">Wert</th>
+                <th className="r">G/V</th>
+                <th className="r">Anteil</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pf.positions.map((p) => (
+                <tr key={p.holding.id}>
+                  <td>
+                    <div>{p.holding.name}</div>
+                    <div className="news-meta">
+                      {formatNumber(p.holding.quantity, p.holding.quantity % 1 ? 4 : 0)} × {p.price !== undefined ? formatPrice(p.price, p.priceCurrency) : '–'}
+                      {p.holding.symbol ? ` · ${p.holding.symbol}` : ''}
+                    </div>
+                    {p.holding.symbol && !s.config.watchlist.some((w) => w.symbol === p.holding.symbol) && (
+                      <button
+                        className="section-link"
+                        style={{ fontSize: 'var(--fs-footnote)', marginTop: 4 }}
+                        onClick={() => {
+                          updateConfig((c) => ({ ...c, watchlist: [...c.watchlist, { symbol: p.holding.symbol!, name: p.holding.name, important: false, ...(p.holding.isin ? { isin: p.holding.isin } : {}) }] }));
+                          snack('Zur Watchlist hinzugefügt');
+                        }}
+                      >
+                        Zur Watchlist
+                      </button>
+                    )}
+                  </td>
+                  <td className="r">{p.value !== undefined ? formatMoney(p.value) : '–'}</td>
+                  <td className={`r ${changeClass(p.pl)}`}>
+                    {p.pl !== undefined ? formatMoney(p.pl) : '–'}
+                    <div className="news-meta" style={{ color: 'inherit' }}>{p.plPercent !== undefined ? formatPercent(p.plPercent) : ''}</div>
+                  </td>
+                  <td className="r">{p.share !== undefined ? `${formatNumber(p.share, 1)} %` : '–'}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {pf.positions.map((p) => (
-                  <tr key={p.holding.id}>
-                    <td>
-                      <b>{p.holding.name}</b>
-                      <div className="sub small">
-                        {formatNumber(p.holding.quantity, p.holding.quantity % 1 ? 4 : 0)} × {p.price !== undefined ? formatPrice(p.price, p.priceCurrency) : '–'}
-                        {p.holding.symbol ? ` · ${p.holding.symbol}` : ''}
-                      </div>
-                      {p.holding.symbol && !s.config.watchlist.some((w) => w.symbol === p.holding.symbol) && (
-                        <button
-                          className="small"
-                          onClick={() => {
-                            updateConfig((c) => ({ ...c, watchlist: [...c.watchlist, { symbol: p.holding.symbol!, name: p.holding.name, important: false, ...(p.holding.isin ? { isin: p.holding.isin } : {}) }] }));
-                            toast('Zur Watchlist hinzugefügt');
-                          }}
-                        >
-                          + Watchlist
-                        </button>
-                      )}
-                    </td>
-                    <td className="num">{p.value !== undefined ? formatMoney(p.value) : '–'}</td>
-                    <td className={`num ${p.pl === undefined ? '' : p.pl >= 0 ? 'green-text' : 'red-text'}`}>
-                      {p.pl !== undefined ? formatMoney(p.pl) : '–'}
-                      <div className="small">{p.plPercent !== undefined ? formatPercent(p.plPercent) : ''}</div>
-                    </td>
-                    <td className="num">{p.share !== undefined ? `${formatNumber(p.share, 1)} %` : '–'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="row">
-            <button onClick={() => setImporting(true)}>📄 Neu importieren</button>
-            <button onClick={() => loadPortfolioQuotes(symbols, true).then(setRes)}>↻ Kurse</button>
-            <button
-              className="danger"
-              onClick={() => {
-                if (confirm('Alle Bestände von diesem Gerät löschen?')) updateLocal((l) => ({ ...l, holdings: [] }));
-              }}
-            >
-              Bestände löschen
-            </button>
-          </div>
-        </>
-      )}
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+      <div style={{ padding: 'var(--s2) var(--s1) 0' }}>
+        <button
+          className="btn plain destructive"
+          onClick={() => {
+            if (confirm('Alle Depotpositionen von diesem Gerät löschen?')) updateLocal((l) => ({ ...l, holdings: [] }));
+          }}
+        >
+          Depot löschen
+        </button>
+      </div>
     </>
   );
 }

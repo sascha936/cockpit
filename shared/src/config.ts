@@ -4,10 +4,10 @@
  * Diese Datei enthält KEINE persönlichen Daten, nur Struktur + Beispielwerte.
  */
 
-export const CONFIG_VERSION = 1;
+export const CONFIG_VERSION = 2;
 
 export type Theme = 'auto' | 'hell' | 'dunkel';
-export type ProviderName = 'mock' | 'finnhub' | 'alphavantage';
+export type ProviderName = 'finnhub' | 'twelvedata' | 'alphavantage';
 export type MatchField = 'titel' | 'titel+notizen';
 
 export interface Rule {
@@ -72,7 +72,10 @@ export interface CockpitConfig {
     dailyTime: string;
   };
   stocks: {
+    /** Datenquelle für Kurse und Nachrichten */
     provider: ProviderName;
+    /** Datenquelle für den Kursverlauf (Chart) */
+    chartProvider: ProviderName;
     /** Anzahl Schlagzeilen pro wichtiger Aktie (3–5) */
     newsPerStock: number;
     /** News der letzten N Tage */
@@ -101,26 +104,10 @@ export function defaultConfig(): CockpitConfig {
     general: { theme: 'auto', refreshMinutes: 30, daysAhead: 14, keywordLeadHours: 24 },
     calendars: { include: [] },
     keywords: [...DEFAULT_KEYWORDS],
-    rules: [
-      {
-        id: 'fussball',
-        name: 'Fußball-Anmeldung',
-        contains: ['Fußball', 'Fussball'],
-        matchIn: 'titel',
-        action: 'Beim Fußball anmelden',
-        daysBefore: 2,
-        hoursBefore: 0,
-        enabled: true,
-      },
-    ],
+    rules: [],
     reminders: { offsetsMinutes: [2880, 1440, 180], dailyTime: '08:00' },
-    stocks: { provider: 'mock', newsPerStock: 3, newsDays: 3, defaultThresholdPercent: 3 },
-    watchlist: [
-      { symbol: 'AAPL', name: 'Apple', tvSymbol: 'NASDAQ:AAPL', important: true, thresholdPercent: 2, currency: 'USD' },
-      { symbol: 'MSFT', name: 'Microsoft', tvSymbol: 'NASDAQ:MSFT', important: false, currency: 'USD' },
-      { symbol: 'NVDA', name: 'NVIDIA', tvSymbol: 'NASDAQ:NVDA', important: true, thresholdPercent: 4, currency: 'USD' },
-      { symbol: 'SAP', name: 'SAP (US-Listing)', tvSymbol: 'XETR:SAP', important: false, currency: 'USD' },
-    ],
+    stocks: { provider: 'finnhub', chartProvider: 'twelvedata', newsPerStock: 3, newsDays: 3, defaultThresholdPercent: 3 },
+    watchlist: [],
   };
 }
 
@@ -231,6 +218,15 @@ export function migrateConfig(raw: Record<string, unknown>, w: string[]): Record
     delete out.theme;
     out.version = 1;
     w.push('Konfiguration von Version 0 auf 1 aktualisiert');
+  }
+  if (v <= 1 && (out.version as number) <= 1) {
+    // Version 1 → 2: Demo-Datenquelle entfällt, eigene Datenquelle für Charts
+    const st = isObj(out.stocks) ? { ...out.stocks } : {};
+    if (st.provider === 'mock' || st.provider === undefined) st.provider = 'finnhub';
+    if (st.chartProvider === undefined) st.chartProvider = 'twelvedata';
+    out.stocks = st;
+    out.version = 2;
+    if (v === 1) w.push('Konfiguration von Version 1 auf 2 aktualisiert');
   } else if (v > CONFIG_VERSION) {
     w.push(`Konfiguration hat neuere Version ${v}; unbekannte Felder werden ignoriert`);
   }
@@ -264,8 +260,9 @@ export function validateConfig(input: unknown): ValidationResult {
   }
   const dailyTime = typeof rem.dailyTime === 'string' && TIME_RE.test(rem.dailyTime) ? rem.dailyTime : d.reminders.dailyTime;
 
-  const provider: ProviderName =
-    st.provider === 'finnhub' || st.provider === 'alphavantage' || st.provider === 'mock' ? st.provider : d.stocks.provider;
+  const isProv = (x: unknown): x is ProviderName => x === 'finnhub' || x === 'twelvedata' || x === 'alphavantage';
+  const provider: ProviderName = isProv(st.provider) ? st.provider : d.stocks.provider;
+  const chartProvider: ProviderName = isProv(st.chartProvider) ? st.chartProvider : d.stocks.chartProvider;
 
   const rules = Array.isArray(raw.rules)
     ? raw.rules.map((r, i) => normalizeRule(r, i, w)).filter((r): r is Rule => r !== null)
@@ -301,6 +298,7 @@ export function validateConfig(input: unknown): ValidationResult {
     reminders: { offsetsMinutes: offsets, dailyTime },
     stocks: {
       provider,
+      chartProvider,
       newsPerStock: num(st.newsPerStock, d.stocks.newsPerStock, 1, 5, 'stocks.newsPerStock', w),
       newsDays: num(st.newsDays, d.stocks.newsDays, 1, 30, 'stocks.newsDays', w),
       defaultThresholdPercent: num(st.defaultThresholdPercent, d.stocks.defaultThresholdPercent, 0.1, 100, 'stocks.defaultThresholdPercent', w),
@@ -324,7 +322,7 @@ export function validateConfig(input: unknown): ValidationResult {
 export function parseConfigText(text: string): ValidationResult {
   let obj: unknown;
   try {
-    obj = JSON.parse(text.trim().replace(/^﻿/, ''));
+    obj = JSON.parse(text.trim().replace(/^\uFEFF/, ''));
   } catch {
     throw new Error('Der Text ist kein gültiges JSON. Bitte den Export aus der Web-App vollständig kopieren.');
   }

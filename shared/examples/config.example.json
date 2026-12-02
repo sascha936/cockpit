@@ -1,6 +1,6 @@
 {
   "$schema": "../config.schema.json",
-  "version": 1,
+  "version": 2,
   "general": {
     "theme": "auto",
     "refreshMinutes": 30,
@@ -19,21 +19,7 @@
     "bis spätestens",
     "Frist"
   ],
-  "rules": [
-    {
-      "id": "fussball",
-      "name": "Fußball-Anmeldung",
-      "contains": [
-        "Fußball",
-        "Fussball"
-      ],
-      "matchIn": "titel",
-      "action": "Beim Fußball anmelden",
-      "daysBefore": 2,
-      "hoursBefore": 0,
-      "enabled": true
-    }
-  ],
+  "rules": [],
   "reminders": {
     "offsetsMinutes": [
       2880,
@@ -43,41 +29,11 @@
     "dailyTime": "08:00"
   },
   "stocks": {
-    "provider": "mock",
+    "provider": "finnhub",
+    "chartProvider": "twelvedata",
     "newsPerStock": 3,
     "newsDays": 3,
     "defaultThresholdPercent": 3
   },
-  "watchlist": [
-    {
-      "symbol": "AAPL",
-      "name": "Apple",
-      "tvSymbol": "NASDAQ:AAPL",
-      "important": true,
-      "thresholdPercent": 2,
-      "currency": "USD"
-    },
-    {
-      "symbol": "MSFT",
-      "name": "Microsoft",
-      "tvSymbol": "NASDAQ:MSFT",
-      "important": false,
-      "currency": "USD"
-    },
-    {
-      "symbol": "NVDA",
-      "name": "NVIDIA",
-      "tvSymbol": "NASDAQ:NVDA",
-      "important": true,
-      "thresholdPercent": 4,
-      "currency": "USD"
-    },
-    {
-      "symbol": "SAP",
-      "name": "SAP (US-Listing)",
-      "tvSymbol": "XETR:SAP",
-      "important": false,
-      "currency": "USD"
-    }
-  ]
+  "watchlist": []
 }

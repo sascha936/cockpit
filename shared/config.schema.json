@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "version": { "type": "integer", "const": 1, "description": "Schema-Version" },
+    "version": { "type": "integer", "const": 2, "description": "Schema-Version" },
     "general": {
       "type": "object",
       "additionalProperties": false,
@@ -42,9 +42,10 @@
     "stocks": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["provider", "newsPerStock", "newsDays", "defaultThresholdPercent"],
+      "required": ["provider", "chartProvider", "newsPerStock", "newsDays", "defaultThresholdPercent"],
       "properties": {
-        "provider": { "enum": ["mock", "finnhub", "alphavantage"] },
+        "provider": { "enum": ["finnhub", "twelvedata", "alphavantage"], "description": "Kurse und Nachrichten" },
+        "chartProvider": { "enum": ["finnhub", "twelvedata", "alphavantage"], "description": "Kursverlauf (Chart)" },
         "newsPerStock": { "type": "number", "minimum": 1, "maximum": 5 },
         "newsDays": { "type": "number", "minimum": 1, "maximum": 30 },
         "defaultThresholdPercent": { "type": "number", "minimum": 0.1, "maximum": 100 }

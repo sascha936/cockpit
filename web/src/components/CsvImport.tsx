@@ -16,7 +16,7 @@ import {
 import { readFileText } from '../lib/clipboard';
 import { currentProvider } from '../lib/market';
 import { newId } from '../lib/store';
-import { useToast } from './ui';
+import { useSnackbar } from './ui';
 
 interface Draft extends Holding {
   include: boolean;
@@ -36,7 +36,7 @@ const DELIMS: { v: Delimiter; l: string }[] = [
  * Alles passiert lokal; an die Kurs-API gehen nur ISIN/Ticker für die Suche.
  */
 export function CsvImport({ onDone, onCancel }: { onDone: (h: Holding[], mode: 'ersetzen' | 'ergaenzen') => void; onCancel: () => void }) {
-  const toast = useToast();
+  const toast = useSnackbar();
   const [raw, setRaw] = useState<string | null>(null);
   const [fileName, setFileName] = useState('');
   const [delim, setDelim] = useState<Delimiter | undefined>();
@@ -76,13 +76,18 @@ export function CsvImport({ onDone, onCancel }: { onDone: (h: Holding[], mode: '
         include: true,
       })),
     );
-    if (r.mode === 'transaktionen') toast('Käufe/Verkäufe erkannt – zu Beständen zusammengefasst');
+    if (r.mode === 'transaktionen') toast('Käufe und Verkäufe zu Beständen zusammengefasst');
   };
 
   const findTickers = async () => {
     if (!drafts) return;
     setBusy(true);
     const p = currentProvider();
+    if (!p) {
+      toast('Für die Suche wird ein API-Key benötigt.');
+      setBusy(false);
+      return;
+    }
     const next = [...drafts];
     let found = 0;
     for (let i = 0; i < next.length; i++) {
@@ -97,139 +102,188 @@ export function CsvImport({ onDone, onCancel }: { onDone: (h: Holding[], mode: '
         break;
       }
       setDrafts([...next]);
-      await new Promise((r) => setTimeout(r, p.name === 'mock' ? 0 : 1100)); // freundlich zur API (≤ 60/Min.)
+      await new Promise((r) => setTimeout(r, 1100)); // freundlich zur API (höchstens 60 Abrufe pro Minute)
     }
     setDrafts(next);
     setBusy(false);
-    toast(`${found} Ticker automatisch gefunden. Bitte Rest auswählen oder eintippen.`);
+    toast(`${found} Kürzel gefunden`);
   };
 
   const upd = (i: number, patch: Partial<Draft>) => setDrafts((ds) => ds!.map((d, j) => (j === i ? { ...d, ...patch } : d)));
 
   return (
-    <div className="card">
-      <h3 style={{ marginTop: 0 }}>Bestände aus CSV importieren</h3>
-      <p className="sub small">Die Datei bleibt auf deinem Gerät. Unterstützt: Bestandslisten und Kauf-/Verkauf-Listen (z. B. Trade Republic, Scalable, comdirect, eigene Tabellen).</p>
-
-      <label htmlFor="csvfile">1. Datei wählen</label>
-      <input id="csvfile" type="file" accept=".csv,.txt,text/csv,text/plain" onChange={(e) => e.target.files?.[0] && loadFile(e.target.files[0])} />
-      {fileName && <p className="sub small">{fileName}: {table?.rows.length ?? 0} Zeilen, {table?.headers.length ?? 0} Spalten</p>}
+    <section className="section">
+      <div className="section-head">
+        <h2 className="section-title">CSV importieren</h2>
+        <button className="section-link" onClick={onCancel}>
+          Abbrechen
+        </button>
+      </div>
+      <div className="group">
+        <label className="field">
+          <span className="field-label">1. Datei</span>
+          <input id="csvfile" type="file" accept=".csv,.txt,text/csv,text/plain" onChange={(e) => e.target.files?.[0] && loadFile(e.target.files[0])} />
+          <span className="field-hint">
+            {fileName ? `${fileName}: ${table?.rows.length ?? 0} Zeilen, ${table?.headers.length ?? 0} Spalten` : 'Bestandsliste oder Kauf-/Verkauf-Liste. Die Datei bleibt auf diesem Gerät.'}
+          </span>
+        </label>
+      </div>
 
       {table && (
         <>
-          <label>2. Spalten zuordnen</label>
-          <div className="row">
-            <select value={delim ?? ''} onChange={(e) => setDelim(e.target.value as Delimiter)} aria-label="Trennzeichen" style={{ flex: 1 }}>
-              {DELIMS.map((d) => (
-                <option key={d.l} value={d.v}>Trennzeichen: {d.l}</option>
-              ))}
-            </select>
-            <select value={effStyle} onChange={(e) => setStyle(e.target.value as DecimalStyle)} aria-label="Zahlenformat" style={{ flex: 1 }}>
-              <option value="komma">Zahlen: 1.234,56</option>
-              <option value="punkt">Zahlen: 1,234.56</option>
-            </select>
-          </div>
-          {FIELDS.map((f) => (
-            <div key={f} className="row" style={{ marginTop: 6 }}>
-              <span className="grow small" style={{ fontWeight: 600 }}>
-                {FIELD_LABEL[f]}
-                {f === 'quantity' ? ' *' : ''}
-              </span>
-              <select
-                style={{ flex: 1.3 }}
-                value={mapping[f] ?? ''}
-                onChange={(e) => setMapping((m) => ({ ...m, [f]: e.target.value === '' ? undefined : Number(e.target.value) }))}
-                aria-label={FIELD_LABEL[f]}
-              >
-                <option value="">– nicht vorhanden –</option>
-                {table.headers.map((h, i) => (
-                  <option key={i} value={i}>
-                    {h} {table.rows[0]?.[i] ? `(z. B. ${table.rows[0][i].slice(0, 18)})` : ''}
-                  </option>
+          <p className="section-foot">2. Spalten zuordnen</p>
+          <div className="group">
+            <div className="row">
+              <div className="row-main row-title">Trennzeichen</div>
+              <select value={delim ?? ''} onChange={(e) => setDelim(e.target.value as Delimiter)} aria-label="Trennzeichen">
+                {DELIMS.map((d) => (
+                  <option key={d.l} value={d.v}>{d.l}</option>
                 ))}
               </select>
             </div>
-          ))}
-          <button className="primary" style={{ marginTop: 12, width: '100%' }} onClick={preview}>
-            Vorschau anzeigen
-          </button>
+            <div className="row">
+              <div className="row-main row-title">Zahlenformat</div>
+              <select value={effStyle} onChange={(e) => setStyle(e.target.value as DecimalStyle)} aria-label="Zahlenformat">
+                <option value="komma">1.234,56</option>
+                <option value="punkt">1,234.56</option>
+              </select>
+            </div>
+            {FIELDS.map((f) => (
+              <div key={f} className="row">
+                <div className="row-main row-title">
+                  {FIELD_LABEL[f]}
+                  {f === 'quantity' ? ' *' : ''}
+                </div>
+                <select
+                  value={mapping[f] ?? ''}
+                  onChange={(e) => setMapping((m) => ({ ...m, [f]: e.target.value === '' ? undefined : Number(e.target.value) }))}
+                  aria-label={FIELD_LABEL[f]}
+                  style={{ maxWidth: '55%' }}
+                >
+                  <option value="">nicht vorhanden</option>
+                  {table.headers.map((h, i) => (
+                    <option key={i} value={i}>
+                      {h}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 'var(--s3)' }}>
+            <button className="btn primary block" onClick={preview}>
+              Vorschau
+            </button>
+          </div>
         </>
       )}
 
       {errors.length > 0 && (
-        <div className="card warn small">
+        <div className="notice" style={{ display: 'block' }}>
           {errors.slice(0, 8).map((e, i) => (
-            <div key={i}>{e.row ? `Zeile ${e.row}: ` : ''}{e.message}</div>
+            <div key={i}>
+              {e.row ? `Zeile ${e.row}: ` : ''}
+              {e.message}
+            </div>
           ))}
-          {errors.length > 8 && <div>… und {errors.length - 8} weitere</div>}
+          {errors.length > 8 && <div>und {errors.length - 8} weitere</div>}
         </div>
       )}
 
       {drafts && (
         <>
-          <label>3. Prüfen und korrigieren</label>
+          <p className="section-foot">3. Prüfen und korrigieren</p>
           {drafts.some((d) => !d.symbol && d.isin) && (
-            <button onClick={findTickers} disabled={busy} style={{ width: '100%' }}>
-              {busy ? 'Suche läuft …' : '🔎 Ticker zu ISIN automatisch suchen'}
+            <button className="btn block" onClick={findTickers} disabled={busy} style={{ marginBottom: 'var(--s2)' }}>
+              {busy ? 'Suche läuft …' : 'Kürzel zu ISIN suchen'}
             </button>
           )}
-          <div className="scroll-x">
-            <table className="grid">
+          <div className="group scroll-x">
+            <table className="data">
               <thead>
                 <tr>
-                  <th>✓</th>
-                  <th>Name / ISIN</th>
-                  <th>Ticker</th>
-                  <th className="num">Stück</th>
-                  <th className="num">Einstand</th>
+                  <th></th>
+                  <th>Name</th>
+                  <th>Kürzel</th>
+                  <th className="r">Stück</th>
+                  <th className="r">Einstand</th>
                 </tr>
               </thead>
               <tbody>
                 {drafts.map((d, i) => (
                   <tr key={d.id}>
-                    <td><input type="checkbox" checked={d.include} onChange={(e) => upd(i, { include: e.target.checked })} aria-label="übernehmen" /></td>
+                    <td>
+                      <input type="checkbox" checked={d.include} onChange={(e) => upd(i, { include: e.target.checked })} aria-label="übernehmen" style={{ width: 20, minHeight: 20 }} />
+                    </td>
                     <td>
                       {d.name}
-                      <div className="sub small">{d.isin}</div>
+                      <div className="news-meta">{d.isin}</div>
                     </td>
-                    <td style={{ minWidth: 110 }}>
+                    <td style={{ minWidth: 96 }}>
                       {d.candidates && d.candidates.length > 1 ? (
-                        <select value={d.symbol ?? ''} onChange={(e) => upd(i, { symbol: e.target.value || undefined })} aria-label="Ticker wählen">
-                          <option value="">wählen …</option>
+                        <select value={d.symbol ?? ''} onChange={(e) => upd(i, { symbol: e.target.value || undefined })} aria-label="Kürzel wählen">
+                          <option value="">wählen</option>
                           {d.candidates.map((c) => (
-                            <option key={c.symbol} value={c.symbol}>{c.symbol} – {c.description}</option>
+                            <option key={c.symbol} value={c.symbol}>
+                              {c.symbol} – {c.description}
+                            </option>
                           ))}
                         </select>
                       ) : (
-                        <input value={d.symbol ?? ''} placeholder="z. B. AAPL" onChange={(e) => upd(i, { symbol: e.target.value.toUpperCase() || undefined })} aria-label="Ticker" />
+                        <input className="input-boxed" value={d.symbol ?? ''} placeholder="z. B. AAPL" onChange={(e) => upd(i, { symbol: e.target.value.toUpperCase() || undefined })} aria-label="Kürzel" />
                       )}
-                      {d.candidates && d.candidates.length === 0 && <div className="sub small">nicht gefunden</div>}
+                      {d.candidates && d.candidates.length === 0 && <div className="news-meta">nicht gefunden</div>}
                     </td>
-                    <td className="num">
-                      <input inputMode="decimal" value={String(d.quantity).replace('.', ',')} onChange={(e) => { const n = Number(e.target.value.replace(',', '.')); if (Number.isFinite(n)) upd(i, { quantity: n }); }} style={{ width: 80 }} aria-label="Stück" />
+                    <td className="r">
+                      <input
+                        className="input-boxed num"
+                        inputMode="decimal"
+                        value={String(d.quantity).replace('.', ',')}
+                        onChange={(e) => {
+                          const n = Number(e.target.value.replace(',', '.'));
+                          if (Number.isFinite(n)) upd(i, { quantity: n });
+                        }}
+                        style={{ width: 72, textAlign: 'right' }}
+                        aria-label="Stück"
+                      />
                     </td>
-                    <td className="num">
-                      <input inputMode="decimal" value={d.avgPrice !== undefined ? String(Math.round(d.avgPrice * 10000) / 10000).replace('.', ',') : ''} onChange={(e) => { const v = e.target.value.trim(); const n = Number(v.replace(',', '.')); upd(i, { avgPrice: v === '' ? undefined : Number.isFinite(n) ? n : d.avgPrice }); }} style={{ width: 90 }} aria-label="Einstandskurs" />
-                      <div className="sub small">{d.currency}</div>
+                    <td className="r">
+                      <input
+                        className="input-boxed num"
+                        inputMode="decimal"
+                        value={d.avgPrice !== undefined ? String(Math.round(d.avgPrice * 10000) / 10000).replace('.', ',') : ''}
+                        onChange={(e) => {
+                          const v = e.target.value.trim();
+                          const n = Number(v.replace(',', '.'));
+                          upd(i, { avgPrice: v === '' ? undefined : Number.isFinite(n) ? n : d.avgPrice });
+                        }}
+                        style={{ width: 84, textAlign: 'right' }}
+                        aria-label="Einstandskurs"
+                      />
+                      <div className="news-meta">{d.currency}</div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <label className="inline"><input type="radio" name="m" checked={mode === 'ersetzen'} onChange={() => setMode('ersetzen')} style={{ width: 22, minHeight: 0 }} /> Bisherige Bestände ersetzen</label>
-          <label className="inline"><input type="radio" name="m" checked={mode === 'ergaenzen'} onChange={() => setMode('ergaenzen')} style={{ width: 22, minHeight: 0 }} /> Ergänzen</label>
-          <button
-            className="primary"
-            style={{ width: '100%', marginTop: 8 }}
-            disabled={!drafts.some((d) => d.include)}
-            onClick={() => onDone(drafts.filter((d) => d.include).map(({ include: _i, candidates: _c, ...h }) => h), mode)}
-          >
-            {drafts.filter((d) => d.include).length} Positionen übernehmen
-          </button>
+          <div className="group" style={{ marginTop: 'var(--s3)' }}>
+            <div className="segmented" style={{ margin: 'var(--s3) var(--s4)' }} role="group" aria-label="Import-Art">
+              <button aria-pressed={mode === 'ersetzen'} onClick={() => setMode('ersetzen')}>Bestehende ersetzen</button>
+              <button aria-pressed={mode === 'ergaenzen'} onClick={() => setMode('ergaenzen')}>Ergänzen</button>
+            </div>
+          </div>
+          <div style={{ marginTop: 'var(--s3)' }}>
+            <button
+              className="btn primary block"
+              disabled={!drafts.some((d) => d.include)}
+              onClick={() => onDone(drafts.filter((d) => d.include).map(({ include: _i, candidates: _c, ...h }) => h), mode)}
+            >
+              {drafts.filter((d) => d.include).length} Positionen übernehmen
+            </button>
+          </div>
         </>
       )}
-      <button style={{ width: '100%', marginTop: 8 }} onClick={onCancel}>Abbrechen</button>
-    </div>
+    </section>
   );
 }

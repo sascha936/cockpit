@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { CalendarDays, ChartLine, ListChecks, Settings } from 'lucide-react';
 import { urgentItems } from '../../shared/src/index';
-import { ToastProvider } from './components/ui';
+import { SnackbarProvider } from './components/ui';
 import { useActionItems, useNow } from './lib/derived';
 import { showLocalNotification } from './lib/notify';
 import { getState, updateLocal, useAppState } from './lib/store';
@@ -11,11 +12,11 @@ import { EinstellungenPage } from './pages/Einstellungen';
 
 export type Tab = 'termine' | 'aufgaben' | 'aktien' | 'einstellungen';
 
-const TABS: { id: Tab; label: string; ico: string }[] = [
-  { id: 'termine', label: 'Termine', ico: '📅' },
-  { id: 'aufgaben', label: 'Zu erledigen', ico: '⚠️' },
-  { id: 'aktien', label: 'Aktien & News', ico: '📈' },
-  { id: 'einstellungen', label: 'Einstellungen', ico: '⚙️' },
+const TABS: { id: Tab; label: string; Icon: typeof CalendarDays }[] = [
+  { id: 'termine', label: 'Termine', Icon: CalendarDays },
+  { id: 'aufgaben', label: 'Aufgaben', Icon: ListChecks },
+  { id: 'aktien', label: 'Aktien', Icon: ChartLine },
+  { id: 'einstellungen', label: 'Einstellungen', Icon: Settings },
 ];
 
 function initialTab(): Tab {
@@ -25,7 +26,7 @@ function initialTab(): Tab {
     const s = localStorage.getItem('cockpit.tab') as Tab | null;
     if (s && TABS.some((t) => t.id === s)) return s;
   } catch {
-    /* egal */
+    /* ohne Speicher: Standard */
   }
   return 'termine';
 }
@@ -37,7 +38,6 @@ export function App() {
   const { items } = useActionItems(now);
   const urgent = urgentItems(items, now);
 
-  // Hell/Dunkel
   useEffect(() => {
     document.documentElement.dataset.theme = s.config.general.theme;
   }, [s.config.general.theme]);
@@ -46,41 +46,44 @@ export function App() {
     try {
       localStorage.setItem('cockpit.tab', tab);
     } catch {
-      /* egal */
+      /* ohne Speicher */
     }
     history.replaceState(null, '', `#${tab}`);
     window.scrollTo(0, 0);
   }, [tab]);
 
-  // Hinweis beim Öffnen (max. 1x pro Tag), nur wenn erlaubt
+  // Hinweis beim Öffnen (höchstens einmal pro Tag), nur wenn erlaubt
   useEffect(() => {
     const st = getState();
     const day = now.toDateString();
     if (!st.local.notifyOnOpen || !urgent.length || st.local.lastNotifyDay === day) return;
-    showLocalNotification(`⚠️ ${urgent.length} Aufgabe(n) mit Frist`, urgent.slice(0, 3).map((i) => i.title).join(' · ')).then((ok) => {
+    const title = urgent.length === 1 ? '1 Aufgabe mit Frist' : `${urgent.length} Aufgaben mit Frist`;
+    showLocalNotification(title, urgent.slice(0, 3).map((i) => i.title).join(', ')).then((ok) => {
       if (ok) updateLocal((l) => ({ ...l, lastNotifyDay: day }));
     });
   }, [urgent.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <ToastProvider>
+    <SnackbarProvider>
       <main>
         {tab === 'termine' && <TerminePage go={setTab} />}
-        {tab === 'aufgaben' && <AufgabenPage go={setTab} />}
+        {tab === 'aufgaben' && <AufgabenPage />}
         {tab === 'aktien' && <AktienPage go={setTab} />}
         {tab === 'einstellungen' && <EinstellungenPage />}
       </main>
       <nav className="tabbar" aria-label="Hauptnavigation">
-        {TABS.map((t) => (
-          <button key={t.id} aria-current={tab === t.id ? 'page' : undefined} onClick={() => setTab(t.id)}>
-            <span className="ico" aria-hidden>
-              {t.ico}
-            </span>
-            {t.label}
-            {t.id === 'aufgaben' && urgent.length > 0 && <span className="badge" aria-label={`${urgent.length} dringend`}>{urgent.length}</span>}
+        {TABS.map(({ id, label, Icon }) => (
+          <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+            <Icon size={24} strokeWidth={tab === id ? 2 : 1.6} aria-hidden />
+            {label}
+            {id === 'aufgaben' && urgent.length > 0 && (
+              <span className="tab-badge" aria-label={`${urgent.length} mit naher Frist`}>
+                {urgent.length}
+              </span>
+            )}
           </button>
         ))}
       </nav>
-    </ToastProvider>
+    </SnackbarProvider>
   );
 }

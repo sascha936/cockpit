@@ -1,138 +1,183 @@
-import { useState } from 'react';
-import {
-  formatDeadline,
-  formatRelative,
-  URGENCY_LABEL,
-  urgencyOf,
-  type ActionItem,
-} from '../../../shared/src/index';
-import type { Tab } from '../App';
-import { Empty, useToast } from '../components/ui';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronRight, Plus, Trash2 } from 'lucide-react';
+import { formatDeadline, formatRelative, urgencyOf, type ActionItem } from '../../../shared/src/index';
+import { Empty, PageHeader, Section, useSnackbar } from '../components/ui';
 import { useActionItems, useNow } from '../lib/derived';
 import { newId, updateLocal } from '../lib/store';
 
-function toggle(item: ActionItem) {
+function setDone(item: ActionItem, done: boolean) {
   if (item.kind === 'manuell') {
     const id = item.id.replace(/^manuell\|/, '');
-    updateLocal((l) => ({ ...l, manualTasks: l.manualTasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)) }));
+    updateLocal((l) => ({ ...l, manualTasks: l.manualTasks.map((t) => (t.id === id ? { ...t, done } : t)) }));
   } else {
     updateLocal((l) => ({
       ...l,
-      doneIds: l.doneIds.includes(item.id) ? l.doneIds.filter((x) => x !== item.id) : [...l.doneIds, item.id].slice(-500),
+      doneIds: done ? [...l.doneIds.filter((x) => x !== item.id), item.id].slice(-500) : l.doneIds.filter((x) => x !== item.id),
     }));
   }
 }
 
-/** datetime-local liefert lokale Zeit ohne Zone → in ISO umwandeln */
 function localInputToIso(v: string): string | undefined {
   if (!v) return undefined;
   const d = new Date(v);
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
 
-function ItemCard({ it, now }: { it: ActionItem; now: Date }) {
+const COMPLETE_DELAY = 800; // Abhaken sichtbar machen, dann in „Erledigt“ verschieben
+
+function TaskRow({ it, now, completing, entering, onToggle }: { it: ActionItem; now: Date; completing: boolean; entering: boolean; onToggle: () => void }) {
   const u = urgencyOf(it.deadline, now);
-  const red = !it.done && (u === 'ueberfaellig' || u === 'heute' || u === 'bald');
+  const urgent = !it.done && (u === 'ueberfaellig' || u === 'heute' || u === 'bald');
+  const checked = it.done || completing;
+  const sub = it.deadline ? `${formatDeadline(new Date(it.deadline), now)} · ${formatRelative(new Date(it.deadline), now)}` : 'Ohne Frist';
   return (
-    <article className={`card task${red ? ' red' : ''}${it.done ? ' done' : ''}`}>
-      <input type="checkbox" checked={it.done} onChange={() => toggle(it)} aria-label={`${it.title} erledigt`} style={{ marginTop: 4 }} />
-      <div className="grow">
-        <div className="title">{it.title}</div>
-        {it.deadline ? (
-          <div className={red ? 'red-text' : 'sub'} style={{ fontWeight: 700 }}>
-            {URGENCY_LABEL[u]}: {formatDeadline(new Date(it.deadline), now)} · {formatRelative(new Date(it.deadline), now)}
-          </div>
-        ) : (
-          <div className="sub">ohne Frist</div>
-        )}
-        {it.eventTitle && it.kind !== 'schluesselwort' && <div className="sub small">📅 {it.eventTitle}</div>}
-        <div className="sub small">{it.reason}</div>
+    <div className={`row task${it.done ? ' done' : ''}${completing ? ' completing' : ''}${entering ? ' entering' : ''}`}>
+      <button className={`check${checked ? ' on' : ''}${urgent ? ' urgent' : ''}`} onClick={onToggle} aria-pressed={checked} aria-label={`${it.title} ${checked ? 'als offen markieren' : 'erledigen'}`}>
+        <Check size={16} strokeWidth={2.5} />
+      </button>
+      <div className="row-main">
+        <div className="row-title">{it.title}</div>
+        <div className={`row-sub${urgent && !completing ? ' urgent' : ''}`}>{sub}</div>
+        <div className="row-sub" style={{ fontSize: 'var(--fs-footnote)' }}>
+          {it.eventTitle && it.kind === 'regel' ? it.eventTitle : it.reason}
+        </div>
       </div>
       {it.kind === 'manuell' && (
         <button
-          className="small danger"
+          className="icon-btn muted"
           aria-label="Aufgabe löschen"
           onClick={() => {
             const id = it.id.replace(/^manuell\|/, '');
             updateLocal((l) => ({ ...l, manualTasks: l.manualTasks.filter((t) => t.id !== id) }));
           }}
         >
-          🗑
+          <Trash2 size={18} strokeWidth={1.75} />
         </button>
       )}
-    </article>
+    </div>
   );
 }
 
-export function AufgabenPage({ go }: { go: (t: Tab) => void }) {
+export function AufgabenPage() {
   const now = useNow();
-  const toast = useToast();
-  const { items, demo } = useActionItems(now);
+  const snack = useSnackbar();
+  const { items } = useActionItems(now);
+  const [completing, setCompleting] = useState<Set<string>>(new Set());
+  const [entered, setEntered] = useState<string | null>(null);
+  const [showDone, setShowDone] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState('');
   const [deadline, setDeadline] = useState('');
-  const [notes, setNotes] = useState('');
+  const timers = useRef<Map<string, number>>(new Map());
+  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+
   const open = items.filter((i) => !i.done);
   const done = items.filter((i) => i.done);
 
+  const complete = (it: ActionItem) => {
+    if (completing.has(it.id)) {
+      // erneutes Tippen während der Animation: abbrechen
+      window.clearTimeout(timers.current.get(it.id));
+      setCompleting((s) => new Set([...s].filter((x) => x !== it.id)));
+      return;
+    }
+    setCompleting((s) => new Set(s).add(it.id));
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    timers.current.set(
+      it.id,
+      window.setTimeout(() => {
+        setDone(it, true);
+        setEntered(it.id);
+        setCompleting((s) => new Set([...s].filter((x) => x !== it.id)));
+        snack('Erledigt', { action: { label: 'Rückgängig', onClick: () => setDone(it, false) } });
+      }, reduce ? 0 : COMPLETE_DELAY),
+    );
+  };
+
+  const add = () => {
+    if (!title.trim()) return;
+    updateLocal((l) => ({
+      ...l,
+      manualTasks: [...l.manualTasks, { id: newId(), title: title.trim(), deadline: localInputToIso(deadline), done: false, createdAt: new Date().toISOString() }],
+    }));
+    setTitle('');
+    setDeadline('');
+    setAdding(false);
+  };
+
   return (
     <>
-      <h1>Noch zu erledigen</h1>
-      {demo && <p className="sub">Beispiel-Aufgaben aus Demo-Terminen.</p>}
+      <PageHeader
+        title="Aufgaben"
+        actions={
+          <button className="icon-btn" onClick={() => setAdding(true)} aria-label="Neue Aufgabe">
+            <Plus size={24} strokeWidth={1.75} />
+          </button>
+        }
+      />
 
-      {open.length === 0 && <Empty>Alles erledigt 🎉</Empty>}
-      {open.map((it) => (
-        <ItemCard key={it.id} it={it} now={now} />
-      ))}
-
-      <h2>Eigene Aufgabe</h2>
-      <form
-        className="card"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!title.trim()) return;
-          updateLocal((l) => ({
-            ...l,
-            manualTasks: [...l.manualTasks, { id: newId(), title: title.trim(), deadline: localInputToIso(deadline), notes: notes.trim() || undefined, done: false, createdAt: new Date().toISOString() }],
-          }));
-          setTitle('');
-          setDeadline('');
-          setNotes('');
-          toast('✅ Aufgabe hinzugefügt');
-        }}
-      >
-        <label htmlFor="t-title">Was?</label>
-        <input id="t-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="z. B. Trikot waschen" />
-        <label htmlFor="t-dl">Frist (optional)</label>
-        <input id="t-dl" type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
-        <label htmlFor="t-notes">Notiz (optional)</label>
-        <input id="t-notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
-        <button className="primary" type="submit" style={{ marginTop: 12, width: '100%' }} disabled={!title.trim()}>
-          Hinzufügen
-        </button>
-      </form>
-
-      {done.length > 0 && (
-        <details className="section">
-          <summary>Erledigt ({done.length})</summary>
-          <div className="content">
-            {done.map((it) => (
-              <ItemCard key={it.id} it={it} now={now} />
-            ))}
-            <button
-              className="small"
-              onClick={() => updateLocal((l) => ({ ...l, manualTasks: l.manualTasks.filter((t) => !t.done) }))}
-            >
-              Erledigte eigene Aufgaben löschen
-            </button>
-          </div>
-        </details>
+      {adding && (
+        <Section title="Neue Aufgabe">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              add();
+            }}
+          >
+            <label className="field">
+              <span className="field-label">Titel</span>
+              <input id="t-title" autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Was ist zu tun?" />
+            </label>
+            <label className="field">
+              <span className="field-label">Frist (optional)</span>
+              <input id="t-dl" type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
+            </label>
+            <div className="row" style={{ justifyContent: 'flex-end', gap: 'var(--s2)' }}>
+              <button type="button" className="btn plain" onClick={() => setAdding(false)}>
+                Abbrechen
+              </button>
+              <button type="submit" className="btn primary" disabled={!title.trim()}>
+                Hinzufügen
+              </button>
+            </div>
+          </form>
+        </Section>
       )}
 
-      <div className="card warn small">
-        <b>Erinnerungen:</b> Diese Web-App kann dich auf dem iPhone nicht zuverlässig zu einer bestimmten Uhrzeit benachrichtigen (dafür
-        bräuchte es einen Push-Server). Zuverlässige Erinnerungen kommen aus Scriptable („aufgaben“ + tägliche Kurzbefehl-Automation).{' '}
-        <button className="small" onClick={() => go('einstellungen')}>Einrichten ›</button>
-      </div>
+      <Section title={open.length ? `Offen · ${open.length}` : 'Offen'}>
+        {open.length === 0 ? (
+          <Empty title="Keine offenen Aufgaben" text="Termine mit Schlüsselwörtern oder passenden Regeln erscheinen hier automatisch." />
+        ) : (
+          open.map((it) => <TaskRow key={it.id} it={it} now={now} completing={completing.has(it.id)} entering={false} onToggle={() => complete(it)} />)
+        )}
+      </Section>
+
+      {done.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <button className="section-link disclosure" aria-expanded={showDone} onClick={() => setShowDone(!showDone)} style={{ color: 'var(--text-2)', fontWeight: 600 }}>
+              <ChevronRight size={16} strokeWidth={2} aria-hidden />
+              Erledigt · {done.length}
+            </button>
+            {showDone && done.some((d) => d.kind === 'manuell') && (
+              <button className="section-link" onClick={() => updateLocal((l) => ({ ...l, manualTasks: l.manualTasks.filter((t) => !t.done) }))}>
+                Eigene löschen
+              </button>
+            )}
+          </div>
+          {showDone && (
+            <div className="group">
+              {done.map((it) => (
+                <TaskRow key={it.id} it={it} now={now} completing={false} entering={entered === it.id} onToggle={() => setDone(it, false)} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      <p className="section-foot" style={{ marginTop: 'var(--s6)' }}>
+        Erinnerungen vor Fristen sendet Scriptable mit dem Skript „aufgaben“. Die Web-App kann ohne eigenen Server keine geplanten Mitteilungen senden.
+      </p>
     </>
   );
 }

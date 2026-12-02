@@ -66,8 +66,8 @@ class Node {
   addSpacer(len?: number) {
     this.children.push(new Node('spacer', String(len ?? '')));
   }
-  addImage() {
-    const n = new Node('image');
+  addImage(img?: { sf?: string }) {
+    const n = new Node('image', img?.sf);
     this.children.push(n);
     return n;
   }
@@ -86,6 +86,7 @@ class Node {
     const out: string[] = [];
     const walk = (n: Node) => {
       if (n.kind === 'text' && n.text !== undefined) out.push(n.text);
+      if (n.kind === 'image' && n.text) out.push(`[${n.text}]`);
       n.children.forEach(walk);
     };
     walk(this);
@@ -258,6 +259,12 @@ export async function runScript(name: string, opts: MockOptions = {}): Promise<R
     addImageAtURL() {
       return this.addText();
     }
+    addImage(img: { sf?: string }) {
+      const c = new UITableCell();
+      c.title = `[${img?.sf ?? 'bild'}]`;
+      this.cells.push(c);
+      return c;
+    }
   }
   class UITable {
     rows: UITableRow[] = [];
@@ -337,6 +344,13 @@ export async function runScript(name: string, opts: MockOptions = {}): Promise<R
       name: () => name,
     },
     Device: { isUsingDarkAppearance: () => false },
+    SFSymbol: { named: (n: string) => ({ applyFont() {}, image: { sf: n } }) },
+    Size: class {
+      constructor(
+        public w: number,
+        public h: number,
+      ) {}
+    },
     config: { runsInApp: true, runsInWidget: false, widgetFamily: undefined, ...(opts.config ?? {}) },
     args: { widgetParameter: null, queryParameters: {}, shortcutParameter: null, ...(opts.args ?? {}) },
   };

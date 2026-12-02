@@ -60,10 +60,23 @@ describe('Konfiguration', () => {
 
   it('migriert Version 0', () => {
     const { config, warnings } = validateConfig({ theme: 'dunkel', symbols: ['TSLA'] });
-    expect(config.version).toBe(1);
+    expect(config.version).toBe(2);
     expect(config.general.theme).toBe('dunkel');
     expect(config.watchlist[0].symbol).toBe('TSLA');
     expect(warnings[0]).toMatch(/Version 0/);
+  });
+
+  it('migriert Version 1 (Demo-Datenquelle entfällt)', () => {
+    const { config, warnings } = validateConfig({ version: 1, stocks: { provider: 'mock', newsPerStock: 3 } });
+    expect(config.stocks.provider).toBe('finnhub');
+    expect(config.stocks.chartProvider).toBe('twelvedata');
+    expect(warnings).toContain('Konfiguration von Version 1 auf 2 aktualisiert');
+  });
+
+  it('Ausgangskonfiguration enthält keine Beispieldaten', () => {
+    const d = defaultConfig();
+    expect(d.watchlist).toEqual([]);
+    expect(d.rules).toEqual([]);
   });
 
   it('macht doppelte Regel-IDs eindeutig', () => {

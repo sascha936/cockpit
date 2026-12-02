@@ -1,9 +1,10 @@
 /**
- * Aktien-Datenquelle hinter einer austauschbaren Schnittstelle.
+ * Aktien-Datenquellen hinter einer austauschbaren Schnittstelle.
  * HTTP wird injiziert: Browser → fetch, Scriptable → Request.
  * An die API gehen ausschließlich Ticker/Suchbegriffe – keine persönlichen Daten.
  */
 import type { CockpitConfig, ProviderName, WatchItem } from './config';
+import { zonedToUtc } from './ics';
 
 export interface Quote {
   symbol: string;
@@ -11,6 +12,7 @@ export interface Quote {
   change: number;
   changePercent: number;
   prevClose: number;
+  open?: number;
   high?: number;
   low?: number;
   currency?: string;
@@ -35,18 +37,48 @@ export interface SearchResult {
   type?: string;
 }
 
+export type ChartRange = '1T' | '1W' | '1M' | '1J' | 'Max';
+export const CHART_RANGES: ChartRange[] = ['1T', '1W', '1M', '1J', 'Max'];
+
+/** Ein Punkt im Kursverlauf: Zeit (ms) und Schlusskurs */
+export interface Candle {
+  t: number;
+  c: number;
+}
+
+/** Kennzahlen für die Detailansicht. Fehlende Werte bleiben leer. */
+export interface KeyStats {
+  open?: number;
+  high?: number;
+  low?: number;
+  prevClose?: number;
+  week52High?: number;
+  week52Low?: number;
+  /** in Mio. der Kurswährung */
+  marketCapMio?: number;
+  pe?: number;
+  /** in % */
+  dividendYield?: number;
+  beta?: number;
+  volume?: number;
+  exchange?: string;
+  currency?: string;
+}
+
 export interface StockProvider {
   readonly name: ProviderName;
   readonly label: string;
   quote(symbol: string): Promise<Quote>;
   news(symbol: string, from: Date, to: Date): Promise<NewsItem[]>;
   search(query: string): Promise<SearchResult[]>;
+  candles(symbol: string, range: ChartRange, now?: Date): Promise<Candle[]>;
+  stats(symbol: string): Promise<KeyStats>;
 }
 
 export type HttpResponse = { status: number; json: unknown };
 export type HttpGet = (url: string) => Promise<HttpResponse>;
 
-export type ProviderErrorKind = 'ratelimit' | 'auth' | 'network' | 'nodata' | 'unknown';
+export type ProviderErrorKind = 'ratelimit' | 'auth' | 'plan' | 'network' | 'nodata' | 'nokey' | 'unknown';
 
 export class ProviderError extends Error {
   kind: ProviderErrorKind;
@@ -57,20 +89,24 @@ export class ProviderError extends Error {
   }
 }
 
-/** Freundliche deutsche Meldung für Fehlerarten. */
+/** Sachliche deutsche Meldung für Fehlerarten. */
 export function friendlyError(e: unknown): string {
   const kind = e instanceof ProviderError ? e.kind : (e as { kind?: string })?.kind;
   switch (kind) {
     case 'ratelimit':
-      return 'Abruf-Limit der Kurs-API erreicht. Es werden die zuletzt gespeicherten Werte gezeigt – in ein paar Minuten klappt es wieder.';
+      return 'Abruflimit erreicht. Gespeicherte Werte werden angezeigt.';
     case 'auth':
-      return 'Der API-Key wurde nicht akzeptiert (oder dieses Kürzel ist im kostenlosen Tarif nicht enthalten). Bitte Key in den Einstellungen prüfen.';
+      return 'API-Key ungültig. In den Einstellungen prüfen.';
+    case 'plan':
+      return 'Im kostenlosen Tarif der Datenquelle nicht enthalten.';
     case 'network':
-      return 'Keine Verbindung. Es werden die zuletzt gespeicherten Werte gezeigt.';
+      return 'Keine Verbindung. Erneut versuchen.';
     case 'nodata':
-      return 'Für dieses Kürzel gibt es keine Daten. Bitte Kürzel prüfen.';
+      return 'Keine Daten für dieses Kürzel.';
+    case 'nokey':
+      return 'Kein API-Key eingetragen.';
     default:
-      return 'Daten konnten nicht geladen werden. Es werden gespeicherte Werte gezeigt.';
+      return 'Daten konnten nicht geladen werden. Erneut versuchen.';
   }
 }
 
@@ -86,20 +122,64 @@ async function safeGet(http: HttpGet, url: string): Promise<HttpResponse> {
   }
 }
 
-// ---------- Finnhub (kostenlos: 60 Abrufe/Minute) ----------
+const num = (v: unknown): number | undefined => {
+  const n = typeof v === 'string' ? parseFloat(v) : typeof v === 'number' ? v : NaN;
+  return Number.isFinite(n) ? n : undefined;
+};
+
+/** Zeitfenster eines Chart-Zeitraums (ab wann) */
+export function rangeStart(range: ChartRange, now: Date): Date {
+  const d = new Date(now);
+  switch (range) {
+    case '1T':
+      d.setDate(d.getDate() - 4); // über Wochenenden hinweg; gefiltert auf den letzten Handelstag
+      return d;
+    case '1W':
+      d.setDate(d.getDate() - 7);
+      return d;
+    case '1M':
+      d.setMonth(d.getMonth() - 1);
+      return d;
+    case '1J':
+      d.setFullYear(d.getFullYear() - 1);
+      return d;
+    default:
+      return new Date(0);
+  }
+}
+
+/** Bei 1T nur den letzten Handelstag behalten. */
+export function trimCandles(c: Candle[], range: ChartRange, now: Date): Candle[] {
+  const sorted = [...c].filter((x) => Number.isFinite(x.c) && Number.isFinite(x.t)).sort((a, b) => a.t - b.t);
+  if (range === '1T' && sorted.length) {
+    const last = new Date(sorted[sorted.length - 1].t);
+    const day = `${last.getUTCFullYear()}-${last.getUTCMonth()}-${last.getUTCDate()}`;
+    return sorted.filter((x) => {
+      const d = new Date(x.t);
+      return `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}` === day;
+    });
+  }
+  const from = rangeStart(range, now).getTime();
+  return sorted.filter((x) => x.t >= from);
+}
+
+// ---------- Finnhub (kostenlos: 60 Abrufe/Minute, Kurse/News/Kennzahlen; Charts nur im Bezahltarif) ----------
 
 export function createFinnhubProvider(apiKey: string, http: HttpGet): StockProvider {
   const base = 'https://finnhub.io/api/v1';
   const tok = `token=${encodeURIComponent(apiKey)}`;
-  const get = async (path: string) => {
+  const get = async (path: string, planOn403 = false) => {
     const r = await safeGet(http, `${base}${path}${path.includes('?') ? '&' : '?'}${tok}`);
     if (r.status === 429) throw new ProviderError('ratelimit', 'Rate-Limit');
+    if (r.status === 403 && planOn403) throw new ProviderError('plan', 'Nicht im Tarif');
     if (r.status === 401 || r.status === 403) throw new ProviderError('auth', 'Kein Zugriff');
     if (r.status >= 400) throw new ProviderError('unknown', `HTTP ${r.status}`);
     const j = r.json as Record<string, unknown> | null;
     if (j && typeof j === 'object' && !Array.isArray(j) && typeof j.error === 'string') {
       const msg = j.error.toLowerCase();
-      throw new ProviderError(msg.includes('limit') ? 'ratelimit' : msg.includes('access') || msg.includes('key') ? 'auth' : 'unknown', j.error);
+      if (msg.includes('limit')) throw new ProviderError('ratelimit', j.error);
+      if (msg.includes('access')) throw new ProviderError(planOn403 ? 'plan' : 'auth', j.error);
+      throw new ProviderError(msg.includes('key') ? 'auth' : 'unknown', j.error);
     }
     return r.json;
   };
@@ -115,6 +195,7 @@ export function createFinnhubProvider(apiKey: string, http: HttpGet): StockProvi
         change: typeof j.d === 'number' ? j.d : j.c - j.pc,
         changePercent: typeof j.dp === 'number' ? j.dp : j.pc ? ((j.c - j.pc) / j.pc) * 100 : 0,
         prevClose: j.pc,
+        open: j.o,
         high: j.h,
         low: j.l,
         time: j.t ? j.t * 1000 : Date.now(),
@@ -140,6 +221,107 @@ export function createFinnhubProvider(apiKey: string, http: HttpGet): StockProvi
       const j = (await get(`/search?q=${encodeURIComponent(query)}`)) as { result?: Record<string, string>[] };
       return (j?.result ?? []).map((r) => ({ symbol: r.symbol, description: r.description, type: r.type }));
     },
+    async candles(symbol, range, now = new Date()) {
+      const res = { '1T': '5', '1W': '30', '1M': 'D', '1J': 'D', Max: 'M' }[range];
+      const from = Math.floor(rangeStart(range, now).getTime() / 1000);
+      const to = Math.floor(now.getTime() / 1000);
+      const j = (await get(`/stock/candle?symbol=${encodeURIComponent(symbol)}&resolution=${res}&from=${from}&to=${to}`, true)) as {
+        s?: string;
+        c?: number[];
+        t?: number[];
+      };
+      if (!j || j.s !== 'ok' || !j.c || !j.t) throw new ProviderError('nodata', symbol);
+      return trimCandles(j.t.map((t, i) => ({ t: t * 1000, c: j.c![i] })), range, now);
+    },
+    async stats(symbol) {
+      const j = (await get(`/stock/metric?symbol=${encodeURIComponent(symbol)}&metric=all`)) as { metric?: Record<string, number> };
+      const m = j?.metric ?? {};
+      return {
+        week52High: num(m['52WeekHigh']),
+        week52Low: num(m['52WeekLow']),
+        marketCapMio: num(m.marketCapitalization),
+        pe: num(m.peTTM ?? m.peBasicExclExtraTTM),
+        dividendYield: num(m.dividendYieldIndicatedAnnual ?? m.currentDividendYieldTTM),
+        beta: num(m.beta),
+      };
+    },
+  };
+}
+
+// ---------- Twelve Data (kostenlos: 800 Abrufe/Tag, 8/Minute; Kurse, Charts, Suche) ----------
+
+export function createTwelveDataProvider(apiKey: string, http: HttpGet): StockProvider {
+  const base = 'https://api.twelvedata.com';
+  const get = async (path: string) => {
+    const r = await safeGet(http, `${base}${path}&apikey=${encodeURIComponent(apiKey)}`);
+    const j = r.json as Record<string, unknown> | null;
+    const code = r.status !== 200 ? r.status : j && j.status === 'error' ? Number(j.code) : 200;
+    if (code === 429) throw new ProviderError('ratelimit', String(j?.message ?? 'Limit'));
+    if (code === 401) throw new ProviderError('auth', String(j?.message ?? 'Key'));
+    if (code === 403) throw new ProviderError('plan', String(j?.message ?? 'Tarif'));
+    if (code === 400 || code === 404) throw new ProviderError('nodata', String(j?.message ?? 'Keine Daten'));
+    if (code >= 400) throw new ProviderError('unknown', `HTTP ${code}`);
+    return j ?? {};
+  };
+  const quoteRaw = (symbol: string) => get(`/quote?symbol=${encodeURIComponent(symbol)}`) as Promise<Record<string, unknown>>;
+  return {
+    name: 'twelvedata',
+    label: 'Twelve Data',
+    async quote(symbol) {
+      const q = await quoteRaw(symbol);
+      const price = num(q.close);
+      if (price === undefined) throw new ProviderError('nodata', symbol);
+      const prev = num(q.previous_close) ?? price;
+      return {
+        symbol,
+        price,
+        change: num(q.change) ?? price - prev,
+        changePercent: num(q.percent_change) ?? (prev ? ((price - prev) / prev) * 100 : 0),
+        prevClose: prev,
+        open: num(q.open),
+        high: num(q.high),
+        low: num(q.low),
+        currency: typeof q.currency === 'string' ? q.currency : undefined,
+        time: num(q.timestamp) ? num(q.timestamp)! * 1000 : Date.now(),
+      };
+    },
+    async news() {
+      return []; // Twelve Data bietet keine Nachrichten
+    },
+    async search(query) {
+      const j = (await get(`/symbol_search?symbol=${encodeURIComponent(query)}&outputsize=12`)) as { data?: Record<string, string>[] };
+      return (j.data ?? []).map((r) => ({ symbol: r.symbol, description: `${r.instrument_name} (${r.exchange})`, type: r.instrument_type }));
+    },
+    async candles(symbol, range, now = new Date()) {
+      const p = { '1T': ['5min', 100], '1W': ['30min', 100], '1M': ['1day', 25], '1J': ['1day', 260], Max: ['1month', 5000] }[range];
+      const j = (await get(`/time_series?symbol=${encodeURIComponent(symbol)}&interval=${p[0]}&outputsize=${p[1]}`)) as {
+        meta?: { exchange_timezone?: string };
+        values?: { datetime: string; close: string }[];
+      };
+      const tz = j.meta?.exchange_timezone;
+      const list = (j.values ?? []).map((v) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(v.datetime);
+        const t = m ? zonedToUtc(+m[1], +m[2], +m[3], m[4] ? +m[4] : 16, m[5] ? +m[5] : 0, 0, tz) : NaN;
+        return { t, c: parseFloat(v.close) };
+      });
+      if (!list.length) throw new ProviderError('nodata', symbol);
+      return trimCandles(list, range, now);
+    },
+    async stats(symbol) {
+      const q = await quoteRaw(symbol);
+      const w = (q.fifty_two_week ?? {}) as Record<string, string>;
+      return {
+        open: num(q.open),
+        high: num(q.high),
+        low: num(q.low),
+        prevClose: num(q.previous_close),
+        week52High: num(w.high),
+        week52Low: num(w.low),
+        volume: num(q.volume),
+        exchange: typeof q.exchange === 'string' ? q.exchange : undefined,
+        currency: typeof q.currency === 'string' ? q.currency : undefined,
+      };
+    },
   };
 }
 
@@ -154,16 +336,21 @@ export function createAlphaVantageProvider(apiKey: string, http: HttpGet): Stock
     const j = r.json as Record<string, unknown>;
     if (j && (typeof j.Note === 'string' || typeof j.Information === 'string')) {
       const info = String(j.Note ?? j.Information);
+      if (/premium/i.test(info)) throw new ProviderError('plan', info);
       throw new ProviderError(/api key|apikey/i.test(info) && !/rate|limit|per day/i.test(info) ? 'auth' : 'ratelimit', info);
     }
     if (j && typeof j['Error Message'] === 'string') throw new ProviderError('nodata', String(j['Error Message']));
     return j;
   };
   const parseAvTime = (s: string) => {
-    // Format 20251119T153000
     const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/.exec(s);
     return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.now();
   };
+  const series = (obj: Record<string, Record<string, string>> | undefined, tz: string) =>
+    Object.entries(obj ?? {}).map(([k, v]) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(k);
+      return { t: m ? zonedToUtc(+m[1], +m[2], +m[3], m[4] ? +m[4] : 16, m[5] ? +m[5] : 0, 0, tz) : NaN, c: parseFloat(v['4. close']) };
+    });
   return {
     name: 'alphavantage',
     label: 'Alpha Vantage',
@@ -172,15 +359,15 @@ export function createAlphaVantageProvider(apiKey: string, http: HttpGet): Stock
       const q = (j['Global Quote'] ?? {}) as Record<string, string>;
       const price = parseFloat(q['05. price']);
       if (!Number.isFinite(price)) throw new ProviderError('nodata', symbol);
-      const prev = parseFloat(q['08. previous close']);
       return {
         symbol,
         price,
         change: parseFloat(q['09. change']),
         changePercent: parseFloat(String(q['10. change percent'] ?? '0').replace('%', '')),
-        prevClose: prev,
-        high: parseFloat(q['03. high']),
-        low: parseFloat(q['04. low']),
+        prevClose: parseFloat(q['08. previous close']),
+        open: num(q['02. open']),
+        high: num(q['03. high']),
+        low: num(q['04. low']),
         time: q['07. latest trading day'] ? Date.parse(q['07. latest trading day']) : Date.now(),
       };
     },
@@ -188,138 +375,51 @@ export function createAlphaVantageProvider(apiKey: string, http: HttpGet): Stock
       const t = `${ymd(from).replace(/-/g, '')}T0000`;
       const j = await get(`function=NEWS_SENTIMENT&tickers=${encodeURIComponent(symbol)}&time_from=${t}&sort=LATEST&limit=20`);
       const feed = (j.feed ?? []) as Record<string, string>[];
-      return feed.map((n) => ({
-        id: n.url,
-        symbol,
-        headline: n.title,
-        source: n.source,
-        url: n.url,
-        datetime: parseAvTime(n.time_published),
-        summary: n.summary,
-      }));
+      return feed.map((n) => ({ id: n.url, symbol, headline: n.title, source: n.source, url: n.url, datetime: parseAvTime(n.time_published), summary: n.summary }));
     },
     async search(query) {
       const j = await get(`function=SYMBOL_SEARCH&keywords=${encodeURIComponent(query)}`);
       const best = (j.bestMatches ?? []) as Record<string, string>[];
       return best.map((b) => ({ symbol: b['1. symbol'], description: b['2. name'], type: b['3. type'] }));
     },
-  };
-}
-
-// ---------- Mock (Demo-Daten, sofort lauffähig) ----------
-
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/** Deterministische Pseudo-Zufallszahl 0..1 */
-function rnd(seed: string): number {
-  return (hash(seed) % 100000) / 100000;
-}
-
-export const DEMO_COMPANIES: SearchResult[] = [
-  { symbol: 'AAPL', description: 'APPLE INC', type: 'Common Stock' },
-  { symbol: 'MSFT', description: 'MICROSOFT CORP', type: 'Common Stock' },
-  { symbol: 'NVDA', description: 'NVIDIA CORP', type: 'Common Stock' },
-  { symbol: 'AMZN', description: 'AMAZON.COM INC', type: 'Common Stock' },
-  { symbol: 'GOOGL', description: 'ALPHABET INC-CL A', type: 'Common Stock' },
-  { symbol: 'TSLA', description: 'TESLA INC', type: 'Common Stock' },
-  { symbol: 'META', description: 'META PLATFORMS INC-CLASS A', type: 'Common Stock' },
-  { symbol: 'SAP', description: 'SAP SE-SPONSORED ADR', type: 'ADR' },
-  { symbol: 'ASML', description: 'ASML HOLDING NV-NY REG SHS', type: 'ADR' },
-  { symbol: 'NVO', description: 'NOVO-NORDISK A/S-SPONS ADR', type: 'ADR' },
-];
-
-/** Bekannte ISINs für den Demo-Modus (für den CSV-Import ohne API-Key). */
-export const DEMO_ISIN: Record<string, string> = {
-  US0378331005: 'AAPL',
-  US5949181045: 'MSFT',
-  US67066G1040: 'NVDA',
-  US0231351067: 'AMZN',
-  US02079K3059: 'GOOGL',
-  US88160R1014: 'TSLA',
-  US30303M1027: 'META',
-  DE0007164600: 'SAP',
-  NL0010273215: 'ASML',
-  DK0062498333: 'NVO',
-};
-
-const DEMO_HEADLINES = [
-  '{n}: Analysten heben Kursziel nach starken Quartalszahlen an',
-  '{n} kündigt neues Produkt an – Markt reagiert gespalten',
-  'Was die Zinswende für {n} bedeutet',
-  '{n}-Aktie: Großinvestor stockt Position auf',
-  '{n} im Fokus: Neue Regulierungsdebatte in der EU',
-  'Insider-Verkäufe bei {n} sorgen für Gesprächsstoff',
-  '{n} erhöht Dividende überraschend deutlich',
-];
-const DEMO_SOURCES = ['Demo-Finanzen', 'Beispiel-Börse', 'Muster-News', 'Test-Wirtschaft'];
-
-export function createMockProvider(opts: { now?: () => Date } = {}): StockProvider {
-  const now = () => (opts.now ? opts.now() : new Date());
-  return {
-    name: 'mock',
-    label: 'Demo-Daten',
-    async quote(symbol) {
-      const s = symbol.toUpperCase();
-      const base = 20 + rnd(s) * 480;
-      // ändert sich alle 5 Minuten leicht, bleibt aber innerhalb eines Tages plausibel
-      const n = now();
-      const day = `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`;
-      const slot = Math.floor(n.getTime() / 300000);
-      const dayMove = (rnd(`${s}|${day}`) - 0.5) * 8; // ±4 %
-      const wiggle = (rnd(`${s}|${slot}`) - 0.5) * 0.6;
-      const pct = Math.round((dayMove + wiggle) * 100) / 100;
-      const prev = Math.round(base * 100) / 100;
-      const price = Math.round(prev * (1 + pct / 100) * 100) / 100;
+    async candles(symbol, range, now = new Date()) {
+      const tz = 'America/New_York';
+      if (range === '1T' || range === '1W') {
+        const iv = range === '1T' ? '5min' : '60min';
+        const j = await get(`function=TIME_SERIES_INTRADAY&symbol=${encodeURIComponent(symbol)}&interval=${iv}&outputsize=full`);
+        return trimCandles(series(j[`Time Series (${iv})`] as Record<string, Record<string, string>>, tz), range, now);
+      }
+      if (range === 'Max') {
+        const j = await get(`function=TIME_SERIES_MONTHLY&symbol=${encodeURIComponent(symbol)}`);
+        return trimCandles(series(j['Monthly Time Series'] as Record<string, Record<string, string>>, tz), range, now);
+      }
+      const j = await get(`function=TIME_SERIES_DAILY&symbol=${encodeURIComponent(symbol)}&outputsize=${range === '1J' ? 'full' : 'compact'}`);
+      return trimCandles(series(j['Time Series (Daily)'] as Record<string, Record<string, string>>, tz), range, now);
+    },
+    async stats(symbol) {
+      const j = await get(`function=OVERVIEW&symbol=${encodeURIComponent(symbol)}`);
+      const o = j as Record<string, string>;
       return {
-        symbol: s,
-        price,
-        change: Math.round((price - prev) * 100) / 100,
-        changePercent: pct,
-        prevClose: prev,
-        high: Math.round(Math.max(price, prev) * 1.01 * 100) / 100,
-        low: Math.round(Math.min(price, prev) * 0.99 * 100) / 100,
-        currency: 'USD',
-        time: n.getTime(),
+        week52High: num(o['52WeekHigh']),
+        week52Low: num(o['52WeekLow']),
+        marketCapMio: num(o.MarketCapitalization) !== undefined ? num(o.MarketCapitalization)! / 1e6 : undefined,
+        pe: num(o.PERatio),
+        dividendYield: num(o.DividendYield) !== undefined ? num(o.DividendYield)! * 100 : undefined,
+        beta: num(o.Beta),
+        exchange: o.Exchange,
+        currency: o.Currency,
       };
     },
-    async news(symbol) {
-      const s = symbol.toUpperCase();
-      const name = DEMO_COMPANIES.find((c) => c.symbol === s)?.description.split(/[ -]/)[0] ?? s;
-      const pretty = name.charAt(0) + name.slice(1).toLowerCase();
-      const n = now().getTime();
-      return [0, 1, 2, 3, 4].map((i) => {
-        const h = DEMO_HEADLINES[(hash(s) + i) % DEMO_HEADLINES.length].replace('{n}', pretty);
-        return {
-          id: `demo-${s}-${i}`,
-          symbol: s,
-          headline: `[Demo] ${h}`,
-          source: DEMO_SOURCES[(hash(s) + i) % DEMO_SOURCES.length],
-          url: 'https://example.com/',
-          datetime: n - (i * 5 + 1 + (hash(s) % 3)) * 3600000,
-          summary: 'Beispielmeldung im Demo-Modus. Mit einem API-Key erscheinen echte Schlagzeilen.',
-        };
-      });
-    },
-    async search(query) {
-      const q = query.trim().toUpperCase();
-      if (!q) return [];
-      if (DEMO_ISIN[q]) return DEMO_COMPANIES.filter((c) => c.symbol === DEMO_ISIN[q]);
-      return DEMO_COMPANIES.filter((c) => c.symbol.includes(q) || c.description.includes(q));
-    },
   };
 }
 
-export function createProvider(name: ProviderName, apiKey: string | null | undefined, http: HttpGet): StockProvider {
-  if (name === 'finnhub' && apiKey) return createFinnhubProvider(apiKey, http);
-  if (name === 'alphavantage' && apiKey) return createAlphaVantageProvider(apiKey, http);
-  return createMockProvider();
+/** Datenquelle gemäß Name; ohne Key `null` (die App zeigt dann „API-Key fehlt“). */
+export function createProvider(name: ProviderName, apiKey: string | null | undefined, http: HttpGet): StockProvider | null {
+  if (!apiKey) return null;
+  if (name === 'finnhub') return createFinnhubProvider(apiKey, http);
+  if (name === 'twelvedata') return createTwelveDataProvider(apiKey, http);
+  if (name === 'alphavantage') return createAlphaVantageProvider(apiKey, http);
+  return null;
 }
 
 // ---------- Schwellen, Auswahl, TradingView ----------

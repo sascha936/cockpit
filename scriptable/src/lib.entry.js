@@ -1,4 +1,4 @@
-/* global FileManager, Keychain, Request, Calendar, CalendarEvent, Color, Font, Alert, Device, config */
+/* global FileManager, Keychain, Request, Calendar, CalendarEvent, Color, Font, Alert, SFSymbol, Size */
 /**
  * Scriptable-spezifische Hilfen + die geteilte Logik aus shared/src.
  * Wird von tools/build-scriptable.mjs zu scriptable/lib.js gebündelt.
@@ -6,7 +6,6 @@
 export * from '../../shared/src/index';
 import {
   createProvider,
-  demoEvents,
   loadMarket,
   parseConfigText,
   validateConfig,
@@ -124,17 +123,15 @@ export async function http(url) {
   return { status: (req.response && req.response.statusCode) || 0, json };
 }
 
-/** Provider gemäß Konfiguration; ohne Key automatisch Demo-Daten. */
+/** Datenquelle gemäß Konfiguration; ohne Key null. */
 export function makeProvider(config) {
   return createProvider(config.stocks.provider, getApiKey(), http);
 }
 
-export function isDemo(config) {
-  return makeProvider(config).name === 'mock';
-}
-
+/** Kurse laden. Ohne Key: { noKey: true } und leere Werte. */
 export async function loadMarketCached(config, opts) {
   const provider = makeProvider(config);
+  if (!provider) return { quotes: {}, news: {}, stale: [], messages: [], noKey: true, fetchedAt: null };
   const cache = await readJson('aktien-cache.json', null);
   const res = await loadMarket(provider, config, cache, opts || {});
   try {
@@ -142,7 +139,7 @@ export async function loadMarketCached(config, opts) {
   } catch (e) {
     /* Cache optional */
   }
-  res.demo = provider.name === 'mock';
+  res.noKey = false;
   return res;
 }
 
@@ -163,8 +160,8 @@ export function toCalEvent(e) {
 }
 
 /**
- * Termine vom iPhone-Kalender. Fällt auf Demo-Termine zurück, wenn kein Zugriff besteht.
- * Rückgabe: { events, demo, hint }
+ * Termine vom iPhone-Kalender.
+ * Rückgabe: { events, denied, hint } – ohne Zugriff ist die Liste leer und denied = true.
  */
 export async function getEvents(config, now, days) {
   now = now || new Date();
@@ -177,20 +174,16 @@ export async function getEvents(config, now, days) {
     const start = new Date(now.getTime() - 12 * 3600000);
     const raw = await CalendarEvent.between(start, end, cals);
     const events = upcomingEvents(raw.map(toCalEvent), now, span);
-    return { events, demo: false, hint: wanted.length && !cals.length ? 'Keiner der gewählten Kalender gefunden.' : null };
+    return { events, denied: false, hint: wanted.length && !cals.length ? 'Keiner der gewählten Kalender gefunden.' : null };
   } catch (e) {
-    return {
-      events: upcomingEvents(demoEvents(now), now, span),
-      demo: true,
-      hint: 'Kein Kalenderzugriff – Demo-Termine. Erlaube Scriptable den Kalender in den iPhone-Einstellungen.',
-    };
+    return { events: [], denied: true, hint: 'Kein Zugriff auf den Kalender. In den iPhone-Einstellungen unter Scriptable erlauben.' };
   }
 }
 
 /** Aufgaben aus Kalender + exportierten manuellen Aufgaben. */
 export async function getActionItems(config, now) {
   now = now || new Date();
-  const { events, demo, hint } = await getEvents(config, now);
+  const { events, denied, hint } = await getEvents(config, now);
   const state = await loadState();
   const manual = (config.tasks || []).map((t) => ({
     id: t.id,
@@ -200,7 +193,7 @@ export async function getActionItems(config, now) {
     createdAt: '',
   }));
   const items = buildActionItems(events, config, { now, doneIds: state.doneIds, manualTasks: manual });
-  return { items, events, demo, hint, state };
+  return { items, events, denied, hint, state };
 }
 
 export function deadlineText(iso, now) {
@@ -216,15 +209,16 @@ export function palette(config) {
     if (theme === 'dunkel') return new Color(dark);
     return Color.dynamic(new Color(light), new Color(dark));
   };
+  // gleiche Werte wie web/src/theme.css
   return {
-    bg: pick('#FFFFFF', '#1C1C1E'),
-    text: pick('#111111', '#F2F2F7'),
-    sub: pick('#5C5C66', '#AEAEB2'),
-    accent: pick('#0A64D2', '#4DA3FF'),
-    red: pick('#C8102E', '#FF5A5F'),
-    redBg: pick('#FDE7EA', '#3A1C20'),
-    green: pick('#0F7B3F', '#34C759'),
-    line: pick('#E5E5EA', '#3A3A3C'),
+    bg: pick('#FFFFFF', '#16181D'),
+    text: pick('#14161B', '#ECEEF2'),
+    sub: pick('#636B78', '#9198A5'),
+    accent: pick('#2F5BD8', '#7C9BFF'),
+    red: pick('#C42B2B', '#FF6961'),
+    redBg: pick('#FBEDED', '#3A2224'),
+    green: pick('#1E7F4F', '#4CC38A'),
+    line: pick('#E3E6EB', '#2B2F37'),
   };
 }
 
@@ -242,6 +236,24 @@ export function fonts() {
 export function familyOf(cfg) {
   // config ist die globale Scriptable-Variable
   return (cfg && cfg.widgetFamily) || 'medium';
+}
+
+/** SF-Symbol als Bild (z. B. für Tabellenzeilen). */
+export function SFSymbolImage(name, size) {
+  const s = SFSymbol.named(name);
+  s.applyFont(Font.systemFont(size || 20));
+  return s.image;
+}
+
+/** SF-Symbol als Bild einfügen (einheitliche Icons statt Emojis). */
+export function addSymbol(stack, name, size, color) {
+  const s = SFSymbol.named(name);
+  if (!s) return null;
+  s.applyFont(Font.systemFont(size));
+  const img = stack.addImage(s.image);
+  img.imageSize = new Size(size, size);
+  if (color) img.tintColor = color;
+  return img;
 }
 
 export function addDisclaimer(widget, pal) {

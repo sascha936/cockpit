@@ -1,6 +1,16 @@
 /** Kurse/News laden mit Zwischenspeicher und freundlicher Fehlerbehandlung. */
 import type { CockpitConfig, WatchItem } from './config';
-import { friendlyError, ProviderError, topNews, type NewsItem, type Quote, type StockProvider } from './stocks';
+import {
+  friendlyError,
+  ProviderError,
+  topNews,
+  type Candle,
+  type ChartRange,
+  type KeyStats,
+  type NewsItem,
+  type Quote,
+  type StockProvider,
+} from './stocks';
 
 export interface MarketCache {
   provider?: string;
@@ -125,4 +135,89 @@ export async function loadMarket(
     cache,
     fetchedAt: times.length ? Math.min(...times) : null,
   };
+}
+
+// ---------- Kursverlauf und Kennzahlen (Detailansicht) ----------
+
+/** Einträge sind pro Datenquelle getrennt (Schlüssel beginnt mit dem Namen der Datenquelle). */
+export interface DetailCache {
+  candles: Record<string, { candles: Candle[]; fetchedAt: number }>;
+  stats: Record<string, { stats: KeyStats; fetchedAt: number }>;
+}
+
+export function emptyDetailCache(): DetailCache {
+  return { candles: {}, stats: {} };
+}
+
+/** Wie lange ein Kursverlauf gültig bleibt (ms). */
+export function candleTtl(range: ChartRange, refreshMinutes: number): number {
+  if (range === '1T') return refreshMinutes * 60000;
+  if (range === '1W') return Math.max(refreshMinutes, 60) * 60000;
+  return 12 * 3600000;
+}
+
+export interface DetailResult<T> {
+  value: T | null;
+  stale: boolean;
+  message: string | null;
+  cache: DetailCache;
+}
+
+function prepDetail(cacheIn: DetailCache | null | undefined): DetailCache {
+  const c = cacheIn && cacheIn.candles ? cacheIn : emptyDetailCache();
+  return { candles: { ...c.candles }, stats: { ...(c.stats ?? {}) } };
+}
+
+/** Kursverlauf laden; bei Fehler den gespeicherten Verlauf zurückgeben. */
+export async function loadCandles(
+  provider: StockProvider,
+  symbol: string,
+  range: ChartRange,
+  cacheIn: DetailCache | null | undefined,
+  opts: { now?: Date; refreshMinutes?: number; force?: boolean } = {},
+): Promise<DetailResult<Candle[]>> {
+  const now = opts.now ?? new Date();
+  const cache = prepDetail(cacheIn);
+  const key = `${provider.name}|${symbol}|${range}`;
+  const hit = cache.candles[key];
+  if (hit && !opts.force && now.getTime() - hit.fetchedAt < candleTtl(range, opts.refreshMinutes ?? 30)) {
+    return { value: hit.candles, stale: false, message: null, cache };
+  }
+  try {
+    const candles = await provider.candles(symbol, range, now);
+    cache.candles[key] = { candles, fetchedAt: now.getTime() };
+    return { value: candles, stale: false, message: null, cache };
+  } catch (e) {
+    return { value: hit ? hit.candles : null, stale: !!hit, message: friendlyError(e), cache };
+  }
+}
+
+/** Kennzahlen laden (12 Stunden gültig). */
+export async function loadStats(
+  provider: StockProvider,
+  symbol: string,
+  cacheIn: DetailCache | null | undefined,
+  opts: { now?: Date; force?: boolean } = {},
+): Promise<DetailResult<KeyStats>> {
+  const now = opts.now ?? new Date();
+  const cache = prepDetail(cacheIn);
+  const key = `${provider.name}|${symbol}`;
+  const hit = cache.stats[key];
+  if (hit && !opts.force && now.getTime() - hit.fetchedAt < 12 * 3600000) return { value: hit.stats, stale: false, message: null, cache };
+  try {
+    const stats = await provider.stats(symbol);
+    cache.stats[key] = { stats, fetchedAt: now.getTime() };
+    return { value: stats, stale: false, message: null, cache };
+  } catch (e) {
+    return { value: hit ? hit.stats : null, stale: !!hit, message: friendlyError(e), cache };
+  }
+}
+
+/** Veränderung über einen Verlauf (erster bis letzter Punkt). */
+export function seriesChange(candles: Candle[], basis?: number): { abs: number; pct: number } | null {
+  if (!candles.length) return null;
+  const first = basis ?? candles[0].c;
+  const last = candles[candles.length - 1].c;
+  if (!first) return null;
+  return { abs: last - first, pct: ((last - first) / first) * 100 };
 }

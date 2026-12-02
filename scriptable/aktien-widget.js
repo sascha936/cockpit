@@ -3,10 +3,10 @@
 // icon-color: green; icon-glyph: chart-line;
 /* global importModule, ListWidget, Script, config, args, Font */
 // ---------------------------------------------------------------
-// iPhone-Cockpit – Aktien-Widget
-// Zeigt Kurs, %-Änderung und die Top-Schlagzeile deiner WICHTIGEN Aktien.
-// Widget-Parameter: "alle" = ganze Watchlist statt nur wichtige.
-// Tippen öffnet das Skript „aktien“ (Liste + News).
+// Cockpit – Aktien (Widget)
+// Kurs, Veränderung und Top-Schlagzeile der wichtigen Aktien.
+// Widget-Parameter "alle" zeigt die ganze Watchlist.
+// Tippen öffnet das Skript „aktien“.
 // Kurse können verzögert sein. Keine Anlageberatung.
 // ---------------------------------------------------------------
 const lib = importModule('lib');
@@ -28,13 +28,14 @@ let res;
 try {
   res = await lib.loadMarketCached(cfg, { now, withNews, onlySymbols: list.map((w) => w.symbol) });
 } catch (e) {
-  res = { quotes: {}, news: {}, stale: [], messages: [lib.friendlyError(e)], demo: false };
+  res = { quotes: {}, news: {}, stale: [], messages: [lib.friendlyError(e)], noKey: false };
 }
 
 const alerts = lib.checkThresholds(list, res.quotes, cfg, true);
 const isAlert = (sym) => alerts.some((a) => a.symbol === sym);
 const pct = (q) => (q ? lib.formatPercent(q.changePercent) : '–');
-const colorFor = (q) => (!q ? pal.sub : q.changePercent > 0 ? pal.green : q.changePercent < 0 ? pal.red : pal.sub);
+const colorFor = (q) => (!q || Math.abs(q.changePercent) < 0.005 ? pal.sub : q.changePercent > 0 ? pal.green : pal.red);
+const emptyText = !cfg.watchlist.length ? 'Watchlist ist leer' : res.noKey ? 'API-Key fehlt (Skript „setup“)' : null;
 
 function build() {
   const w = new ListWidget();
@@ -43,7 +44,7 @@ function build() {
   w.url = 'scriptable:///run/' + encodeURIComponent('aktien');
 
   if (family === 'accessoryInline') {
-    w.addText(list.map((x) => `${x.symbol} ${res.quotes[x.symbol] ? lib.trendArrow(res.quotes[x.symbol].changePercent) + lib.formatNumber(Math.abs(res.quotes[x.symbol].changePercent), 1) + '%' : '–'}`).join(' · '));
+    w.addText(emptyText || list.map((x) => `${x.symbol} ${pct(res.quotes[x.symbol])}`).join('  '));
     return w;
   }
   if (family === 'accessoryCircular') {
@@ -60,43 +61,49 @@ function build() {
     return w;
   }
   if (family === 'accessoryRectangular') {
-    for (const x of list) {
-      const q = res.quotes[x.symbol];
-      const t = w.addText(`${isAlert(x.symbol) ? '⚠︎' : ''}${x.symbol} ${q ? lib.formatNumber(q.price, 2) : '–'} ${pct(q)}`);
-      t.font = Font.systemFont(12);
-      t.lineLimit = 1;
-    }
+    if (emptyText) w.addText(emptyText).font = Font.systemFont(12);
+    else
+      for (const x of list) {
+        const q = res.quotes[x.symbol];
+        const t = w.addText(`${x.symbol}  ${q ? lib.formatNumber(q.price, 2) : '–'}  ${pct(q)}`);
+        t.font = Font.systemFont(12);
+        t.lineLimit = 1;
+      }
     return w;
   }
 
-  w.setPadding(12, 12, 10, 12);
+  w.setPadding(14, 14, 12, 14);
   const h = w.addStack();
   h.centerAlignContent();
-  const title = h.addText(family === 'small' ? 'Aktien' : 'Wichtige Aktien');
+  const title = h.addText('Aktien');
   title.font = f.title;
-  title.textColor = pal.accent;
+  title.textColor = pal.text;
   h.addSpacer();
-  const info = h.addText((res.demo ? 'Demo · ' : '') + (res.stale.length ? 'gespeichert · ' : '') + lib.formatTime(now));
+  const info = h.addText((res.stale.length ? 'gespeichert · ' : '') + lib.formatTime(now));
   info.font = f.tiny;
   info.textColor = pal.sub;
-  w.addSpacer(6);
+  w.addSpacer(8);
 
-  for (const x of list) {
+  if (emptyText) {
+    const t = w.addText(emptyText);
+    t.font = f.small;
+    t.textColor = pal.sub;
+  }
+  for (const x of emptyText ? [] : list) {
     const q = res.quotes[x.symbol];
     const row = w.addStack();
     row.centerAlignContent();
     if (isAlert(x.symbol)) {
-      row.backgroundColor = pal.redBg;
-      row.cornerRadius = 6;
-      row.setPadding(2, 4, 2, 4);
+      lib.addSymbol(row, 'circle.fill', 6, colorFor(q));
+      row.addSpacer(4);
     }
-    const name = row.addText(family === 'small' ? x.symbol : `${x.symbol}  ${x.name}`);
+    const name = row.addText(family === 'small' ? x.symbol : x.name);
     name.font = f.bodyBold;
     name.textColor = pal.text;
     name.lineLimit = 1;
     row.addSpacer();
-    if (family !== 'small') {
-      const p = row.addText(q ? lib.formatPrice(q.price, q.currency || lib.guessCurrency(x)) + '  ' : '');
+    if (family !== 'small' && q) {
+      const p = row.addText(lib.formatPrice(q.price, q.currency || lib.guessCurrency(x)) + '  ');
       p.font = f.body;
       p.textColor = pal.text;
     }
@@ -110,18 +117,18 @@ function build() {
     }
     const n = withNews && res.news[x.symbol] && res.news[x.symbol][0];
     if (n) {
-      const t = w.addText(`${n.headline}`);
+      const t = w.addText(n.headline);
       t.font = f.small;
       t.textColor = pal.sub;
       t.lineLimit = family === 'medium' ? 1 : 2;
     }
-    w.addSpacer(family === 'small' ? 4 : 5);
+    w.addSpacer(family === 'small' ? 4 : 6);
   }
   w.addSpacer();
   if (res.messages.length && family !== 'small') {
     const m = w.addText(res.messages[0]);
     m.font = f.tiny;
-    m.textColor = pal.red;
+    m.textColor = pal.sub;
     m.lineLimit = 1;
   }
   lib.addDisclaimer(w, pal);

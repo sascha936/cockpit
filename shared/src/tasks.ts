@@ -15,7 +15,7 @@ export function normalizeText(s: string): string {
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ');
 }
 
@@ -189,8 +189,8 @@ export function buildActionItems(events: CalEvent[], config: CockpitConfig, opts
       items.push({
         id,
         kind: 'schluesselwort',
-        title: `Handeln: ${e.title}`,
-        reason: `Schlüsselwort: ${kws.join(', ')}`,
+        title: e.title,
+        reason: `Rückmeldung nötig · ${kws.join(', ')}`,
         deadline: dl.toISOString(),
         eventKey: key,
         eventTitle: e.title,
@@ -286,8 +286,8 @@ export function planReminders(items: ActionItem[], offsetsMinutes: number[], now
         id: `${it.id}#${r.offset}`,
         itemId: it.id,
         at: r.at,
-        title: `⚠️ ${it.title}`,
-        body: `Frist: ${fmtDeadline(dl)}` + (it.eventTitle && it.kind !== 'schluesselwort' ? ` · ${it.eventTitle}` : '') + ` (${it.reason})`,
+        title: it.title,
+        body: `Frist ${fmtDeadline(dl)}` + (it.eventTitle && it.kind !== 'schluesselwort' ? ` · ${it.eventTitle}` : '') + ` · ${it.reason}`,
       });
     }
   }

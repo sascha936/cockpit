@@ -72,7 +72,7 @@ export function parseRows(text: string, d: string): string[][] {
 }
 
 export function parseCsv(text: string, delimiter?: Delimiter): CsvTable {
-  const clean = text.replace(/^﻿/, '');
+  const clean = text.replace(/^\uFEFF/, '');
   const d = delimiter ?? detectDelimiter(clean);
   let rows = parseRows(clean, d);
   // "sep=;"-Zeile (Excel) überspringen
@@ -100,7 +100,7 @@ export function parseNumber(raw: string, style?: DecimalStyle): number | null {
     neg = true;
     s = s.slice(1, -1);
   }
-  s = s.replace(/[€$£%]|EUR|USD|CHF|GBP|Stk\.?|St\.?/gi, '').replace(/[\s ']/g, '');
+  s = s.replace(/[€$£%]|EUR|USD|CHF|GBP|Stk\.?|St\.?/gi, '').replace(/[\s\u00a0']/g, '');
   if (s.startsWith('-')) {
     neg = !neg;
     s = s.slice(1);

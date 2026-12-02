@@ -10,6 +10,7 @@ import {
   validateConfig,
   type CalEvent,
   type CockpitConfig,
+  type DetailCache,
   type Holding,
   type ManualTask,
   type MarketCache,
@@ -33,7 +34,6 @@ export interface LocalData {
   googleImportedAt?: string;
   googleCalendarIds: string[];
   icsSources: IcsSource[];
-  showDemoEvents: boolean;
   manualTasks: ManualTask[];
   doneIds: string[];
   holdings: Holding[];
@@ -44,7 +44,10 @@ export interface LocalData {
 }
 
 export interface Secrets {
+  /** Key der Datenquelle für Kurse/Nachrichten */
   apiKey: string;
+  /** Key der Datenquelle für Charts (nur nötig, wenn sie sich von der Kurs-Datenquelle unterscheidet) */
+  chartKey: string;
   googleClientId: string;
 }
 
@@ -54,6 +57,7 @@ export interface AppState {
   secrets: Secrets;
   marketCache: MarketCache | null;
   portfolioCache: MarketCache | null;
+  detailCache: DetailCache | null;
 }
 
 const KEYS = {
@@ -62,6 +66,7 @@ const KEYS = {
   secrets: 'cockpit.secrets.v1',
   market: 'cockpit.marketCache.v1',
   portfolio: 'cockpit.portfolioCache.v1',
+  detail: 'cockpit.detailCache.v1',
 } as const;
 
 export function defaultLocal(): LocalData {
@@ -70,13 +75,11 @@ export function defaultLocal(): LocalData {
     googleEvents: [],
     googleCalendarIds: ['primary'],
     icsSources: [],
-    showDemoEvents: true,
     manualTasks: [],
     doneIds: [],
     holdings: [],
     usdToEur: 0.92,
-    // In der claude.ai-Vorschau sind fremde Skripte gesperrt → TradingView dort standardmäßig aus
-    showTradingView: !import.meta.env.VITE_PREVIEW,
+    showTradingView: false,
     notifyOnOpen: false,
   };
 }
@@ -104,14 +107,15 @@ function load(): AppState {
   return {
     config: rawConfig ? validateConfig(rawConfig).config : defaultConfig(),
     local: { ...defaultLocal(), ...(read<Partial<LocalData>>(KEYS.local) ?? {}) },
-    secrets: { apiKey: '', googleClientId: '', ...(read<Partial<Secrets>>(KEYS.secrets) ?? {}) },
+    secrets: { apiKey: '', chartKey: '', googleClientId: '', ...(read<Partial<Secrets>>(KEYS.secrets) ?? {}) },
     marketCache: read<MarketCache>(KEYS.market),
     portfolioCache: read<MarketCache>(KEYS.portfolio),
+    detailCache: read<DetailCache>(KEYS.detail),
   };
 }
 
 let state: AppState = typeof localStorage !== 'undefined' ? load() : {
-  config: defaultConfig(), local: defaultLocal(), secrets: { apiKey: '', googleClientId: '' }, marketCache: null, portfolioCache: null,
+  config: defaultConfig(), local: defaultLocal(), secrets: { apiKey: '', chartKey: '', googleClientId: '' }, marketCache: null, portfolioCache: null, detailCache: null,
 };
 const listeners = new Set<() => void>();
 
@@ -126,6 +130,7 @@ export function setState(patch: Partial<AppState>) {
   if (patch.secrets && patch.secrets !== state.secrets) write(KEYS.secrets, next.secrets);
   if ('marketCache' in patch) write(KEYS.market, next.marketCache);
   if ('portfolioCache' in patch) write(KEYS.portfolio, next.portfolioCache);
+  if ('detailCache' in patch) write(KEYS.detail, next.detailCache);
   state = next;
   listeners.forEach((l) => l());
 }

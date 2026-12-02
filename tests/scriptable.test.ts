@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest';
 import { runScript, type MockEvent } from './scriptable-mock';
 import { defaultConfig, toScriptableConfig, configToText } from '../shared/src/config';
+import { testConfig } from './helpers';
 
 const NOW = new Date('2026-11-19T12:00:00+01:00');
 beforeAll(() => {
@@ -23,18 +24,20 @@ const EVENTS = [
   ev('e3', 'Elternabend', '2026-11-26T19:00:00+01:00', 2, { notes: 'Rückmeldung bis spätestens 24.11.' }),
   ev('e4', 'Vereinsfeier', '2026-11-28T19:00:00+01:00', 2, { calendar: 'Verein' }),
 ];
-const configFile = (c = defaultConfig()) => new Map([['/docs/Cockpit/config.json', JSON.stringify(c)]]);
+const configFile = (c = testConfig()) => new Map([['/docs/Cockpit/config.json', JSON.stringify(c)]]);
 
 describe('setup.js', () => {
-  it('Erstbenutzung speichert Beispielwerte', async () => {
-    const r = await runScript('setup', { alertAnswers: [0, -1] }); // Willkommen OK, Menü → Fertig
-    expect(r.alerts[0].title).toMatch(/Willkommen/);
-    expect(JSON.parse(r.files.get('/docs/Cockpit/config.json')!).version).toBe(1);
+  it('Erstbenutzung legt eine leere Konfiguration an', async () => {
+    const r = await runScript('setup', { alertAnswers: [0, -1] }); // Hinweis OK, Menü → Fertig
+    expect(r.alerts[0].title).toBe('Einrichtung');
+    const saved = JSON.parse(r.files.get('/docs/Cockpit/config.json')!);
+    expect(saved.version).toBe(2);
+    expect(saved.watchlist).toEqual([]);
+    expect(saved.rules).toEqual([]);
   });
   it('übernimmt Konfiguration aus der Zwischenablage', async () => {
     const c = defaultConfig();
     c.watchlist = [{ symbol: 'TSLA', name: 'Tesla', important: true }];
-    c.stocks.provider = 'finnhub';
     const text = configToText(toScriptableConfig(c));
     // Menü: 0 = importieren → OK → "API-Key fehlt": 0 = eintragen → Key-Dialog: 0 speichern → OK → Menü: Fertig
     const r = await runScript('setup', { files: configFile(), pasteboard: text, alertAnswers: [0, 0, 0, 0, 0, -1], alertText: ['MEIN-KEY'] });
@@ -55,13 +58,13 @@ describe('termine-widget.js', () => {
   it('mittleres Widget mit Warnung und Terminen', async () => {
     const r = await runScript('termine-widget', { files: configFile(), events: EVENTS, config: { runsInWidget: true, runsInApp: false, widgetFamily: 'medium' } });
     const t = r.widget!.allTexts();
-    expect(t[0]).toBe('Nächste Termine');
-    expect(t.some((x) => x.startsWith('⚠️') && x.includes('offen'))).toBe(true);
+    expect(t[0]).toBe('Termine');
+    expect(t).toContain('[exclamationmark.circle.fill]');
+    expect(t).toContain('[circle.fill]'); // markierter Termin
     expect(t.some((x) => x.includes('Zahnarzt'))).toBe(true);
-    expect(t).not.toContain('Demo');
   });
   it('Kalenderauswahl filtert', async () => {
-    const c = defaultConfig();
+    const c = testConfig();
     c.calendars.include = ['Verein'];
     const r = await runScript('termine-widget', { files: configFile(c), events: EVENTS, config: { runsInWidget: true, widgetFamily: 'large' } });
     const t = r.widget!.allTexts().join('|');
@@ -72,9 +75,9 @@ describe('termine-widget.js', () => {
     const r = await runScript('termine-widget', { files: configFile(), events: EVENTS, config: { runsInWidget: true, widgetFamily: fam } });
     expect(r.widget!.allTexts().length).toBeGreaterThan(0);
   });
-  it('ohne Kalenderzugriff: Demo-Daten', async () => {
+  it('ohne Kalenderzugriff: sachlicher Hinweis statt Daten', async () => {
     const r = await runScript('termine-widget', { calendarDenied: true, config: { runsInWidget: true, widgetFamily: 'large' } });
-    expect(r.widget!.allTexts()).toContain('Demo');
+    expect(r.widget!.allTexts().join(' ')).toMatch(/Kein Zugriff auf den Kalender/);
   });
   it('App: Tabelle', async () => {
     const r = await runScript('termine-widget', { files: configFile(), events: EVENTS });
@@ -118,35 +121,38 @@ describe('aufgaben.js', () => {
     expect(r2.notifications.some((n) => n.title!.includes('Fußball'))).toBe(false);
   });
   it('manuelle Aufgaben aus dem Export werden erinnert', async () => {
-    const c = defaultConfig();
+    const c = testConfig();
     c.tasks = [{ id: 't1', title: 'Kündigung abschicken', deadline: '2026-11-25T12:00:00+01:00' }];
     const r = await runScript('aufgaben', { files: configFile(c), events: [], config: { runsInApp: false, runsFromShortcut: true } });
     expect(r.notifications.filter((n) => n.title!.includes('Kündigung'))).toHaveLength(3);
   });
-  it('Demo-Daten planen keine Erinnerungen', async () => {
-    const r = await runScript('aufgaben', { calendarDenied: true, config: { runsInApp: false, runsFromShortcut: true } });
+  it('ohne Kalenderzugriff: keine Termin-Erinnerungen', async () => {
+    const r = await runScript('aufgaben', { files: configFile(), calendarDenied: true, config: { runsInApp: false, runsFromShortcut: true } });
     expect(r.notifications.filter((n) => n.threadIdentifier === 'cockpit-aufgaben')).toHaveLength(0);
+  });
+  it('Mitteilungstexte ohne Emojis', async () => {
+    const r = await runScript('aufgaben', { files: configFile(), events: EVENTS, config: { runsInApp: false, runsFromShortcut: true } });
+    for (const n of r.notifications) expect(`${n.title} ${n.body}`).not.toMatch(/\p{Extended_Pictographic}/u);
+    const fb = r.notifications.find((n) => n.title === 'Beim Fußball anmelden')!;
+    expect(fb.body).toMatch(/^Frist .* · Fußball Training · Regel/);
   });
   it.each(['small', 'medium', 'large', 'accessoryRectangular', 'accessoryInline', 'accessoryCircular'])('Widget %s', async (fam) => {
     const r = await runScript('aufgaben', { files: configFile(), events: EVENTS, config: { runsInWidget: true, runsInApp: false, widgetFamily: fam } });
-    expect(r.widget!.allTexts().join(' ')).toMatch(/dringend|offen|Fußball/);
+    expect(r.widget!.allTexts().join(' ')).toMatch(/offen|Fußball|Aufgaben/);
   });
 });
 
 describe('aktien-widget.js und aktien.js', () => {
-  it('Widget mit Demo-Daten, Hinweis und Disclaimer', async () => {
+  it('ohne API-Key: Hinweis statt Kurse, keine Abrufe', async () => {
     const r = await runScript('aktien-widget', { files: configFile(), config: { runsInWidget: true, widgetFamily: 'large' } });
     const t = r.widget!.allTexts();
-    expect(t.some((x) => x.startsWith('Demo'))).toBe(true);
-    expect(t.some((x) => x.startsWith('AAPL'))).toBe(true);
-    expect(t.some((x) => x.includes('[Demo]'))).toBe(true);
+    expect(t).toContain('API-Key fehlt (Skript „setup“)');
     expect(t[t.length - 1]).toMatch(/Keine Anlageberatung/);
     expect(r.widget!.url).toBe('scriptable:///run/aktien');
     expect(r.httpCalls).toHaveLength(0);
   });
   it('mit Key: echte API, nur Ticker in den Anfragen', async () => {
-    const c = defaultConfig();
-    c.stocks.provider = 'finnhub';
+    const c = testConfig();
     const keychain = new Map([['cockpit.aktien.apikey', 'K123']]);
     const r = await runScript('aktien-widget', {
       files: configFile(c),
@@ -165,8 +171,7 @@ describe('aktien-widget.js und aktien.js', () => {
     expect(r.files.get('/docs/Cockpit/aktien-cache.json')).toContain('"provider": "finnhub"');
   });
   it('offline: gespeicherte Werte + Hinweis', async () => {
-    const c = defaultConfig();
-    c.stocks.provider = 'finnhub';
+    const c = testConfig();
     c.general.refreshMinutes = 5;
     const files = configFile(c);
     const keychain = new Map([['cockpit.aktien.apikey', 'K']]);
@@ -184,12 +189,23 @@ describe('aktien-widget.js und aktien.js', () => {
     expect(r.widget!.allTexts().length).toBeGreaterThan(0);
   });
   it('Liste: Tippen auf Schlagzeile öffnet Artikel', async () => {
-    const r = await runScript('aktien', { files: configFile() });
+    const r = await runScript('aktien', {
+      files: configFile(),
+      keychain: new Map([['cockpit.aktien.apikey', 'K']]),
+      http: (url) =>
+        url.includes('/quote')
+          ? { status: 200, json: { c: 100, d: 1, dp: 1, pc: 99 } }
+          : { status: 200, json: [{ id: 1, headline: 'Schlagzeile', source: 'Q', url: 'https://nachricht.example/a', datetime: 1763500000 }] },
+    });
     const rows = r.tables[0].rows;
-    const news = rows.find((x) => x.cells[0]?.title?.startsWith('[Demo]'))!;
+    const news = rows.find((x) => x.cells[0]?.title === 'Schlagzeile')!;
     news.onSelect!();
-    expect(r.opened).toEqual(['https://example.com/']);
+    expect(r.opened).toEqual(['https://nachricht.example/a']);
     expect(rows[0].cells[0].subtitle).toMatch(/Keine Anlageberatung/);
+  });
+  it('Liste ohne Key: sachlicher Hinweis', async () => {
+    const r = await runScript('aktien', { files: configFile() });
+    expect(r.tables[0].rows[1].cells[0].title).toBe('API-Key fehlt');
   });
 });
 
