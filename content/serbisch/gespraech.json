@@ -1,0 +1,328 @@
+{
+  "pakete": [
+    {
+      "id": "kennenlernen",
+      "titel": "Kennenlernen",
+      "situation": "Erstes Treffen mit Freunden von Freunden.",
+      "phrasen": [
+        {
+          "sr": "Zdravo, ja sam Jan. Drago mi je.",
+          "de": "Hallo, ich bin Jan. Freut mich.",
+          "cyr": "Здраво, ја сам Јан. Драго ми је.",
+          "aussprache": "sdrawo ja ssam jan drago mi je"
+        },
+        {
+          "sr": "Kako se ti zoveš?",
+          "de": "Wie heißt du?",
+          "cyr": "Како се ти зовеш?",
+          "aussprache": "kako sse ti sowesch"
+        },
+        {
+          "sr": "Odakle si?",
+          "de": "Woher kommst du?",
+          "cyr": "Одакле си?",
+          "aussprache": "odakle ssi"
+        },
+        {
+          "sr": "Ja sam iz Nemačke, iz Minhena.",
+          "de": "Ich komme aus Deutschland, aus München.",
+          "cyr": "Ја сам из Немачке, из Минхена.",
+          "aussprache": "ja ssam is nematschke is minchena"
+        },
+        {
+          "sr": "Učim srpski, ali još govorim malo.",
+          "de": "Ich lerne Serbisch, aber ich spreche noch wenig.",
+          "cyr": "Учим српски, али још говорим мало.",
+          "aussprache": "utschim ssrpsski ali josch goworim malo"
+        },
+        {
+          "sr": "Odakle se vi znate?",
+          "de": "Woher kennt ihr euch?",
+          "cyr": "Одакле се ви знате?",
+          "aussprache": "odakle sse wi snate"
+        },
+        {
+          "sr": "Čime se baviš?",
+          "de": "Was machst du beruflich?",
+          "cyr": "Чиме се бавиш?",
+          "aussprache": "tschime sse bawisch"
+        },
+        {
+          "sr": "Govori polako, molim te.",
+          "de": "Sprich bitte langsam.",
+          "cyr": "Говори полако, молим те.",
+          "aussprache": "gowori polako molim te"
+        },
+        {
+          "sr": "Kako se kaže … na srpskom?",
+          "de": "Wie sagt man … auf Serbisch?",
+          "cyr": "Како се каже … на српском?",
+          "aussprache": "kako sse kazhe na ssrpsskom"
+        },
+        {
+          "sr": "Baš mi je drago što smo se upoznali.",
+          "de": "Ich freue mich sehr, dass wir uns kennengelernt haben.",
+          "cyr": "Баш ми је драго што смо се упознали.",
+          "aussprache": "basch mi je drago schto ssmo sse uposnali"
+        }
+      ]
+    },
+    {
+      "id": "essen-gehen",
+      "titel": "Essen gehen",
+      "situation": "Restaurant oder Kafana mit Freunden.",
+      "phrasen": [
+        {
+          "sr": "Imate li slobodan sto za četvoro?",
+          "de": "Haben Sie einen freien Tisch für vier?",
+          "cyr": "Имате ли слободан сто за четворо?",
+          "aussprache": "imate li sslobodan ssto sa tschetworo"
+        },
+        {
+          "sr": "Šta preporučujete?",
+          "de": "Was empfehlen Sie?",
+          "cyr": "Шта препоручујете?",
+          "aussprache": "schta preporutschujete"
+        },
+        {
+          "sr": "Šta je ovo tačno?",
+          "de": "Was ist das genau?",
+          "cyr": "Шта је ово тачно?",
+          "aussprache": "schta je owo tatschno"
+        },
+        {
+          "sr": "Uzeću ćevape i šopsku salatu.",
+          "de": "Ich nehme Ćevapi und einen Schopska-Salat.",
+          "cyr": "Узећу ћевапе и шопску салату.",
+          "aussprache": "usetju tjewape i schopssku ssalatu"
+        },
+        {
+          "sr": "Može još jedno pivo?",
+          "de": "Geht noch ein Bier?",
+          "cyr": "Може још једно пиво?",
+          "aussprache": "mozhe josch jedno piwo"
+        },
+        {
+          "sr": "Ovo je stvarno ukusno.",
+          "de": "Das ist wirklich lecker.",
+          "cyr": "Ово је стварно укусно.",
+          "aussprache": "owo je sstwarno ukussno"
+        },
+        {
+          "sr": "Živeli!",
+          "de": "Prost!",
+          "cyr": "Живели!",
+          "aussprache": "zhiweli"
+        },
+        {
+          "sr": "Ja častim.",
+          "de": "Ich lade ein.",
+          "cyr": "Ја частим.",
+          "aussprache": "ja tschasstim"
+        },
+        {
+          "sr": "Hajde da podelimo račun.",
+          "de": "Lass uns die Rechnung teilen.",
+          "cyr": "Хајде да поделимо рачун.",
+          "aussprache": "chajde da podelimo ratschun"
+        },
+        {
+          "sr": "Račun, molim vas.",
+          "de": "Die Rechnung, bitte.",
+          "cyr": "Рачун, молим вас.",
+          "aussprache": "ratschun molim wass"
+        }
+      ]
+    },
+    {
+      "id": "einladung",
+      "titel": "Einladungen",
+      "situation": "Bei jemandem zu Hause, Geburtstag oder Slava.",
+      "phrasen": [
+        {
+          "sr": "Hvala na pozivu!",
+          "de": "Danke für die Einladung!",
+          "cyr": "Хвала на позиву!",
+          "aussprache": "chwala na posiwu"
+        },
+        {
+          "sr": "Doneo sam nešto sitno.",
+          "de": "Ich habe eine Kleinigkeit mitgebracht.",
+          "needs_review": true,
+          "cyr": "Донео сам нешто ситно.",
+          "aussprache": "doneo ssam neschto ssitno"
+        },
+        {
+          "sr": "Imate lep stan.",
+          "de": "Sie haben eine schöne Wohnung.",
+          "cyr": "Имате леп стан.",
+          "aussprache": "imate lep sstan"
+        },
+        {
+          "sr": "Srećna slava!",
+          "de": "Frohe Slava!",
+          "cyr": "Срећна слава!",
+          "aussprache": "ssretjna sslawa"
+        },
+        {
+          "sr": "Srećan rođendan!",
+          "de": "Alles Gute zum Geburtstag!",
+          "cyr": "Срећан рођендан!",
+          "aussprache": "ssretjan rodjendan"
+        },
+        {
+          "sr": "Mogu li da pomognem?",
+          "de": "Kann ich helfen?",
+          "cyr": "Могу ли да помогнем?",
+          "aussprache": "mogu li da pomognem"
+        },
+        {
+          "sr": "Hvala, sit sam.",
+          "de": "Danke, ich bin satt.",
+          "cyr": "Хвала, сит сам.",
+          "aussprache": "chwala ssit ssam"
+        },
+        {
+          "sr": "Sve je bilo odlično.",
+          "de": "Alles war ausgezeichnet.",
+          "cyr": "Све је било одлично.",
+          "aussprache": "sswe je bilo odlitschno"
+        },
+        {
+          "sr": "Moram da krenem, kasno je.",
+          "de": "Ich muss los, es ist spät.",
+          "cyr": "Морам да кренем, касно је.",
+          "aussprache": "moram da krenem kassno je"
+        },
+        {
+          "sr": "Hvala na svemu, laku noć!",
+          "de": "Danke für alles, gute Nacht!",
+          "cyr": "Хвала на свему, лаку ноћ!",
+          "aussprache": "chwala na sswemu laku notj"
+        }
+      ]
+    },
+    {
+      "id": "smalltalk",
+      "titel": "Smalltalk",
+      "situation": "Kurze Gespräche zwischendurch.",
+      "phrasen": [
+        {
+          "sr": "Šta ima novo?",
+          "de": "Was gibt es Neues?",
+          "cyr": "Шта има ново?",
+          "aussprache": "schta ima nowo"
+        },
+        {
+          "sr": "Kako je bilo na poslu?",
+          "de": "Wie war es bei der Arbeit?",
+          "cyr": "Како је било на послу?",
+          "aussprache": "kako je bilo na posslu"
+        },
+        {
+          "sr": "Kakvo je vreme kod vas?",
+          "de": "Wie ist das Wetter bei euch?",
+          "cyr": "Какво је време код вас?",
+          "aussprache": "kakwo je wreme kod wass"
+        },
+        {
+          "sr": "Šta radiš za vikend?",
+          "de": "Was machst du am Wochenende?",
+          "cyr": "Шта радиш за викенд?",
+          "aussprache": "schta radisch sa wikend"
+        },
+        {
+          "sr": "Gledaš li fudbal?",
+          "de": "Schaust du Fußball?",
+          "cyr": "Гледаш ли фудбал?",
+          "aussprache": "gledasch li fudbal"
+        },
+        {
+          "sr": "Gde si bio na odmoru?",
+          "de": "Wo warst du im Urlaub?",
+          "cyr": "Где си био на одмору?",
+          "aussprache": "gde ssi bio na odmoru"
+        },
+        {
+          "sr": "Imaš li preporuku za neki film?",
+          "de": "Hast du eine Filmempfehlung?",
+          "cyr": "Имаш ли препоруку за неки филм?",
+          "aussprache": "imasch li preporuku sa neki film"
+        },
+        {
+          "sr": "Ne znam, šta ti misliš?",
+          "de": "Ich weiß nicht, was meinst du?",
+          "cyr": "Не знам, шта ти мислиш?",
+          "aussprache": "ne snam schta ti misslisch"
+        },
+        {
+          "sr": "To je zanimljivo, pričaj!",
+          "de": "Das ist interessant, erzähl!",
+          "cyr": "То је занимљиво, причај!",
+          "aussprache": "to je sanimljiwo pritschaj"
+        },
+        {
+          "sr": "Moram da idem, čujemo se!",
+          "de": "Ich muss gehen, wir hören uns!",
+          "cyr": "Морам да идем, чујемо се!",
+          "aussprache": "moram da idem tschujemo sse"
+        }
+      ]
+    },
+    {
+      "id": "verstehen",
+      "titel": "Wenn ich nicht verstehe",
+      "situation": "Nachfragen, ohne das Gespräch abzubrechen.",
+      "phrasen": [
+        {
+          "sr": "Izvini, nisam razumeo.",
+          "de": "Entschuldige, ich habe das nicht verstanden.",
+          "cyr": "Извини, нисам разумео.",
+          "aussprache": "iswini nissam rasumeo"
+        },
+        {
+          "sr": "Možeš li da ponoviš?",
+          "de": "Kannst du das wiederholen?",
+          "cyr": "Можеш ли да поновиш?",
+          "aussprache": "mozhesch li da ponowisch"
+        },
+        {
+          "sr": "Možeš li malo sporije?",
+          "de": "Kannst du etwas langsamer sprechen?",
+          "cyr": "Можеш ли мало спорије?",
+          "aussprache": "mozhesch li malo ssporije"
+        },
+        {
+          "sr": "Šta znači ta reč?",
+          "de": "Was bedeutet dieses Wort?",
+          "cyr": "Шта значи та реч?",
+          "aussprache": "schta snatschi ta retsch"
+        },
+        {
+          "sr": "Kako se to piše?",
+          "de": "Wie schreibt man das?",
+          "cyr": "Како се то пише?",
+          "aussprache": "kako sse to pische"
+        },
+        {
+          "sr": "Da li sam dobro rekao?",
+          "de": "Habe ich das richtig gesagt?",
+          "cyr": "Да ли сам добро рекао?",
+          "aussprache": "da li ssam dobro rekao"
+        },
+        {
+          "sr": "Ispravi me, molim te.",
+          "de": "Korrigier mich bitte.",
+          "cyr": "Исправи ме, молим те.",
+          "aussprache": "issprawi me molim te"
+        },
+        {
+          "sr": "Aha, sad razumem.",
+          "de": "Ah, jetzt verstehe ich.",
+          "cyr": "Аха, сад разумем.",
+          "aussprache": "acha ssad rasumem"
+        }
+      ]
+    }
+  ]
+}

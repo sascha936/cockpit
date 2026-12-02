@@ -1,0 +1,549 @@
+{
+  "id": "e03",
+  "nr": 3,
+  "titel": "Familie",
+  "beschreibung": "Familienmitglieder vorstellen und nach der Familie fragen.",
+  "eintraege": [
+    {
+      "id": "e03-porodica",
+      "sr": "porodica",
+      "cyr": "породица",
+      "de": "Familie",
+      "aussprache": "porodiza",
+      "bsp": {
+        "sr": "Moja porodica živi u Novom Sadu.",
+        "cyr": "Моја породица живи у Новом Саду.",
+        "de": "Meine Familie lebt in Novi Sad."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Users"
+    },
+    {
+      "id": "e03-majka",
+      "sr": "majka",
+      "cyr": "мајка",
+      "de": "Mutter",
+      "aussprache": "majka",
+      "bsp": {
+        "sr": "Moja majka je lekarka.",
+        "cyr": "Моја мајка је лекарка.",
+        "de": "Meine Mutter ist Ärztin."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-mama",
+      "sr": "mama",
+      "cyr": "мама",
+      "de": "Mama",
+      "aussprache": "mama",
+      "bsp": {
+        "sr": "Mama, gde si?",
+        "cyr": "Мама, где си?",
+        "de": "Mama, wo bist du?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-otac",
+      "sr": "otac",
+      "cyr": "отац",
+      "de": "Vater",
+      "aussprache": "otaz",
+      "bsp": {
+        "sr": "Moj otac puno radi.",
+        "cyr": "Мој отац пуно ради.",
+        "de": "Mein Vater arbeitet viel."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-tata",
+      "sr": "tata",
+      "cyr": "тата",
+      "de": "Papa",
+      "aussprache": "tata",
+      "bsp": {
+        "sr": "Tata je kod kuće.",
+        "cyr": "Тата је код куће.",
+        "de": "Papa ist zu Hause."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-roditelji",
+      "sr": "roditelji",
+      "cyr": "родитељи",
+      "de": "Eltern",
+      "aussprache": "roditelji",
+      "bsp": {
+        "sr": "Moji roditelji su u penziji.",
+        "cyr": "Моји родитељи су у пензији.",
+        "de": "Meine Eltern sind in Rente."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-brat",
+      "sr": "brat",
+      "cyr": "брат",
+      "de": "Bruder",
+      "aussprache": "brat",
+      "bsp": {
+        "sr": "Moj brat živi u Beču.",
+        "cyr": "Мој брат живи у Бечу.",
+        "de": "Mein Bruder lebt in Wien."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-sestra",
+      "sr": "sestra",
+      "cyr": "сестра",
+      "de": "Schwester",
+      "aussprache": "ssesstra",
+      "bsp": {
+        "sr": "Imam jednu sestru.",
+        "cyr": "Имам једну сестру.",
+        "de": "Ich habe eine Schwester."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Akkusativ: sestru."
+    },
+    {
+      "id": "e03-sin",
+      "sr": "sin",
+      "cyr": "син",
+      "de": "Sohn",
+      "aussprache": "ssin",
+      "bsp": {
+        "sr": "Naš sin ima pet godina.",
+        "cyr": "Наш син има пет година.",
+        "de": "Unser Sohn ist fünf Jahre alt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-cerka",
+      "sr": "ćerka",
+      "cyr": "ћерка",
+      "de": "Tochter",
+      "aussprache": "tjerka",
+      "bsp": {
+        "sr": "Ovo je moja ćerka Ana.",
+        "cyr": "Ово је моја ћерка Ана.",
+        "de": "Das ist meine Tochter Ana."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-dete",
+      "sr": "dete",
+      "cyr": "дете",
+      "de": "Kind",
+      "aussprache": "dete",
+      "bsp": {
+        "sr": "Dete spava.",
+        "cyr": "Дете спава.",
+        "de": "Das Kind schläft."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Baby"
+    },
+    {
+      "id": "e03-deca",
+      "sr": "deca",
+      "cyr": "деца",
+      "de": "Kinder",
+      "aussprache": "deza",
+      "bsp": {
+        "sr": "Deca su u školi.",
+        "cyr": "Деца су у школи.",
+        "de": "Die Kinder sind in der Schule."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Unregelmäßiger Plural von dete."
+    },
+    {
+      "id": "e03-muz",
+      "sr": "muž",
+      "cyr": "муж",
+      "de": "Ehemann|Mann",
+      "aussprache": "muzh",
+      "bsp": {
+        "sr": "Ovo je moj muž.",
+        "cyr": "Ово је мој муж.",
+        "de": "Das ist mein Mann."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-zena",
+      "sr": "žena",
+      "cyr": "жена",
+      "de": "Ehefrau|Frau",
+      "aussprache": "zhena",
+      "bsp": {
+        "sr": "Moja žena je iz Srbije.",
+        "cyr": "Моја жена је из Србије.",
+        "de": "Meine Frau ist aus Serbien."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-baka",
+      "sr": "baka",
+      "cyr": "бака",
+      "de": "Oma|Großmutter",
+      "aussprache": "baka",
+      "bsp": {
+        "sr": "Baka pravi najbolje kolače.",
+        "cyr": "Бака прави најбоље колаче.",
+        "de": "Oma backt die besten Kuchen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-deda",
+      "sr": "deda",
+      "cyr": "деда",
+      "de": "Opa|Großvater",
+      "aussprache": "deda",
+      "bsp": {
+        "sr": "Deda živi na selu.",
+        "cyr": "Деда живи на селу.",
+        "de": "Opa lebt auf dem Land."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-tetka",
+      "sr": "tetka",
+      "cyr": "тетка",
+      "de": "Tante",
+      "aussprache": "tetka",
+      "bsp": {
+        "sr": "Moja tetka dolazi sutra.",
+        "cyr": "Моја тетка долази сутра.",
+        "de": "Meine Tante kommt morgen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-ujak",
+      "sr": "ujak",
+      "cyr": "ујак",
+      "de": "Onkel (Bruder der Mutter)",
+      "aussprache": "ujak",
+      "bsp": {
+        "sr": "Ujak ima veliku kuću.",
+        "cyr": "Ујак има велику кућу.",
+        "de": "Der Onkel hat ein großes Haus."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Bruder des Vaters: stric. Mann der Tante: teča.",
+      "needs_review": true
+    },
+    {
+      "id": "e03-rodjak",
+      "sr": "rođak",
+      "cyr": "рођак",
+      "de": "Cousin|Verwandter",
+      "aussprache": "rodjak",
+      "bsp": {
+        "sr": "On je moj rođak.",
+        "cyr": "Он је мој рођак.",
+        "de": "Er ist mein Cousin."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich: rođaka."
+    },
+    {
+      "id": "e03-prijatelj",
+      "sr": "prijatelj",
+      "cyr": "пријатељ",
+      "de": "Freund",
+      "aussprache": "prijatelj",
+      "bsp": {
+        "sr": "Ovo je moj prijatelj Marko.",
+        "cyr": "Ово је мој пријатељ Марко.",
+        "de": "Das ist mein Freund Marko."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich: prijateljica. Fester Freund: dečko, feste Freundin: devojka."
+    },
+    {
+      "id": "e03-ovo-je",
+      "sr": "ovo je",
+      "cyr": "ово је",
+      "de": "das ist",
+      "aussprache": "owo je",
+      "bsp": {
+        "sr": "Ovo je moja porodica.",
+        "cyr": "Ово је моја породица.",
+        "de": "Das ist meine Familie."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e03-braca-sestre",
+      "sr": "imaš li braću i sestre?",
+      "cyr": "имаш ли браћу и сестре?",
+      "de": "hast du Geschwister?",
+      "aussprache": "imasch li bratju i ssesstre",
+      "bsp": {
+        "sr": "Imaš li braću i sestre? – Imam jednog brata.",
+        "cyr": "Имаш ли браћу и сестре? – Имам једног брата.",
+        "de": "Hast du Geschwister? – Ich habe einen Bruder."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e03-jednog-brata",
+      "sr": "imam jednog brata",
+      "cyr": "имам једног брата",
+      "de": "ich habe einen Bruder",
+      "aussprache": "imam jednog brata",
+      "bsp": {
+        "sr": "Imam jednog brata i dve sestre.",
+        "cyr": "Имам једног брата и две сестре.",
+        "de": "Ich habe einen Bruder und zwei Schwestern."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Lebewesen (männlich) im Akkusativ: jednog brata."
+    },
+    {
+      "id": "e03-stariji",
+      "sr": "stariji",
+      "cyr": "старији",
+      "de": "älter",
+      "aussprache": "sstariji",
+      "bsp": {
+        "sr": "Moj stariji brat je oženjen.",
+        "cyr": "Мој старији брат је ожењен.",
+        "de": "Mein älterer Bruder ist verheiratet."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-mladji",
+      "sr": "mlađi",
+      "cyr": "млађи",
+      "de": "jünger",
+      "aussprache": "mladji",
+      "bsp": {
+        "sr": "Mlađa sestra još studira.",
+        "cyr": "Млађа сестра још студира.",
+        "de": "Die jüngere Schwester studiert noch."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-ozenjen",
+      "sr": "oženjen",
+      "cyr": "ожењен",
+      "de": "verheiratet (Mann)",
+      "aussprache": "ozhenjen",
+      "bsp": {
+        "sr": "Da li si oženjen?",
+        "cyr": "Да ли си ожењен?",
+        "de": "Bist du verheiratet?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Von Frauen: udata."
+    },
+    {
+      "id": "e03-koliko-dece",
+      "sr": "koliko imaš dece?",
+      "cyr": "колико имаш деце?",
+      "de": "wie viele Kinder hast du?",
+      "aussprache": "koliko imasch deze",
+      "bsp": {
+        "sr": "Koliko imaš dece? – Dvoje.",
+        "cyr": "Колико имаш деце? – Двоје.",
+        "de": "Wie viele Kinder hast du? – Zwei."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Kinder zählt man mit Sammelzahlen: dvoje, troje dece."
+    },
+    {
+      "id": "e03-zajedno",
+      "sr": "zajedno",
+      "cyr": "заједно",
+      "de": "zusammen",
+      "aussprache": "sajedno",
+      "bsp": {
+        "sr": "Živimo zajedno.",
+        "cyr": "Живимо заједно.",
+        "de": "Wir wohnen zusammen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e03-kod-kuce",
+      "sr": "kod kuće",
+      "cyr": "код куће",
+      "de": "zu Hause",
+      "aussprache": "kod kutje",
+      "bsp": {
+        "sr": "Večeras sam kod kuće.",
+        "cyr": "Вечерас сам код куће.",
+        "de": "Heute Abend bin ich zu Hause."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Home"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e03-l1",
+      "titel": "Eltern",
+      "eintraege": [
+        "e03-porodica",
+        "e03-majka",
+        "e03-mama",
+        "e03-otac",
+        "e03-tata",
+        "e03-roditelji"
+      ]
+    },
+    {
+      "id": "e03-l2",
+      "titel": "Geschwister und Kinder",
+      "eintraege": [
+        "e03-brat",
+        "e03-sestra",
+        "e03-sin",
+        "e03-cerka",
+        "e03-dete",
+        "e03-deca"
+      ]
+    },
+    {
+      "id": "e03-l3",
+      "titel": "Partner und Großeltern",
+      "eintraege": [
+        "e03-muz",
+        "e03-zena",
+        "e03-baka",
+        "e03-deda",
+        "e03-ovo-je"
+      ]
+    },
+    {
+      "id": "e03-l4",
+      "titel": "Weitere Verwandte",
+      "eintraege": [
+        "e03-tetka",
+        "e03-ujak",
+        "e03-rodjak",
+        "e03-prijatelj",
+        "e03-kod-kuce"
+      ]
+    },
+    {
+      "id": "e03-l5",
+      "titel": "Nach der Familie fragen",
+      "eintraege": [
+        "e03-braca-sestre",
+        "e03-jednog-brata",
+        "e03-stariji",
+        "e03-mladji",
+        "e03-ozenjen"
+      ]
+    },
+    {
+      "id": "e03-l6",
+      "titel": "Zusammenleben",
+      "eintraege": [
+        "e03-koliko-dece",
+        "e03-zajedno"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e03-d1",
+      "titel": "Fotos zeigen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Ko je ovo na slici?",
+          "de": "Wer ist das auf dem Foto?",
+          "cyr": "Ко је ово на слици?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ovo je moja sestra.",
+          "de": "Das ist meine Schwester.",
+          "falsch": [
+            "Ovo je moj sestra.",
+            "Imam pet godina."
+          ],
+          "cyr": "Ово је моја сестра."
+        },
+        {
+          "wer": "a",
+          "sr": "Lepa je! Imaš li još braće i sestara?",
+          "de": "Sie ist hübsch! Hast du noch mehr Geschwister?",
+          "cyr": "Лепа је! Имаш ли још браће и сестара?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Imam i jednog brata.",
+          "de": "Ich habe auch einen Bruder.",
+          "falsch": [
+            "Imam jedan brat.",
+            "Moja baka je lekarka."
+          ],
+          "cyr": "Имам и једног брата."
+        },
+        {
+          "wer": "a",
+          "sr": "Gde žive?",
+          "de": "Wo leben sie?",
+          "cyr": "Где живе?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Brat živi u Beču, a sestra kod roditelja.",
+          "de": "Mein Bruder lebt in Wien und meine Schwester bei den Eltern.",
+          "falsch": [
+            "Živimo u pet sati.",
+            "Ne razumem, hvala."
+          ],
+          "cyr": "Брат живи у Бечу, а сестра код родитеља."
+        }
+      ]
+    }
+  ]
+}

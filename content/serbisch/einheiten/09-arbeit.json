@@ -1,0 +1,472 @@
+{
+  "id": "e09",
+  "nr": 9,
+  "titel": "Arbeit",
+  "beschreibung": "Über den Beruf sprechen, Kollegen, Arbeitsalltag.",
+  "eintraege": [
+    {
+      "id": "e09-posao",
+      "sr": "posao",
+      "cyr": "посао",
+      "de": "Arbeit|Job",
+      "aussprache": "possao",
+      "bsp": {
+        "sr": "Imam novi posao.",
+        "cyr": "Имам нови посао.",
+        "de": "Ich habe einen neuen Job."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Briefcase"
+    },
+    {
+      "id": "e09-cime-se-bavis",
+      "sr": "čime se baviš?",
+      "cyr": "чиме се бавиш?",
+      "de": "was machst du beruflich?",
+      "aussprache": "tschime sse bawisch",
+      "bsp": {
+        "sr": "A čime se ti baviš?",
+        "cyr": "А чиме се ти бавиш?",
+        "de": "Und was machst du beruflich?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e09-radim-kao",
+      "sr": "radim kao…",
+      "cyr": "радим као…",
+      "de": "ich arbeite als …",
+      "aussprache": "radim kao",
+      "bsp": {
+        "sr": "Radim kao inženjer.",
+        "cyr": "Радим као инжењер.",
+        "de": "Ich arbeite als Ingenieur."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Danach Nominativ: radim kao lekar."
+    },
+    {
+      "id": "e09-gde-radis",
+      "sr": "gde radiš?",
+      "cyr": "где радиш?",
+      "de": "wo arbeitest du?",
+      "aussprache": "gde radisch",
+      "bsp": {
+        "sr": "Gde radiš? – U jednoj IT firmi.",
+        "cyr": "Где радиш? – У једној ИТ фирми.",
+        "de": "Wo arbeitest du? – In einer IT-Firma."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e09-firma",
+      "sr": "firma",
+      "cyr": "фирма",
+      "de": "Firma",
+      "aussprache": "firma",
+      "bsp": {
+        "sr": "Firma je u centru grada.",
+        "cyr": "Фирма је у центру града.",
+        "de": "Die Firma ist im Stadtzentrum."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Building2"
+    },
+    {
+      "id": "e09-kancelarija",
+      "sr": "kancelarija",
+      "cyr": "канцеларија",
+      "de": "Büro",
+      "aussprache": "kanzelarija",
+      "bsp": {
+        "sr": "Danas sam u kancelariji.",
+        "cyr": "Данас сам у канцеларији.",
+        "de": "Heute bin ich im Büro."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e09-od-kuce",
+      "sr": "radim od kuće",
+      "cyr": "радим од куће",
+      "de": "ich arbeite von zu Hause",
+      "aussprache": "radim od kutje",
+      "bsp": {
+        "sr": "Petkom radim od kuće.",
+        "cyr": "Петком радим од куће.",
+        "de": "Freitags arbeite ich von zu Hause."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Laptop"
+    },
+    {
+      "id": "e09-kolega",
+      "sr": "kolega",
+      "cyr": "колега",
+      "de": "Kollege",
+      "aussprache": "kolega",
+      "bsp": {
+        "sr": "Ovo je moj kolega Nikola.",
+        "cyr": "Ово је мој колега Никола.",
+        "de": "Das ist mein Kollege Nikola."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Kollegin: koleginica."
+    },
+    {
+      "id": "e09-sef",
+      "sr": "šef",
+      "cyr": "шеф",
+      "de": "Chef",
+      "aussprache": "schef",
+      "bsp": {
+        "sr": "Šef je danas na sastanku.",
+        "cyr": "Шеф је данас на састанку.",
+        "de": "Der Chef ist heute in einer Besprechung."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e09-sastanak",
+      "sr": "sastanak",
+      "cyr": "састанак",
+      "de": "Besprechung|Meeting",
+      "aussprache": "ssasstanak",
+      "bsp": {
+        "sr": "Imam sastanak u deset.",
+        "cyr": "Имам састанак у десет.",
+        "de": "Ich habe um zehn eine Besprechung."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e09-inzenjer",
+      "sr": "inženjer",
+      "cyr": "инжењер",
+      "de": "Ingenieur",
+      "aussprache": "inzhenjer",
+      "bsp": {
+        "sr": "Moj brat je inženjer.",
+        "cyr": "Мој брат је инжењер.",
+        "de": "Mein Bruder ist Ingenieur."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Weiblich oft ebenfalls inženjer, auch inženjerka."
+    },
+    {
+      "id": "e09-lekar",
+      "sr": "lekar",
+      "cyr": "лекар",
+      "de": "Arzt",
+      "aussprache": "lekar",
+      "bsp": {
+        "sr": "Ona je lekar u bolnici.",
+        "cyr": "Она је лекар у болници.",
+        "de": "Sie ist Ärztin im Krankenhaus."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Stethoscope",
+      "hinweis": "Auch für Frauen üblich; umgangssprachlich doktor."
+    },
+    {
+      "id": "e09-ucitelj",
+      "sr": "učitelj",
+      "cyr": "учитељ",
+      "de": "Lehrer",
+      "aussprache": "utschitelj",
+      "bsp": {
+        "sr": "Moja majka je učiteljica.",
+        "cyr": "Моја мајка је учитељица.",
+        "de": "Meine Mutter ist Lehrerin."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Lehrerin: učiteljica. An weiterführenden Schulen: profesor.",
+      "needs_review": true
+    },
+    {
+      "id": "e09-programer",
+      "sr": "programer",
+      "cyr": "програмер",
+      "de": "Programmierer",
+      "aussprache": "programer",
+      "bsp": {
+        "sr": "Radim kao programer.",
+        "cyr": "Радим као програмер.",
+        "de": "Ich arbeite als Programmierer."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Monitor"
+    },
+    {
+      "id": "e09-student",
+      "sr": "student",
+      "cyr": "студент",
+      "de": "Student",
+      "aussprache": "sstudent",
+      "bsp": {
+        "sr": "Još sam student.",
+        "cyr": "Још сам студент.",
+        "de": "Ich bin noch Student."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Studentin: studentkinja."
+    },
+    {
+      "id": "e09-puno-posla",
+      "sr": "imam puno posla",
+      "cyr": "имам пуно посла",
+      "de": "ich habe viel zu tun",
+      "aussprache": "imam puno possla",
+      "bsp": {
+        "sr": "Ove nedelje imam puno posla.",
+        "cyr": "Ове недеље имам пуно посла.",
+        "de": "Diese Woche habe ich viel zu tun."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e09-pauza",
+      "sr": "pauza",
+      "cyr": "пауза",
+      "de": "Pause",
+      "aussprache": "pausa",
+      "bsp": {
+        "sr": "Hajde na pauzu.",
+        "cyr": "Хајде на паузу.",
+        "de": "Lass uns Pause machen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coffee"
+    },
+    {
+      "id": "e09-slobodan-dan",
+      "sr": "slobodan dan",
+      "cyr": "слободан дан",
+      "de": "freier Tag",
+      "aussprache": "sslobodan dan",
+      "bsp": {
+        "sr": "Sutra imam slobodan dan.",
+        "cyr": "Сутра имам слободан дан.",
+        "de": "Morgen habe ich frei."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e09-odmor",
+      "sr": "odmor",
+      "cyr": "одмор",
+      "de": "Urlaub|Erholung",
+      "aussprache": "odmor",
+      "bsp": {
+        "sr": "Idem na odmor u julu.",
+        "cyr": "Идем на одмор у јулу.",
+        "de": "Im Juli gehe ich in den Urlaub."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Umbrella"
+    },
+    {
+      "id": "e09-plata",
+      "sr": "plata",
+      "cyr": "плата",
+      "de": "Gehalt",
+      "aussprache": "plata",
+      "bsp": {
+        "sr": "Plata je dobra.",
+        "cyr": "Плата је добра.",
+        "de": "Das Gehalt ist gut."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Wallet"
+    },
+    {
+      "id": "e09-rok",
+      "sr": "rok",
+      "cyr": "рок",
+      "de": "Frist|Deadline",
+      "aussprache": "rok",
+      "bsp": {
+        "sr": "Rok je u petak.",
+        "cyr": "Рок је у петак.",
+        "de": "Die Frist ist am Freitag."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e09-projekat",
+      "sr": "projekat",
+      "cyr": "пројекат",
+      "de": "Projekt",
+      "aussprache": "projekat",
+      "bsp": {
+        "sr": "Radimo na novom projektu.",
+        "cyr": "Радимо на новом пројекту.",
+        "de": "Wir arbeiten an einem neuen Projekt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e09-mejl",
+      "sr": "mejl",
+      "cyr": "мејл",
+      "de": "E-Mail",
+      "aussprache": "mejl",
+      "bsp": {
+        "sr": "Poslaću ti mejl.",
+        "cyr": "Послаћу ти мејл.",
+        "de": "Ich schicke dir eine E-Mail."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mail"
+    },
+    {
+      "id": "e09-svidja-posao",
+      "sr": "sviđa mi se posao",
+      "cyr": "свиђа ми се посао",
+      "de": "die Arbeit gefällt mir",
+      "aussprache": "sswidja mi sse possao",
+      "bsp": {
+        "sr": "Sviđa mi se moj posao.",
+        "cyr": "Свиђа ми се мој посао.",
+        "de": "Meine Arbeit gefällt mir."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e09-umoran-od-posla",
+      "sr": "umoran sam od posla",
+      "cyr": "уморан сам од посла",
+      "de": "ich bin müde von der Arbeit",
+      "aussprache": "umoran ssam od possla",
+      "bsp": {
+        "sr": "Danas sam baš umoran od posla.",
+        "cyr": "Данас сам баш уморан од посла.",
+        "de": "Heute bin ich richtig müde von der Arbeit."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Frauen: umorna sam."
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e09-l1",
+      "titel": "Beruf erfragen",
+      "eintraege": [
+        "e09-posao",
+        "e09-cime-se-bavis",
+        "e09-radim-kao",
+        "e09-gde-radis"
+      ]
+    },
+    {
+      "id": "e09-l2",
+      "titel": "Arbeitsort",
+      "eintraege": [
+        "e09-firma",
+        "e09-kancelarija",
+        "e09-od-kuce",
+        "e09-kolega",
+        "e09-sef",
+        "e09-sastanak"
+      ]
+    },
+    {
+      "id": "e09-l3",
+      "titel": "Berufe",
+      "eintraege": [
+        "e09-inzenjer",
+        "e09-lekar",
+        "e09-ucitelj",
+        "e09-programer",
+        "e09-student"
+      ]
+    },
+    {
+      "id": "e09-l4",
+      "titel": "Arbeitsalltag",
+      "eintraege": [
+        "e09-puno-posla",
+        "e09-pauza",
+        "e09-slobodan-dan",
+        "e09-odmor",
+        "e09-plata"
+      ]
+    },
+    {
+      "id": "e09-l5",
+      "titel": "Projekte und Stimmung",
+      "eintraege": [
+        "e09-rok",
+        "e09-projekat",
+        "e09-mejl",
+        "e09-svidja-posao",
+        "e09-umoran-od-posla"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e09-d1",
+      "titel": "Nach dem Beruf fragen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Čime se baviš?",
+          "de": "Was machst du beruflich?",
+          "cyr": "Чиме се бавиш?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Radim kao inženjer u jednoj firmi.",
+          "de": "Ich arbeite als Ingenieur in einer Firma.",
+          "falsch": [
+            "Radim kao inženjera u firma.",
+            "Imam slobodan petak u julu."
+          ],
+          "cyr": "Радим као инжењер у једној фирми."
+        },
+        {
+          "wer": "a",
+          "sr": "Sviđa li ti se posao?",
+          "de": "Gefällt dir die Arbeit?",
+          "cyr": "Свиђа ли ти се посао?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Da, ali imam puno posla.",
+          "de": "Ja, aber ich habe viel zu tun.",
+          "falsch": [
+            "Da, ali plata je pauza.",
+            "Ne razumem, molim."
+          ],
+          "cyr": "Да, али имам пуно посла."
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,7 @@ const isRed = (u) => u === 'ueberfaellig' || u === 'heute' || u === 'bald';
 
 /** Eigene Erinnerungen entfernen und neu planen. Rückgabe: Anzahl geplant. */
 async function scheduleReminders() {
+  await lib.lernErinnerungPlanen(cfg);
   const pending = await Notification.allPending();
   const ours = pending.filter((n) => n.threadIdentifier === lib.NOTIFY_THREAD).map((n) => n.identifier);
   if (ours.length) Notification.removePending(ours);

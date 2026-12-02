@@ -1,0 +1,575 @@
+{
+  "id": "e05",
+  "nr": 5,
+  "titel": "Einkaufen",
+  "beschreibung": "Im Laden, auf dem Markt und beim Bezahlen.",
+  "eintraege": [
+    {
+      "id": "e05-prodavnica",
+      "sr": "prodavnica",
+      "cyr": "продавница",
+      "de": "Laden|Geschäft",
+      "aussprache": "prodawniza",
+      "bsp": {
+        "sr": "Prodavnica je preko puta.",
+        "cyr": "Продавница је преко пута.",
+        "de": "Der Laden ist gegenüber."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Store"
+    },
+    {
+      "id": "e05-pijaca",
+      "sr": "pijaca",
+      "cyr": "пијаца",
+      "de": "Markt",
+      "aussprache": "pijaza",
+      "bsp": {
+        "sr": "Subotom idem na pijacu.",
+        "cyr": "Суботом идем на пијацу.",
+        "de": "Samstags gehe ich auf den Markt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "ShoppingBag"
+    },
+    {
+      "id": "e05-pekara",
+      "sr": "pekara",
+      "cyr": "пекара",
+      "de": "Bäckerei",
+      "aussprache": "pekara",
+      "bsp": {
+        "sr": "Pekara radi od šest.",
+        "cyr": "Пекара ради од шест.",
+        "de": "Die Bäckerei hat ab sechs geöffnet."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Croissant"
+    },
+    {
+      "id": "e05-apoteka",
+      "sr": "apoteka",
+      "cyr": "апотека",
+      "de": "Apotheke",
+      "aussprache": "apoteka",
+      "bsp": {
+        "sr": "Gde je najbliža apoteka?",
+        "cyr": "Где је најближа апотека?",
+        "de": "Wo ist die nächste Apotheke?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Pill"
+    },
+    {
+      "id": "e05-cena",
+      "sr": "cena",
+      "cyr": "цена",
+      "de": "Preis",
+      "aussprache": "zena",
+      "bsp": {
+        "sr": "Kolika je cena?",
+        "cyr": "Колика је цена?",
+        "de": "Wie hoch ist der Preis?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Tag"
+    },
+    {
+      "id": "e05-skupo",
+      "sr": "skupo",
+      "cyr": "скупо",
+      "de": "teuer",
+      "aussprache": "sskupo",
+      "bsp": {
+        "sr": "To je previše skupo.",
+        "cyr": "То је превише скупо.",
+        "de": "Das ist zu teuer."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-jeftino",
+      "sr": "jeftino",
+      "cyr": "јефтино",
+      "de": "billig|günstig",
+      "aussprache": "jeftino",
+      "bsp": {
+        "sr": "Na pijaci je jeftinije.",
+        "cyr": "На пијаци је јефтиније.",
+        "de": "Auf dem Markt ist es günstiger."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-imate-li",
+      "sr": "imate li…?",
+      "cyr": "имате ли…?",
+      "de": "haben Sie …?",
+      "aussprache": "imate li",
+      "bsp": {
+        "sr": "Imate li integralni hleb?",
+        "cyr": "Имате ли интегрални хлеб?",
+        "de": "Haben Sie Vollkornbrot?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Antwort: Imamo. / Nemamo."
+    },
+    {
+      "id": "e05-nemamo",
+      "sr": "nemamo",
+      "cyr": "немамо",
+      "de": "haben wir nicht",
+      "aussprache": "nemamo",
+      "bsp": {
+        "sr": "Nažalost, nemamo.",
+        "cyr": "Нажалост, немамо.",
+        "de": "Leider haben wir das nicht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-samo-gledam",
+      "sr": "samo gledam",
+      "cyr": "само гледам",
+      "de": "ich schaue nur",
+      "aussprache": "ssamo gledam",
+      "bsp": {
+        "sr": "Hvala, samo gledam.",
+        "cyr": "Хвала, само гледам.",
+        "de": "Danke, ich schaue nur."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e05-treba-mi",
+      "sr": "treba mi",
+      "cyr": "треба ми",
+      "de": "ich brauche",
+      "aussprache": "treba mi",
+      "bsp": {
+        "sr": "Treba mi kesa.",
+        "cyr": "Треба ми кеса.",
+        "de": "Ich brauche eine Tüte."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Wörtlich: „mir ist nötig“. Was man braucht, steht im Nominativ."
+    },
+    {
+      "id": "e05-kesa",
+      "sr": "kesa",
+      "cyr": "кеса",
+      "de": "Tüte",
+      "aussprache": "kessa",
+      "bsp": {
+        "sr": "Da li vam treba kesa?",
+        "cyr": "Да ли вам треба кеса?",
+        "de": "Brauchen Sie eine Tüte?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "ShoppingBag"
+    },
+    {
+      "id": "e05-kilo",
+      "sr": "kilo",
+      "cyr": "кило",
+      "de": "Kilo",
+      "aussprache": "kilo",
+      "bsp": {
+        "sr": "Kilo paradajza, molim.",
+        "cyr": "Кило парадајза, молим.",
+        "de": "Ein Kilo Tomaten, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Scale"
+    },
+    {
+      "id": "e05-pola-kile",
+      "sr": "pola kile",
+      "cyr": "пола киле",
+      "de": "ein halbes Kilo",
+      "aussprache": "pola kile",
+      "bsp": {
+        "sr": "Pola kile sira, molim.",
+        "cyr": "Пола киле сира, молим.",
+        "de": "Ein halbes Kilo Käse, bitte."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e05-komad",
+      "sr": "komad",
+      "cyr": "комад",
+      "de": "Stück",
+      "aussprache": "komad",
+      "bsp": {
+        "sr": "Dva komada, molim.",
+        "cyr": "Два комада, молим.",
+        "de": "Zwei Stück, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-ovaj",
+      "sr": "ovaj",
+      "cyr": "овај",
+      "de": "dieser",
+      "aussprache": "owaj",
+      "bsp": {
+        "sr": "Ovaj je bolji.",
+        "cyr": "Овај је бољи.",
+        "de": "Dieser ist besser."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Dieser/diese/dieses: ovaj, ova, ovo."
+    },
+    {
+      "id": "e05-veliki",
+      "sr": "veliki",
+      "cyr": "велики",
+      "de": "groß",
+      "aussprache": "weliki",
+      "bsp": {
+        "sr": "Imate li veći broj?",
+        "cyr": "Имате ли већи број?",
+        "de": "Haben Sie eine größere Größe?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Steigerung: veći."
+    },
+    {
+      "id": "e05-mali",
+      "sr": "mali",
+      "cyr": "мали",
+      "de": "klein",
+      "aussprache": "mali",
+      "bsp": {
+        "sr": "Ovo je malo, treba mi veće.",
+        "cyr": "Ово је мало, треба ми веће.",
+        "de": "Das ist klein, ich brauche etwas Größeres."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-platiti-karticom",
+      "sr": "mogu li da platim karticom?",
+      "cyr": "могу ли да платим картицом?",
+      "de": "kann ich mit Karte zahlen?",
+      "aussprache": "mogu li da platim kartizom",
+      "bsp": {
+        "sr": "Izvinite, mogu li da platim karticom?",
+        "cyr": "Извините, могу ли да платим картицом?",
+        "de": "Entschuldigung, kann ich mit Karte zahlen?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "CreditCard"
+    },
+    {
+      "id": "e05-gotovina",
+      "sr": "gotovina",
+      "cyr": "готовина",
+      "de": "Bargeld",
+      "aussprache": "gotowina",
+      "bsp": {
+        "sr": "Samo gotovina, nažalost.",
+        "cyr": "Само готовина, нажалост.",
+        "de": "Leider nur Bargeld."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Banknote"
+    },
+    {
+      "id": "e05-kusur",
+      "sr": "kusur",
+      "cyr": "кусур",
+      "de": "Wechselgeld",
+      "aussprache": "kussur",
+      "bsp": {
+        "sr": "Izvolite kusur.",
+        "cyr": "Изволите кусур.",
+        "de": "Hier ist Ihr Wechselgeld."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coins"
+    },
+    {
+      "id": "e05-racun-kupovina",
+      "sr": "račun",
+      "cyr": "рачун",
+      "de": "Rechnung|Kassenbon",
+      "aussprache": "ratschun",
+      "bsp": {
+        "sr": "Treba li vam račun?",
+        "cyr": "Треба ли вам рачун?",
+        "de": "Brauchen Sie den Kassenbon?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-popust",
+      "sr": "popust",
+      "cyr": "попуст",
+      "de": "Rabatt",
+      "aussprache": "popusst",
+      "bsp": {
+        "sr": "Ima li popusta?",
+        "cyr": "Има ли попуста?",
+        "de": "Gibt es einen Rabatt?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Percent"
+    },
+    {
+      "id": "e05-otvoreno",
+      "sr": "otvoreno",
+      "cyr": "отворено",
+      "de": "geöffnet",
+      "aussprache": "otworeno",
+      "bsp": {
+        "sr": "Da li je otvoreno nedeljom?",
+        "cyr": "Да ли је отворено недељом?",
+        "de": "Ist sonntags geöffnet?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-zatvoreno",
+      "sr": "zatvoreno",
+      "cyr": "затворено",
+      "de": "geschlossen",
+      "aussprache": "satworeno",
+      "bsp": {
+        "sr": "Nažalost, zatvoreno je.",
+        "cyr": "Нажалост, затворено је.",
+        "de": "Leider ist geschlossen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e05-uzecu",
+      "sr": "uzeću ovo",
+      "cyr": "узећу ово",
+      "de": "ich nehme das",
+      "aussprache": "usetju owo",
+      "bsp": {
+        "sr": "Dobro, uzeću ovo.",
+        "cyr": "Добро, узећу ово.",
+        "de": "Gut, ich nehme das."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e05-jos-nesto",
+      "sr": "još nešto?",
+      "cyr": "још нешто?",
+      "de": "sonst noch etwas?",
+      "aussprache": "josch neschto",
+      "bsp": {
+        "sr": "Još nešto? – Ne, to je sve.",
+        "cyr": "Још нешто? – Не, то је све.",
+        "de": "Sonst noch etwas? – Nein, das ist alles."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e05-to-je-sve",
+      "sr": "to je sve",
+      "cyr": "то је све",
+      "de": "das ist alles",
+      "aussprache": "to je sswe",
+      "bsp": {
+        "sr": "Hvala, to je sve.",
+        "cyr": "Хвала, то је све.",
+        "de": "Danke, das ist alles."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e05-majica",
+      "sr": "majica",
+      "cyr": "мајица",
+      "de": "T-Shirt",
+      "aussprache": "majiza",
+      "bsp": {
+        "sr": "Ova majica mi se sviđa.",
+        "cyr": "Ова мајица ми се свиђа.",
+        "de": "Dieses T-Shirt gefällt mir."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Shirt"
+    },
+    {
+      "id": "e05-cipele",
+      "sr": "cipele",
+      "cyr": "ципеле",
+      "de": "Schuhe",
+      "aussprache": "zipele",
+      "bsp": {
+        "sr": "Koji broj cipela nosite?",
+        "cyr": "Који број ципела носите?",
+        "de": "Welche Schuhgröße haben Sie?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Footprints"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e05-l1",
+      "titel": "Läden",
+      "eintraege": [
+        "e05-prodavnica",
+        "e05-pijaca",
+        "e05-pekara",
+        "e05-apoteka"
+      ]
+    },
+    {
+      "id": "e05-l2",
+      "titel": "Preise",
+      "eintraege": [
+        "e05-cena",
+        "e05-skupo",
+        "e05-jeftino",
+        "e05-popust",
+        "e05-otvoreno",
+        "e05-zatvoreno"
+      ]
+    },
+    {
+      "id": "e05-l3",
+      "titel": "Fragen im Laden",
+      "eintraege": [
+        "e05-imate-li",
+        "e05-nemamo",
+        "e05-samo-gledam",
+        "e05-treba-mi",
+        "e05-kesa"
+      ]
+    },
+    {
+      "id": "e05-l4",
+      "titel": "Mengen",
+      "eintraege": [
+        "e05-kilo",
+        "e05-pola-kile",
+        "e05-komad",
+        "e05-ovaj",
+        "e05-veliki",
+        "e05-mali"
+      ]
+    },
+    {
+      "id": "e05-l5",
+      "titel": "Bezahlen",
+      "eintraege": [
+        "e05-platiti-karticom",
+        "e05-gotovina",
+        "e05-kusur",
+        "e05-racun-kupovina"
+      ]
+    },
+    {
+      "id": "e05-l6",
+      "titel": "Abschließen",
+      "eintraege": [
+        "e05-uzecu",
+        "e05-jos-nesto",
+        "e05-to-je-sve",
+        "e05-majica",
+        "e05-cipele"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e05-d1",
+      "titel": "Auf dem Markt",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobar dan, izvolite.",
+          "de": "Guten Tag, bitte schön.",
+          "cyr": "Добар дан, изволите."
+        },
+        {
+          "wer": "ich",
+          "sr": "Dobar dan. Kilo paradajza, molim.",
+          "de": "Guten Tag. Ein Kilo Tomaten, bitte.",
+          "falsch": [
+            "Dobar dan. Samo kilo, hvala.",
+            "Zatvoreno je, molim."
+          ],
+          "cyr": "Добар дан. Кило парадајза, молим."
+        },
+        {
+          "wer": "a",
+          "sr": "Još nešto?",
+          "de": "Sonst noch etwas?",
+          "cyr": "Још нешто?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Pola kile sira. Koliko košta?",
+          "de": "Ein halbes Kilo Käse. Was kostet das?",
+          "falsch": [
+            "Imam trideset godina.",
+            "Treba mi majica od sira."
+          ],
+          "cyr": "Пола киле сира. Колико кошта?"
+        },
+        {
+          "wer": "a",
+          "sr": "Petsto dinara ukupno.",
+          "de": "Fünfhundert Dinar insgesamt.",
+          "cyr": "Петсто динара укупно."
+        },
+        {
+          "wer": "ich",
+          "sr": "Mogu li da platim karticom?",
+          "de": "Kann ich mit Karte zahlen?",
+          "falsch": [
+            "Uzeću kusur karticom.",
+            "Samo gledam, hvala."
+          ],
+          "cyr": "Могу ли да платим картицом?"
+        },
+        {
+          "wer": "a",
+          "sr": "Nažalost, samo gotovina.",
+          "de": "Leider nur bar.",
+          "cyr": "Нажалост, само готовина."
+        }
+      ]
+    }
+  ]
+}

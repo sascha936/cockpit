@@ -1,0 +1,506 @@
+{
+  "id": "e07",
+  "nr": 7,
+  "titel": "Zeit und Termine",
+  "beschreibung": "Uhrzeit, Wochentage, sich verabreden.",
+  "eintraege": [
+    {
+      "id": "e07-koliko-sati",
+      "sr": "koliko je sati?",
+      "cyr": "колико је сати?",
+      "de": "wie spät ist es?",
+      "aussprache": "koliko je ssati",
+      "bsp": {
+        "sr": "Izvinite, koliko je sati?",
+        "cyr": "Извините, колико је сати?",
+        "de": "Entschuldigung, wie spät ist es?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Clock"
+    },
+    {
+      "id": "e07-sat",
+      "sr": "sat",
+      "cyr": "сат",
+      "de": "Stunde|Uhr",
+      "aussprache": "ssat",
+      "bsp": {
+        "sr": "Imam samo jedan sat.",
+        "cyr": "Имам само један сат.",
+        "de": "Ich habe nur eine Stunde."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Watch"
+    },
+    {
+      "id": "e07-u-pet",
+      "sr": "u pet sati",
+      "cyr": "у пет сати",
+      "de": "um fünf Uhr",
+      "aussprache": "u pet ssati",
+      "bsp": {
+        "sr": "Vidimo se u pet sati.",
+        "cyr": "Видимо се у пет сати.",
+        "de": "Wir sehen uns um fünf Uhr."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e07-pola-sest",
+      "sr": "pola šest",
+      "cyr": "пола шест",
+      "de": "halb sechs",
+      "aussprache": "pola schesst",
+      "bsp": {
+        "sr": "Počinje u pola šest.",
+        "cyr": "Почиње у пола шест.",
+        "de": "Es beginnt um halb sechs."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Wie im Deutschen: pola šest = 5:30."
+    },
+    {
+      "id": "e07-u-koliko",
+      "sr": "u koliko sati?",
+      "cyr": "у колико сати?",
+      "de": "um wie viel Uhr?",
+      "aussprache": "u koliko ssati",
+      "bsp": {
+        "sr": "U koliko sati počinje film?",
+        "cyr": "У колико сати почиње филм?",
+        "de": "Um wie viel Uhr beginnt der Film?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e07-danas",
+      "sr": "danas",
+      "cyr": "данас",
+      "de": "heute",
+      "aussprache": "danass",
+      "bsp": {
+        "sr": "Danas nemam vremena.",
+        "cyr": "Данас немам времена.",
+        "de": "Heute habe ich keine Zeit."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-sutra",
+      "sr": "sutra",
+      "cyr": "сутра",
+      "de": "morgen",
+      "aussprache": "ssutra",
+      "bsp": {
+        "sr": "Sutra radim.",
+        "cyr": "Сутра радим.",
+        "de": "Morgen arbeite ich."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-juce",
+      "sr": "juče",
+      "cyr": "јуче",
+      "de": "gestern",
+      "aussprache": "jutsche",
+      "bsp": {
+        "sr": "Juče je bilo hladno.",
+        "cyr": "Јуче је било хладно.",
+        "de": "Gestern war es kalt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-ujutru",
+      "sr": "ujutru",
+      "cyr": "ујутру",
+      "de": "morgens|am Morgen",
+      "aussprache": "ujutru",
+      "bsp": {
+        "sr": "Ujutru pijem kafu.",
+        "cyr": "Ујутру пијем кафу.",
+        "de": "Morgens trinke ich Kaffee."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Sunrise"
+    },
+    {
+      "id": "e07-popodne",
+      "sr": "popodne",
+      "cyr": "поподне",
+      "de": "nachmittags",
+      "aussprache": "popodne",
+      "bsp": {
+        "sr": "Slobodan sam popodne.",
+        "cyr": "Слободан сам поподне.",
+        "de": "Nachmittags habe ich frei."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-uvece",
+      "sr": "uveče",
+      "cyr": "увече",
+      "de": "abends",
+      "aussprache": "uwetsche",
+      "bsp": {
+        "sr": "Uveče idemo u grad.",
+        "cyr": "Увече идемо у град.",
+        "de": "Abends gehen wir in die Stadt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Sunset"
+    },
+    {
+      "id": "e07-ponedeljak",
+      "sr": "ponedeljak",
+      "cyr": "понедељак",
+      "de": "Montag",
+      "aussprache": "ponedeljak",
+      "bsp": {
+        "sr": "U ponedeljak počinjem.",
+        "cyr": "У понедељак почињем.",
+        "de": "Am Montag fange ich an."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Calendar"
+    },
+    {
+      "id": "e07-utorak",
+      "sr": "utorak",
+      "cyr": "уторак",
+      "de": "Dienstag",
+      "aussprache": "utorak",
+      "bsp": {
+        "sr": "Utorkom imam trening.",
+        "cyr": "Уторком имам тренинг.",
+        "de": "Dienstags habe ich Training."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-sreda",
+      "sr": "sreda",
+      "cyr": "среда",
+      "de": "Mittwoch",
+      "aussprache": "ssreda",
+      "bsp": {
+        "sr": "Vidimo se u sredu.",
+        "cyr": "Видимо се у среду.",
+        "de": "Wir sehen uns am Mittwoch."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-cetvrtak",
+      "sr": "četvrtak",
+      "cyr": "четвртак",
+      "de": "Donnerstag",
+      "aussprache": "tschetwrtak",
+      "bsp": {
+        "sr": "Četvrtak mi odgovara.",
+        "cyr": "Четвртак ми одговара.",
+        "de": "Donnerstag passt mir."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-petak",
+      "sr": "petak",
+      "cyr": "петак",
+      "de": "Freitag",
+      "aussprache": "petak",
+      "bsp": {
+        "sr": "U petak idemo napolje.",
+        "cyr": "У петак идемо напоље.",
+        "de": "Am Freitag gehen wir aus."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-subota",
+      "sr": "subota",
+      "cyr": "субота",
+      "de": "Samstag",
+      "aussprache": "ssubota",
+      "bsp": {
+        "sr": "Šta radiš u subotu?",
+        "cyr": "Шта радиш у суботу?",
+        "de": "Was machst du am Samstag?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-nedelja",
+      "sr": "nedelja",
+      "cyr": "недеља",
+      "de": "Sonntag|Woche",
+      "aussprache": "nedelja",
+      "bsp": {
+        "sr": "U nedelju ručamo kod bake.",
+        "cyr": "У недељу ручамо код баке.",
+        "de": "Am Sonntag essen wir bei Oma zu Mittag."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Bedeutet auch „Woche“."
+    },
+    {
+      "id": "e07-vikend",
+      "sr": "vikend",
+      "cyr": "викенд",
+      "de": "Wochenende",
+      "aussprache": "wikend",
+      "bsp": {
+        "sr": "Kakvi su ti planovi za vikend?",
+        "cyr": "Какви су ти планови за викенд?",
+        "de": "Was hast du am Wochenende vor?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-imas-vremena",
+      "sr": "imaš li vremena?",
+      "cyr": "имаш ли времена?",
+      "de": "hast du Zeit?",
+      "aussprache": "imasch li wremena",
+      "bsp": {
+        "sr": "Imaš li vremena sutra?",
+        "cyr": "Имаш ли времена сутра?",
+        "de": "Hast du morgen Zeit?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e07-kad",
+      "sr": "kad?",
+      "cyr": "кад?",
+      "de": "wann?",
+      "aussprache": "kad",
+      "bsp": {
+        "sr": "Kad stižeš?",
+        "cyr": "Кад стижеш?",
+        "de": "Wann kommst du an?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-odgovara-mi",
+      "sr": "odgovara mi",
+      "cyr": "одговара ми",
+      "de": "das passt mir",
+      "aussprache": "odgowara mi",
+      "bsp": {
+        "sr": "Sedam sati mi odgovara.",
+        "cyr": "Седам сати ми одговара.",
+        "de": "Sieben Uhr passt mir."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e07-ne-mogu",
+      "sr": "ne mogu tada",
+      "cyr": "не могу тада",
+      "de": "da kann ich nicht",
+      "aussprache": "ne mogu tada",
+      "bsp": {
+        "sr": "Izvini, ne mogu tada.",
+        "cyr": "Извини, не могу тада.",
+        "de": "Tut mir leid, da kann ich nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e07-dogovoreno",
+      "sr": "dogovoreno",
+      "cyr": "договорено",
+      "de": "abgemacht",
+      "aussprache": "dogoworeno",
+      "bsp": {
+        "sr": "Dobro, dogovoreno!",
+        "cyr": "Добро, договорено!",
+        "de": "Gut, abgemacht!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Handshake"
+    },
+    {
+      "id": "e07-kasnim",
+      "sr": "kasnim",
+      "cyr": "касним",
+      "de": "ich bin spät dran|ich verspäte mich",
+      "aussprache": "kassnim",
+      "bsp": {
+        "sr": "Kasnim deset minuta.",
+        "cyr": "Касним десет минута.",
+        "de": "Ich verspäte mich zehn Minuten."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Hourglass"
+    },
+    {
+      "id": "e07-rano",
+      "sr": "rano",
+      "cyr": "рано",
+      "de": "früh",
+      "aussprache": "rano",
+      "bsp": {
+        "sr": "Prerano je za kafu.",
+        "cyr": "Прерано је за кафу.",
+        "de": "Es ist zu früh für Kaffee."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e07-kasno",
+      "sr": "kasno",
+      "cyr": "касно",
+      "de": "spät",
+      "aussprache": "kassno",
+      "bsp": {
+        "sr": "Već je kasno.",
+        "cyr": "Већ је касно.",
+        "de": "Es ist schon spät."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e07-l1",
+      "titel": "Uhrzeit",
+      "eintraege": [
+        "e07-koliko-sati",
+        "e07-sat",
+        "e07-u-pet",
+        "e07-pola-sest",
+        "e07-u-koliko"
+      ]
+    },
+    {
+      "id": "e07-l2",
+      "titel": "Heute, morgen, gestern",
+      "eintraege": [
+        "e07-danas",
+        "e07-sutra",
+        "e07-juce",
+        "e07-ujutru",
+        "e07-popodne",
+        "e07-uvece"
+      ]
+    },
+    {
+      "id": "e07-l3",
+      "titel": "Wochentage 1",
+      "eintraege": [
+        "e07-ponedeljak",
+        "e07-utorak",
+        "e07-sreda",
+        "e07-cetvrtak"
+      ]
+    },
+    {
+      "id": "e07-l4",
+      "titel": "Wochentage 2",
+      "eintraege": [
+        "e07-petak",
+        "e07-subota",
+        "e07-nedelja",
+        "e07-vikend"
+      ]
+    },
+    {
+      "id": "e07-l5",
+      "titel": "Verabreden",
+      "eintraege": [
+        "e07-imas-vremena",
+        "e07-kad",
+        "e07-odgovara-mi",
+        "e07-ne-mogu",
+        "e07-dogovoreno"
+      ]
+    },
+    {
+      "id": "e07-l6",
+      "titel": "Pünktlichkeit",
+      "eintraege": [
+        "e07-kasnim",
+        "e07-rano",
+        "e07-kasno"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e07-d1",
+      "titel": "Treffen ausmachen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Imaš li vremena u subotu?",
+          "de": "Hast du am Samstag Zeit?",
+          "cyr": "Имаш ли времена у суботу?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Imam, popodne. U koliko sati?",
+          "de": "Ja, nachmittags. Um wie viel Uhr?",
+          "falsch": [
+            "Imam, juče uveče.",
+            "Nemam, hvala lepo."
+          ],
+          "cyr": "Имам, поподне. У колико сати?"
+        },
+        {
+          "wer": "a",
+          "sr": "Može u pet?",
+          "de": "Geht es um fünf?",
+          "cyr": "Може у пет?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Može, odgovara mi.",
+          "de": "Ja, das passt mir.",
+          "falsch": [
+            "Može, koliko košta?",
+            "Ne, pola kile."
+          ],
+          "cyr": "Може, одговара ми."
+        },
+        {
+          "wer": "a",
+          "sr": "Dogovoreno. Vidimo se!",
+          "de": "Abgemacht. Bis dann!",
+          "cyr": "Договорено. Видимо се!"
+        }
+      ]
+    }
+  ]
+}

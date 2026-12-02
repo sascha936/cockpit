@@ -38,6 +38,7 @@ __export(lib_entry_exports, {
   DISCLAIMER: () => DISCLAIMER,
   FIELD_LABEL: () => FIELD_LABEL,
   KEYCHAIN_KEY: () => KEYCHAIN_KEY,
+  LERN_ID: () => LERN_ID,
   NOTIFY_THREAD: () => NOTIFY_THREAD,
   ProviderError: () => ProviderError,
   SFSymbolImage: () => SFSymbolImage,
@@ -95,6 +96,7 @@ __export(lib_entry_exports, {
   http: () => http,
   importConfigText: () => importConfigText,
   isValidIsin: () => isValidIsin,
+  lernErinnerungPlanen: () => lernErinnerungPlanen,
   loadCandles: () => loadCandles,
   loadConfig: () => loadConfig,
   loadMarket: () => loadMarket,
@@ -1982,6 +1984,23 @@ async function getActionItems(config, now) {
 }
 function deadlineText(iso, now) {
   return formatDeadline(new Date(iso), now || /* @__PURE__ */ new Date());
+}
+var LERN_ID = "cockpit-lernen";
+async function lernErinnerungPlanen(config) {
+  const zeit = config.lernen && config.lernen.erinnerung;
+  Notification.removePending([LERN_ID]);
+  if (!zeit) return false;
+  const [h, m] = zeit.split(":").map(Number);
+  const n = new Notification();
+  n.identifier = LERN_ID;
+  n.threadIdentifier = LERN_ID;
+  n.title = "Serbisch üben";
+  n.body = "Eine Lektion oder kurz wiederholen.";
+  n.sound = "default";
+  n.openURL = config.lernen.url || void 0;
+  n.setDailyTrigger(h, m, true);
+  await n.schedule();
+  return true;
 }
 function palette(config) {
   const theme = config && config.general && config.general.theme || "auto";

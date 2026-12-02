@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { CalendarDays, ChartLine, Languages, ListChecks, Settings } from 'lucide-react';
 import { urgentItems } from '../../shared/src/index';
 import { SnackbarProvider } from './components/ui';
@@ -9,7 +9,8 @@ import { TerminePage } from './pages/Termine';
 import { AufgabenPage } from './pages/Aufgaben';
 import { AktienPage } from './pages/Aktien';
 import { EinstellungenPage } from './pages/Einstellungen';
-import { LernenPage } from './lernen/LernenPage';
+// Lernbereich (mit allen Inhalten) erst bei Bedarf laden
+const LernenPage = lazy(() => import('./lernen/LernenPage').then((m) => ({ default: m.LernenPage })));
 
 export type Tab = 'termine' | 'aufgaben' | 'aktien' | 'lernen' | 'einstellungen';
 
@@ -71,7 +72,11 @@ export function App() {
         {tab === 'termine' && <TerminePage go={setTab} />}
         {tab === 'aufgaben' && <AufgabenPage />}
         {tab === 'aktien' && <AktienPage go={setTab} />}
-        {tab === 'lernen' && <LernenPage />}
+        {tab === 'lernen' && (
+          <Suspense fallback={<p className="page-meta" style={{ paddingTop: 'var(--s8)' }}>Lädt …</p>}>
+            <LernenPage />
+          </Suspense>
+        )}
         {tab === 'einstellungen' && <EinstellungenPage />}
       </main>
       <nav className="tabbar" aria-label="Hauptnavigation">

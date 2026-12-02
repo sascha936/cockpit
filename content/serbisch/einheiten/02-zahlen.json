@@ -1,0 +1,613 @@
+{
+  "id": "e02",
+  "nr": 2,
+  "titel": "Zahlen",
+  "beschreibung": "Zählen, Preise, Alter und Telefonnummern.",
+  "eintraege": [
+    {
+      "id": "e02-jedan",
+      "sr": "jedan",
+      "cyr": "један",
+      "de": "eins|ein",
+      "aussprache": "jedan",
+      "bsp": {
+        "sr": "Jedan sok, molim.",
+        "cyr": "Један сок, молим.",
+        "de": "Einen Saft, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Passt sich an: jedan (m), jedna (w), jedno (s)."
+    },
+    {
+      "id": "e02-dva",
+      "sr": "dva",
+      "cyr": "два",
+      "de": "zwei",
+      "aussprache": "dwa",
+      "bsp": {
+        "sr": "Dva piva, molim.",
+        "cyr": "Два пива, молим.",
+        "de": "Zwei Bier, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Nach 2, 3, 4 steht das Nomen in einer Sonderform: dva piva, tri brata."
+    },
+    {
+      "id": "e02-tri",
+      "sr": "tri",
+      "cyr": "три",
+      "de": "drei",
+      "aussprache": "tri",
+      "bsp": {
+        "sr": "Imam tri brata.",
+        "cyr": "Имам три брата.",
+        "de": "Ich habe drei Brüder."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-cetiri",
+      "sr": "četiri",
+      "cyr": "четири",
+      "de": "vier",
+      "aussprache": "tschetiri",
+      "bsp": {
+        "sr": "Sto za četiri osobe, molim.",
+        "cyr": "Сто за четири особе, молим.",
+        "de": "Einen Tisch für vier Personen, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-pet",
+      "sr": "pet",
+      "cyr": "пет",
+      "de": "fünf",
+      "aussprache": "pet",
+      "bsp": {
+        "sr": "Stižem za pet minuta.",
+        "cyr": "Стижем за пет минута.",
+        "de": "Ich bin in fünf Minuten da."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-sest",
+      "sr": "šest",
+      "cyr": "шест",
+      "de": "sechs",
+      "aussprache": "schesst",
+      "bsp": {
+        "sr": "Radim do šest.",
+        "cyr": "Радим до шест.",
+        "de": "Ich arbeite bis sechs."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-sedam",
+      "sr": "sedam",
+      "cyr": "седам",
+      "de": "sieben",
+      "aussprache": "ssedam",
+      "bsp": {
+        "sr": "Vidimo se u sedam.",
+        "cyr": "Видимо се у седам.",
+        "de": "Wir sehen uns um sieben."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-osam",
+      "sr": "osam",
+      "cyr": "осам",
+      "de": "acht",
+      "aussprache": "ossam",
+      "bsp": {
+        "sr": "Ustajem u osam.",
+        "cyr": "Устајем у осам.",
+        "de": "Ich stehe um acht auf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-devet",
+      "sr": "devet",
+      "cyr": "девет",
+      "de": "neun",
+      "aussprache": "dewet",
+      "bsp": {
+        "sr": "Prodavnica radi od devet.",
+        "cyr": "Продавница ради од девет.",
+        "de": "Der Laden hat ab neun geöffnet."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-deset",
+      "sr": "deset",
+      "cyr": "десет",
+      "de": "zehn",
+      "aussprache": "desset",
+      "bsp": {
+        "sr": "To je deset evra.",
+        "cyr": "То је десет евра.",
+        "de": "Das sind zehn Euro."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-nula",
+      "sr": "nula",
+      "cyr": "нула",
+      "de": "null",
+      "aussprache": "nula",
+      "bsp": {
+        "sr": "Moj broj počinje nulom.",
+        "cyr": "Мој број почиње нулом.",
+        "de": "Meine Nummer beginnt mit null."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-jedanaest",
+      "sr": "jedanaest",
+      "cyr": "једанаест",
+      "de": "elf",
+      "aussprache": "jedanaesst",
+      "bsp": {
+        "sr": "Uzmi autobus broj jedanaest.",
+        "cyr": "Узми аутобус број једанаест.",
+        "de": "Nimm den Bus Nummer elf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-dvanaest",
+      "sr": "dvanaest",
+      "cyr": "дванаест",
+      "de": "zwölf",
+      "aussprache": "dwanaesst",
+      "bsp": {
+        "sr": "Ručak je u dvanaest.",
+        "cyr": "Ручак је у дванаест.",
+        "de": "Das Mittagessen ist um zwölf."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-petnaest",
+      "sr": "petnaest",
+      "cyr": "петнаест",
+      "de": "fünfzehn",
+      "aussprache": "petnaesst",
+      "bsp": {
+        "sr": "Čekam već petnaest minuta.",
+        "cyr": "Чекам већ петнаест минута.",
+        "de": "Ich warte schon fünfzehn Minuten."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-dvadeset",
+      "sr": "dvadeset",
+      "cyr": "двадесет",
+      "de": "zwanzig",
+      "aussprache": "dwadesset",
+      "bsp": {
+        "sr": "Karta košta dvadeset evra.",
+        "cyr": "Карта кошта двадесет евра.",
+        "de": "Die Karte kostet zwanzig Euro."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-trideset",
+      "sr": "trideset",
+      "cyr": "тридесет",
+      "de": "dreißig",
+      "aussprache": "tridesset",
+      "bsp": {
+        "sr": "Imam trideset godina.",
+        "cyr": "Имам тридесет година.",
+        "de": "Ich bin dreißig Jahre alt."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-pedeset",
+      "sr": "pedeset",
+      "cyr": "педесет",
+      "de": "fünfzig",
+      "aussprache": "pedesset",
+      "bsp": {
+        "sr": "Moj otac ima pedeset godina.",
+        "cyr": "Мој отац има педесет година.",
+        "de": "Mein Vater ist fünfzig."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-sto",
+      "sr": "sto",
+      "cyr": "сто",
+      "de": "hundert",
+      "aussprache": "ssto",
+      "bsp": {
+        "sr": "Ovo košta sto dinara.",
+        "cyr": "Ово кошта сто динара.",
+        "de": "Das kostet hundert Dinar."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-hiljadu",
+      "sr": "hiljadu",
+      "cyr": "хиљаду",
+      "de": "tausend",
+      "aussprache": "chiljadu",
+      "bsp": {
+        "sr": "Košta hiljadu dinara.",
+        "cyr": "Кошта хиљаду динара.",
+        "de": "Es kostet tausend Dinar."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Grundform hiljada; „tausend“ als Zahl meist hiljadu, zweitausend: dve hiljade.",
+      "needs_review": true
+    },
+    {
+      "id": "e02-koliko",
+      "sr": "koliko?",
+      "cyr": "колико?",
+      "de": "wie viel?|wie viele?",
+      "aussprache": "koliko",
+      "bsp": {
+        "sr": "Koliko ljudi dolazi?",
+        "cyr": "Колико људи долази?",
+        "de": "Wie viele Leute kommen?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-koliko-kosta",
+      "sr": "koliko košta?",
+      "cyr": "колико кошта?",
+      "de": "was kostet das?|wie viel kostet das?",
+      "aussprache": "koliko koschta",
+      "bsp": {
+        "sr": "Izvinite, koliko košta ovo?",
+        "cyr": "Извините, колико кошта ово?",
+        "de": "Entschuldigung, was kostet das?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e02-koliko-godina",
+      "sr": "koliko imaš godina?",
+      "cyr": "колико имаш година?",
+      "de": "wie alt bist du?",
+      "aussprache": "koliko imasch godina",
+      "bsp": {
+        "sr": "Koliko imaš godina? – Trideset.",
+        "cyr": "Колико имаш година? – Тридесет.",
+        "de": "Wie alt bist du? – Dreißig."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Wörtlich: Wie viele Jahre hast du?"
+    },
+    {
+      "id": "e02-broj-telefona",
+      "sr": "broj telefona",
+      "cyr": "број телефона",
+      "de": "Telefonnummer",
+      "aussprache": "broj telefona",
+      "bsp": {
+        "sr": "Koji je tvoj broj telefona?",
+        "cyr": "Који је твој број телефона?",
+        "de": "Was ist deine Telefonnummer?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Smartphone"
+    },
+    {
+      "id": "e02-dinar",
+      "sr": "dinar",
+      "cyr": "динар",
+      "de": "Dinar",
+      "aussprache": "dinar",
+      "bsp": {
+        "sr": "Plaćam u dinarima.",
+        "cyr": "Плаћам у динарима.",
+        "de": "Ich zahle in Dinar."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Banknote"
+    },
+    {
+      "id": "e02-evro",
+      "sr": "evro",
+      "cyr": "евро",
+      "de": "Euro",
+      "aussprache": "ewro",
+      "bsp": {
+        "sr": "Mogu li da platim u evrima?",
+        "cyr": "Могу ли да платим у еврима?",
+        "de": "Kann ich in Euro zahlen?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Euro"
+    },
+    {
+      "id": "e02-prvi",
+      "sr": "prvi",
+      "cyr": "први",
+      "de": "erster",
+      "aussprache": "prwi",
+      "bsp": {
+        "sr": "Prvi put sam u Beogradu.",
+        "cyr": "Први пут сам у Београду.",
+        "de": "Ich bin zum ersten Mal in Belgrad."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-drugi",
+      "sr": "drugi",
+      "cyr": "други",
+      "de": "zweiter|anderer",
+      "aussprache": "drugi",
+      "bsp": {
+        "sr": "Drugi sprat, levo.",
+        "cyr": "Други спрат, лево.",
+        "de": "Zweiter Stock, links."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-treci",
+      "sr": "treći",
+      "cyr": "трећи",
+      "de": "dritter",
+      "aussprache": "tretji",
+      "bsp": {
+        "sr": "Treća ulica desno.",
+        "cyr": "Трећа улица десно.",
+        "de": "Die dritte Straße rechts."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-pola",
+      "sr": "pola",
+      "cyr": "пола",
+      "de": "halb|Hälfte",
+      "aussprache": "pola",
+      "bsp": {
+        "sr": "Čekam pola sata.",
+        "cyr": "Чекам пола сата.",
+        "de": "Ich warte eine halbe Stunde."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-jos-jedan",
+      "sr": "još jedan",
+      "cyr": "још један",
+      "de": "noch einer|noch ein",
+      "aussprache": "josch jedan",
+      "bsp": {
+        "sr": "Još jedan sok, molim.",
+        "cyr": "Још један сок, молим.",
+        "de": "Noch einen Saft, bitte."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Sächlich: još jedno pivo."
+    },
+    {
+      "id": "e02-mnogo",
+      "sr": "mnogo",
+      "cyr": "много",
+      "de": "viel|sehr",
+      "aussprache": "mnogo",
+      "bsp": {
+        "sr": "Hvala mnogo!",
+        "cyr": "Хвала много!",
+        "de": "Vielen Dank!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e02-malo-vise",
+      "sr": "malo više",
+      "cyr": "мало више",
+      "de": "etwas mehr",
+      "aussprache": "malo wische",
+      "bsp": {
+        "sr": "Malo više, molim.",
+        "cyr": "Мало више, молим.",
+        "de": "Etwas mehr, bitte."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e02-l1",
+      "titel": "Eins bis fünf",
+      "eintraege": [
+        "e02-jedan",
+        "e02-dva",
+        "e02-tri",
+        "e02-cetiri",
+        "e02-pet"
+      ]
+    },
+    {
+      "id": "e02-l2",
+      "titel": "Sechs bis zehn",
+      "eintraege": [
+        "e02-sest",
+        "e02-sedam",
+        "e02-osam",
+        "e02-devet",
+        "e02-deset",
+        "e02-nula"
+      ]
+    },
+    {
+      "id": "e02-l3",
+      "titel": "Größere Zahlen",
+      "eintraege": [
+        "e02-jedanaest",
+        "e02-dvanaest",
+        "e02-petnaest",
+        "e02-dvadeset",
+        "e02-trideset",
+        "e02-pedeset",
+        "e02-sto",
+        "e02-hiljadu"
+      ]
+    },
+    {
+      "id": "e02-l4",
+      "titel": "Fragen mit Zahlen",
+      "eintraege": [
+        "e02-koliko",
+        "e02-koliko-kosta",
+        "e02-koliko-godina",
+        "e02-broj-telefona",
+        "e02-dinar",
+        "e02-evro"
+      ]
+    },
+    {
+      "id": "e02-l5",
+      "titel": "Reihenfolge und Mengen",
+      "eintraege": [
+        "e02-prvi",
+        "e02-drugi",
+        "e02-treci",
+        "e02-pola",
+        "e02-jos-jedan",
+        "e02-mnogo",
+        "e02-malo-vise"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e02-d1",
+      "titel": "Am Kiosk",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Izvolite?",
+          "de": "Was darf es sein?",
+          "cyr": "Изволите?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Dva soka, molim.",
+          "de": "Zwei Säfte, bitte.",
+          "falsch": [
+            "Dvadeset godina, molim.",
+            "Drugi sprat, levo."
+          ],
+          "cyr": "Два сока, молим."
+        },
+        {
+          "wer": "a",
+          "sr": "Još nešto?",
+          "de": "Noch etwas?",
+          "cyr": "Још нешто?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ne, hvala. Koliko košta?",
+          "de": "Nein, danke. Was kostet das?",
+          "falsch": [
+            "Imam trideset godina.",
+            "Treća ulica desno."
+          ],
+          "cyr": "Не, хвала. Колико кошта?"
+        },
+        {
+          "wer": "a",
+          "sr": "Dvesta dinara.",
+          "de": "Zweihundert Dinar.",
+          "cyr": "Двеста динара."
+        },
+        {
+          "wer": "ich",
+          "sr": "Izvolite. Hvala!",
+          "de": "Bitte schön. Danke!",
+          "falsch": [
+            "Laku noć!",
+            "Čekam pola sata."
+          ],
+          "cyr": "Изволите. Хвала!"
+        }
+      ]
+    },
+    {
+      "id": "e02-d2",
+      "titel": "Telefonnummer austauschen",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Koji je tvoj broj telefona?",
+          "de": "Was ist deine Telefonnummer?",
+          "cyr": "Који је твој број телефона?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Nula, šest, četiri, pet, dva, tri.",
+          "de": "Null, sechs, vier, fünf, zwei, drei.",
+          "falsch": [
+            "Imam pet godina.",
+            "Koliko košta?"
+          ],
+          "cyr": "Нула, шест, четири, пет, два, три."
+        },
+        {
+          "wer": "a",
+          "sr": "Hvala, javiću se.",
+          "de": "Danke, ich melde mich.",
+          "cyr": "Хвала, јавићу се."
+        }
+      ]
+    }
+  ]
+}

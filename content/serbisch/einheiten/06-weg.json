@@ -1,0 +1,546 @@
+{
+  "id": "e06",
+  "nr": 6,
+  "titel": "Weg und Verkehr",
+  "beschreibung": "Nach dem Weg fragen, Bus, Bahn und Taxi.",
+  "eintraege": [
+    {
+      "id": "e06-gde-je",
+      "sr": "gde je…?",
+      "cyr": "где је…?",
+      "de": "wo ist …?",
+      "aussprache": "gde je",
+      "bsp": {
+        "sr": "Izvinite, gde je centar?",
+        "cyr": "Извините, где је центар?",
+        "de": "Entschuldigung, wo ist das Zentrum?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "MapPin"
+    },
+    {
+      "id": "e06-levo",
+      "sr": "levo",
+      "cyr": "лево",
+      "de": "links",
+      "aussprache": "lewo",
+      "bsp": {
+        "sr": "Skrenite levo.",
+        "cyr": "Скрените лево.",
+        "de": "Biegen Sie links ab."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-desno",
+      "sr": "desno",
+      "cyr": "десно",
+      "de": "rechts",
+      "aussprache": "dessno",
+      "bsp": {
+        "sr": "Prodavnica je desno.",
+        "cyr": "Продавница је десно.",
+        "de": "Der Laden ist rechts."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-pravo",
+      "sr": "pravo",
+      "cyr": "право",
+      "de": "geradeaus",
+      "aussprache": "prawo",
+      "bsp": {
+        "sr": "Idite pravo do semafora.",
+        "cyr": "Идите право до семафора.",
+        "de": "Gehen Sie geradeaus bis zur Ampel."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-blizu",
+      "sr": "blizu",
+      "cyr": "близу",
+      "de": "nah|in der Nähe",
+      "aussprache": "blisu",
+      "bsp": {
+        "sr": "Da li je blizu?",
+        "cyr": "Да ли је близу?",
+        "de": "Ist es in der Nähe?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-daleko",
+      "sr": "daleko",
+      "cyr": "далеко",
+      "de": "weit",
+      "aussprache": "daleko",
+      "bsp": {
+        "sr": "Nije daleko, pet minuta peške.",
+        "cyr": "Није далеко, пет минута пешке.",
+        "de": "Es ist nicht weit, fünf Minuten zu Fuß."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-ovde",
+      "sr": "ovde",
+      "cyr": "овде",
+      "de": "hier",
+      "aussprache": "owde",
+      "bsp": {
+        "sr": "Ovde je stanica.",
+        "cyr": "Овде је станица.",
+        "de": "Hier ist die Haltestelle."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-tamo",
+      "sr": "tamo",
+      "cyr": "тамо",
+      "de": "dort",
+      "aussprache": "tamo",
+      "bsp": {
+        "sr": "Tamo, preko puta.",
+        "cyr": "Тамо, преко пута.",
+        "de": "Dort, gegenüber."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-preko-puta",
+      "sr": "preko puta",
+      "cyr": "преко пута",
+      "de": "gegenüber",
+      "aussprache": "preko puta",
+      "bsp": {
+        "sr": "Apoteka je preko puta banke.",
+        "cyr": "Апотека је преко пута банке.",
+        "de": "Die Apotheke ist gegenüber der Bank."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e06-na-uglu",
+      "sr": "na uglu",
+      "cyr": "на углу",
+      "de": "an der Ecke",
+      "aussprache": "na uglu",
+      "bsp": {
+        "sr": "Kafić je na uglu.",
+        "cyr": "Кафић је на углу.",
+        "de": "Das Café ist an der Ecke."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e06-ulica",
+      "sr": "ulica",
+      "cyr": "улица",
+      "de": "Straße",
+      "aussprache": "uliza",
+      "bsp": {
+        "sr": "U kojoj ulici živiš?",
+        "cyr": "У којој улици живиш?",
+        "de": "In welcher Straße wohnst du?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Map"
+    },
+    {
+      "id": "e06-trg",
+      "sr": "trg",
+      "cyr": "трг",
+      "de": "Platz",
+      "aussprache": "trg",
+      "bsp": {
+        "sr": "Vidimo se na trgu.",
+        "cyr": "Видимо се на тргу.",
+        "de": "Wir sehen uns auf dem Platz."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Landmark"
+    },
+    {
+      "id": "e06-stanica",
+      "sr": "stanica",
+      "cyr": "станица",
+      "de": "Haltestelle|Station",
+      "aussprache": "sstaniza",
+      "bsp": {
+        "sr": "Gde je autobuska stanica?",
+        "cyr": "Где је аутобуска станица?",
+        "de": "Wo ist der Busbahnhof?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e06-autobus",
+      "sr": "autobus",
+      "cyr": "аутобус",
+      "de": "Bus",
+      "aussprache": "autobuss",
+      "bsp": {
+        "sr": "Autobus kasni.",
+        "cyr": "Аутобус касни.",
+        "de": "Der Bus hat Verspätung."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Bus"
+    },
+    {
+      "id": "e06-tramvaj",
+      "sr": "tramvaj",
+      "cyr": "трамвај",
+      "de": "Straßenbahn",
+      "aussprache": "tramwaj",
+      "bsp": {
+        "sr": "Tramvaj dva ide oko centra.",
+        "cyr": "Трамвај два иде око центра.",
+        "de": "Die Straßenbahn zwei fährt um das Zentrum."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "TrainFront"
+    },
+    {
+      "id": "e06-voz",
+      "sr": "voz",
+      "cyr": "воз",
+      "de": "Zug",
+      "aussprache": "wos",
+      "bsp": {
+        "sr": "Voz polazi u osam.",
+        "cyr": "Воз полази у осам.",
+        "de": "Der Zug fährt um acht ab."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Train"
+    },
+    {
+      "id": "e06-taksi",
+      "sr": "taksi",
+      "cyr": "такси",
+      "de": "Taxi",
+      "aussprache": "takssi",
+      "bsp": {
+        "sr": "Možete li da mi pozovete taksi?",
+        "cyr": "Можете ли да ми позовете такси?",
+        "de": "Können Sie mir ein Taxi rufen?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Car"
+    },
+    {
+      "id": "e06-aerodrom",
+      "sr": "aerodrom",
+      "cyr": "аеродром",
+      "de": "Flughafen",
+      "aussprache": "aerodrom",
+      "bsp": {
+        "sr": "Koliko treba do aerodroma?",
+        "cyr": "Колико треба до аеродрома?",
+        "de": "Wie lange braucht man zum Flughafen?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Plane"
+    },
+    {
+      "id": "e06-karta",
+      "sr": "karta",
+      "cyr": "карта",
+      "de": "Fahrkarte|Ticket",
+      "aussprache": "karta",
+      "bsp": {
+        "sr": "Jednu kartu do Novog Sada, molim.",
+        "cyr": "Једну карту до Новог Сада, молим.",
+        "de": "Eine Fahrkarte nach Novi Sad, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Ticket"
+    },
+    {
+      "id": "e06-kako-da-stignem",
+      "sr": "kako da stignem do…?",
+      "cyr": "како да стигнем до…?",
+      "de": "wie komme ich zu …?",
+      "aussprache": "kako da sstignem do",
+      "bsp": {
+        "sr": "Kako da stignem do Kalemegdana?",
+        "cyr": "Како да стигнем до Калемегдана?",
+        "de": "Wie komme ich zur Festung Kalemegdan?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e06-peske",
+      "sr": "peške",
+      "cyr": "пешке",
+      "de": "zu Fuß",
+      "aussprache": "peschke",
+      "bsp": {
+        "sr": "Idem peške.",
+        "cyr": "Идем пешке.",
+        "de": "Ich gehe zu Fuß."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Footprints"
+    },
+    {
+      "id": "e06-koliko-daleko",
+      "sr": "koliko je daleko?",
+      "cyr": "колико је далеко?",
+      "de": "wie weit ist es?",
+      "aussprache": "koliko je daleko",
+      "bsp": {
+        "sr": "Koliko je daleko do stanice?",
+        "cyr": "Колико је далеко до станице?",
+        "de": "Wie weit ist es bis zur Haltestelle?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e06-izgubio",
+      "sr": "izgubio sam se",
+      "cyr": "изгубио сам се",
+      "de": "ich habe mich verlaufen",
+      "aussprache": "isgubio ssam sse",
+      "bsp": {
+        "sr": "Izvinite, izgubio sam se.",
+        "cyr": "Извините, изгубио сам се.",
+        "de": "Entschuldigung, ich habe mich verlaufen."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Frauen: izgubila sam se."
+    },
+    {
+      "id": "e06-stanite-ovde",
+      "sr": "stanite ovde, molim",
+      "cyr": "станите овде, молим",
+      "de": "halten Sie hier bitte",
+      "aussprache": "sstanite owde molim",
+      "bsp": {
+        "sr": "Stanite ovde, molim vas.",
+        "cyr": "Станите овде, молим вас.",
+        "de": "Halten Sie bitte hier."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e06-polazi",
+      "sr": "kada polazi?",
+      "cyr": "када полази?",
+      "de": "wann fährt er ab?",
+      "aussprache": "kada polasi",
+      "bsp": {
+        "sr": "Kada polazi sledeći autobus?",
+        "cyr": "Када полази следећи аутобус?",
+        "de": "Wann fährt der nächste Bus?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e06-presedam",
+      "sr": "gde presedam?",
+      "cyr": "где преседам?",
+      "de": "wo steige ich um?",
+      "aussprache": "gde pressedam",
+      "bsp": {
+        "sr": "Gde presedam za aerodrom?",
+        "cyr": "Где преседам за аеродром?",
+        "de": "Wo steige ich zum Flughafen um?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "needs_review": true
+    },
+    {
+      "id": "e06-auto",
+      "sr": "auto",
+      "cyr": "ауто",
+      "de": "Auto",
+      "aussprache": "auto",
+      "bsp": {
+        "sr": "Idemo autom.",
+        "cyr": "Идемо аутом.",
+        "de": "Wir fahren mit dem Auto."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Car"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e06-l1",
+      "titel": "Nach dem Weg fragen",
+      "eintraege": [
+        "e06-gde-je",
+        "e06-levo",
+        "e06-desno",
+        "e06-pravo",
+        "e06-blizu",
+        "e06-daleko"
+      ]
+    },
+    {
+      "id": "e06-l2",
+      "titel": "Orientierung",
+      "eintraege": [
+        "e06-ovde",
+        "e06-tamo",
+        "e06-preko-puta",
+        "e06-na-uglu",
+        "e06-ulica",
+        "e06-trg"
+      ]
+    },
+    {
+      "id": "e06-l3",
+      "titel": "Verkehrsmittel",
+      "eintraege": [
+        "e06-stanica",
+        "e06-autobus",
+        "e06-tramvaj",
+        "e06-voz",
+        "e06-taksi",
+        "e06-auto"
+      ]
+    },
+    {
+      "id": "e06-l4",
+      "titel": "Unterwegs",
+      "eintraege": [
+        "e06-aerodrom",
+        "e06-karta",
+        "e06-polazi",
+        "e06-presedam"
+      ]
+    },
+    {
+      "id": "e06-l5",
+      "titel": "Hilfe holen",
+      "eintraege": [
+        "e06-kako-da-stignem",
+        "e06-peske",
+        "e06-koliko-daleko",
+        "e06-izgubio",
+        "e06-stanite-ovde"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e06-d1",
+      "titel": "Weg zum Zentrum",
+      "zeilen": [
+        {
+          "wer": "ich",
+          "sr": "Izvinite, kako da stignem do centra?",
+          "de": "Entschuldigung, wie komme ich ins Zentrum?",
+          "falsch": [
+            "Izvinite, gde je moj brat?",
+            "Stanite ovde, molim."
+          ],
+          "cyr": "Извините, како да стигнем до центра?"
+        },
+        {
+          "wer": "a",
+          "sr": "Idite pravo, pa na drugom semaforu levo.",
+          "de": "Gehen Sie geradeaus, dann an der zweiten Ampel links.",
+          "cyr": "Идите право, па на другом семафору лево."
+        },
+        {
+          "wer": "ich",
+          "sr": "Da li je daleko?",
+          "de": "Ist es weit?",
+          "falsch": [
+            "Da li je ukusno?",
+            "Imate li kesu?"
+          ],
+          "cyr": "Да ли је далеко?"
+        },
+        {
+          "wer": "a",
+          "sr": "Ne, desetak minuta peške.",
+          "de": "Nein, etwa zehn Minuten zu Fuß.",
+          "cyr": "Не, десетак минута пешке."
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala lepo!",
+          "de": "Vielen Dank!",
+          "falsch": [
+            "Laku noć!",
+            "Peške, molim."
+          ],
+          "cyr": "Хвала лепо!"
+        }
+      ]
+    },
+    {
+      "id": "e06-d2",
+      "titel": "Im Taxi",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobar dan, kuda idemo?",
+          "de": "Guten Tag, wohin fahren wir?",
+          "cyr": "Добар дан, куда идемо?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Na aerodrom, molim.",
+          "de": "Zum Flughafen, bitte.",
+          "falsch": [
+            "U aerodrom, molim.",
+            "Gde je aerodrom, molim?"
+          ],
+          "cyr": "На аеродром, молим."
+        },
+        {
+          "wer": "a",
+          "sr": "Važi.",
+          "de": "In Ordnung.",
+          "cyr": "Важи."
+        },
+        {
+          "wer": "ich",
+          "sr": "Koliko će koštati?",
+          "de": "Wie viel wird es kosten?",
+          "falsch": [
+            "Koliko imaš godina?",
+            "Gde presedam?"
+          ],
+          "cyr": "Колико ће коштати?"
+        }
+      ]
+    }
+  ]
+}

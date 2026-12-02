@@ -1,0 +1,660 @@
+{
+  "id": "e04",
+  "nr": 4,
+  "titel": "Essen und Trinken",
+  "beschreibung": "Bestellen im Café und Restaurant, über Essen sprechen.",
+  "eintraege": [
+    {
+      "id": "e04-voda",
+      "sr": "voda",
+      "cyr": "вода",
+      "de": "Wasser",
+      "aussprache": "woda",
+      "bsp": {
+        "sr": "Čašu vode, molim.",
+        "cyr": "Чашу воде, молим.",
+        "de": "Ein Glas Wasser, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "GlassWater"
+    },
+    {
+      "id": "e04-kafa",
+      "sr": "kafa",
+      "cyr": "кафа",
+      "de": "Kaffee",
+      "aussprache": "kafa",
+      "bsp": {
+        "sr": "Hoćeš li kafu?",
+        "cyr": "Хоћеш ли кафу?",
+        "de": "Möchtest du einen Kaffee?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coffee"
+    },
+    {
+      "id": "e04-caj",
+      "sr": "čaj",
+      "cyr": "чај",
+      "de": "Tee",
+      "aussprache": "tschaj",
+      "bsp": {
+        "sr": "Čaj sa limunom, molim.",
+        "cyr": "Чај са лимуном, молим.",
+        "de": "Tee mit Zitrone, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Coffee"
+    },
+    {
+      "id": "e04-sok",
+      "sr": "sok",
+      "cyr": "сок",
+      "de": "Saft",
+      "aussprache": "ssok",
+      "bsp": {
+        "sr": "Imate li sok od pomorandže?",
+        "cyr": "Имате ли сок од поморанџе?",
+        "de": "Haben Sie Orangensaft?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Citrus"
+    },
+    {
+      "id": "e04-pivo",
+      "sr": "pivo",
+      "cyr": "пиво",
+      "de": "Bier",
+      "aussprache": "piwo",
+      "bsp": {
+        "sr": "Jedno pivo, molim.",
+        "cyr": "Једно пиво, молим.",
+        "de": "Ein Bier, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Beer"
+    },
+    {
+      "id": "e04-vino",
+      "sr": "vino",
+      "cyr": "вино",
+      "de": "Wein",
+      "aussprache": "wino",
+      "bsp": {
+        "sr": "Crno ili belo vino?",
+        "cyr": "Црно или бело вино?",
+        "de": "Rot- oder Weißwein?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Wine"
+    },
+    {
+      "id": "e04-mleko",
+      "sr": "mleko",
+      "cyr": "млеко",
+      "de": "Milch",
+      "aussprache": "mleko",
+      "bsp": {
+        "sr": "Kafa sa mlekom, molim.",
+        "cyr": "Кафа са млеком, молим.",
+        "de": "Kaffee mit Milch, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Milk"
+    },
+    {
+      "id": "e04-hleb",
+      "sr": "hleb",
+      "cyr": "хлеб",
+      "de": "Brot",
+      "aussprache": "chleb",
+      "bsp": {
+        "sr": "Kupi hleb, molim te.",
+        "cyr": "Купи хлеб, молим те.",
+        "de": "Kauf bitte Brot."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Wheat"
+    },
+    {
+      "id": "e04-sir",
+      "sr": "sir",
+      "cyr": "сир",
+      "de": "Käse",
+      "aussprache": "ssir",
+      "bsp": {
+        "sr": "Volim beli sir.",
+        "cyr": "Волим бели сир.",
+        "de": "Ich mag Weißkäse."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e04-meso",
+      "sr": "meso",
+      "cyr": "месо",
+      "de": "Fleisch",
+      "aussprache": "messo",
+      "bsp": {
+        "sr": "Ne jedem meso.",
+        "cyr": "Не једем месо.",
+        "de": "Ich esse kein Fleisch."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Beef"
+    },
+    {
+      "id": "e04-piletina",
+      "sr": "piletina",
+      "cyr": "пилетина",
+      "de": "Hähnchen",
+      "aussprache": "piletina",
+      "bsp": {
+        "sr": "Uzeću piletinu.",
+        "cyr": "Узећу пилетину.",
+        "de": "Ich nehme das Hähnchen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Drumstick"
+    },
+    {
+      "id": "e04-riba",
+      "sr": "riba",
+      "cyr": "риба",
+      "de": "Fisch",
+      "aussprache": "riba",
+      "bsp": {
+        "sr": "Riba je sveža.",
+        "cyr": "Риба је свежа.",
+        "de": "Der Fisch ist frisch."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Fish"
+    },
+    {
+      "id": "e04-salata",
+      "sr": "salata",
+      "cyr": "салата",
+      "de": "Salat",
+      "aussprache": "ssalata",
+      "bsp": {
+        "sr": "Šopska salata, molim.",
+        "cyr": "Шопска салата, молим.",
+        "de": "Einen Schopska-Salat, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Salad"
+    },
+    {
+      "id": "e04-corba",
+      "sr": "čorba",
+      "cyr": "чорба",
+      "de": "Suppe",
+      "aussprache": "tschorba",
+      "bsp": {
+        "sr": "Volim pileću čorbu.",
+        "cyr": "Волим пилећу чорбу.",
+        "de": "Ich mag Hühnersuppe."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Soup",
+      "hinweis": "Klare Suppe: supa; gebundene Suppe mit Einlage: čorba."
+    },
+    {
+      "id": "e04-jaje",
+      "sr": "jaje",
+      "cyr": "јаје",
+      "de": "Ei",
+      "aussprache": "jaje",
+      "bsp": {
+        "sr": "Za doručak jedem jaja.",
+        "cyr": "За доручак једем јаја.",
+        "de": "Zum Frühstück esse ich Eier."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Egg"
+    },
+    {
+      "id": "e04-vocce",
+      "sr": "voće",
+      "cyr": "воће",
+      "de": "Obst",
+      "aussprache": "wotje",
+      "bsp": {
+        "sr": "Volim sveže voće.",
+        "cyr": "Волим свеже воће.",
+        "de": "Ich mag frisches Obst."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Apple"
+    },
+    {
+      "id": "e04-dorucak",
+      "sr": "doručak",
+      "cyr": "доручак",
+      "de": "Frühstück",
+      "aussprache": "dorutschak",
+      "bsp": {
+        "sr": "Doručak je u osam.",
+        "cyr": "Доручак је у осам.",
+        "de": "Das Frühstück ist um acht."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Croissant"
+    },
+    {
+      "id": "e04-rucak",
+      "sr": "ručak",
+      "cyr": "ручак",
+      "de": "Mittagessen",
+      "aussprache": "rutschak",
+      "bsp": {
+        "sr": "Šta ima za ručak?",
+        "cyr": "Шта има за ручак?",
+        "de": "Was gibt es zum Mittagessen?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Utensils"
+    },
+    {
+      "id": "e04-vecera",
+      "sr": "večera",
+      "cyr": "вечера",
+      "de": "Abendessen",
+      "aussprache": "wetschera",
+      "bsp": {
+        "sr": "Dođi kod nas na večeru.",
+        "cyr": "Дођи код нас на вечеру.",
+        "de": "Komm zu uns zum Abendessen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e04-gladan",
+      "sr": "gladan sam",
+      "cyr": "гладан сам",
+      "de": "ich habe Hunger",
+      "aussprache": "gladan ssam",
+      "bsp": {
+        "sr": "Baš sam gladan.",
+        "cyr": "Баш сам гладан.",
+        "de": "Ich habe richtig Hunger."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: gladna sam."
+    },
+    {
+      "id": "e04-zedan",
+      "sr": "žedan sam",
+      "cyr": "жедан сам",
+      "de": "ich habe Durst",
+      "aussprache": "zhedan ssam",
+      "bsp": {
+        "sr": "Žedan sam, ima li vode?",
+        "cyr": "Жедан сам, има ли воде?",
+        "de": "Ich habe Durst, gibt es Wasser?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: žedna sam."
+    },
+    {
+      "id": "e04-ukusno",
+      "sr": "ukusno je",
+      "cyr": "укусно је",
+      "de": "es schmeckt gut|es ist lecker",
+      "aussprache": "ukussno je",
+      "bsp": {
+        "sr": "Ovo je stvarno ukusno.",
+        "cyr": "Ово је стварно укусно.",
+        "de": "Das ist wirklich lecker."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e04-zeleo-bih",
+      "sr": "želeo bih",
+      "cyr": "желео бих",
+      "de": "ich hätte gern|ich möchte",
+      "aussprache": "zheleo bich",
+      "bsp": {
+        "sr": "Želeo bih jednu kafu.",
+        "cyr": "Желео бих једну кафу.",
+        "de": "Ich hätte gern einen Kaffee."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: želela bih."
+    },
+    {
+      "id": "e04-mogu-dobijem",
+      "sr": "mogu li da dobijem…?",
+      "cyr": "могу ли да добијем…?",
+      "de": "kann ich … bekommen?",
+      "aussprache": "mogu li da dobijem",
+      "bsp": {
+        "sr": "Mogu li da dobijem jelovnik?",
+        "cyr": "Могу ли да добијем јеловник?",
+        "de": "Kann ich die Speisekarte bekommen?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e04-jelovnik",
+      "sr": "jelovnik",
+      "cyr": "јеловник",
+      "de": "Speisekarte",
+      "aussprache": "jelownik",
+      "bsp": {
+        "sr": "Jelovnik, molim.",
+        "cyr": "Јеловник, молим.",
+        "de": "Die Speisekarte, bitte."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Book"
+    },
+    {
+      "id": "e04-racun",
+      "sr": "račun, molim",
+      "cyr": "рачун, молим",
+      "de": "die Rechnung, bitte",
+      "aussprache": "ratschun molim",
+      "bsp": {
+        "sr": "Konobar, račun, molim!",
+        "cyr": "Конобар, рачун, молим!",
+        "de": "Kellner, die Rechnung, bitte!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Wallet"
+    },
+    {
+      "id": "e04-konobar",
+      "sr": "konobar",
+      "cyr": "конобар",
+      "de": "Kellner",
+      "aussprache": "konobar",
+      "bsp": {
+        "sr": "Konobar je jako ljubazan.",
+        "cyr": "Конобар је јако љубазан.",
+        "de": "Der Kellner ist sehr freundlich."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Kellnerin: konobarica."
+    },
+    {
+      "id": "e04-sto-za-dvoje",
+      "sr": "sto za dvoje",
+      "cyr": "сто за двоје",
+      "de": "Tisch für zwei",
+      "aussprache": "ssto sa dwoje",
+      "bsp": {
+        "sr": "Imate li sto za dvoje?",
+        "cyr": "Имате ли сто за двоје?",
+        "de": "Haben Sie einen Tisch für zwei?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e04-bez-mesa",
+      "sr": "bez mesa",
+      "cyr": "без меса",
+      "de": "ohne Fleisch",
+      "aussprache": "bes messa",
+      "bsp": {
+        "sr": "Imate li nešto bez mesa?",
+        "cyr": "Имате ли нешто без меса?",
+        "de": "Haben Sie etwas ohne Fleisch?"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e04-ljuto",
+      "sr": "ljuto",
+      "cyr": "љуто",
+      "de": "scharf",
+      "aussprache": "ljuto",
+      "bsp": {
+        "sr": "Da li je ovo ljuto?",
+        "cyr": "Да ли је ово љуто?",
+        "de": "Ist das scharf?"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e04-slatko",
+      "sr": "slatko",
+      "cyr": "слатко",
+      "de": "süß",
+      "aussprache": "sslatko",
+      "bsp": {
+        "sr": "Kafa bez šećera, ne volim slatko.",
+        "cyr": "Кафа без шећера, не волим слатко.",
+        "de": "Kaffee ohne Zucker, ich mag es nicht süß."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e04-ziveli",
+      "sr": "živeli!",
+      "cyr": "живели!",
+      "de": "Prost!|zum Wohl!",
+      "aussprache": "zhiweli",
+      "bsp": {
+        "sr": "Živeli! Za nas!",
+        "cyr": "Живели! За нас!",
+        "de": "Prost! Auf uns!"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Wine"
+    },
+    {
+      "id": "e04-dosta",
+      "sr": "dosta, hvala",
+      "cyr": "доста, хвала",
+      "de": "genug, danke",
+      "aussprache": "dossta chwala",
+      "bsp": {
+        "sr": "Još malo? – Ne, dosta je, hvala.",
+        "cyr": "Још мало? – Не, доста је, хвала.",
+        "de": "Noch etwas? – Nein, es reicht, danke."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e04-l1",
+      "titel": "Getränke",
+      "eintraege": [
+        "e04-voda",
+        "e04-kafa",
+        "e04-caj",
+        "e04-sok",
+        "e04-pivo",
+        "e04-vino"
+      ]
+    },
+    {
+      "id": "e04-l2",
+      "titel": "Grundnahrungsmittel",
+      "eintraege": [
+        "e04-mleko",
+        "e04-hleb",
+        "e04-sir",
+        "e04-meso",
+        "e04-piletina",
+        "e04-riba"
+      ]
+    },
+    {
+      "id": "e04-l3",
+      "titel": "Mahlzeiten",
+      "eintraege": [
+        "e04-salata",
+        "e04-corba",
+        "e04-jaje",
+        "e04-vocce",
+        "e04-dorucak",
+        "e04-rucak",
+        "e04-vecera"
+      ]
+    },
+    {
+      "id": "e04-l4",
+      "titel": "Hunger und Durst",
+      "eintraege": [
+        "e04-gladan",
+        "e04-zedan",
+        "e04-ukusno",
+        "e04-ziveli",
+        "e04-dosta"
+      ]
+    },
+    {
+      "id": "e04-l5",
+      "titel": "Bestellen",
+      "eintraege": [
+        "e04-zeleo-bih",
+        "e04-mogu-dobijem",
+        "e04-jelovnik",
+        "e04-racun",
+        "e04-konobar"
+      ]
+    },
+    {
+      "id": "e04-l6",
+      "titel": "Wünsche äußern",
+      "eintraege": [
+        "e04-sto-za-dvoje",
+        "e04-bez-mesa",
+        "e04-ljuto",
+        "e04-slatko"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e04-d1",
+      "titel": "Im Restaurant",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Dobro veče! Izvolite jelovnik.",
+          "de": "Guten Abend! Hier ist die Speisekarte.",
+          "cyr": "Добро вече! Изволите јеловник."
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala. Želeo bih piletinu i salatu.",
+          "de": "Danke. Ich hätte gern das Hähnchen und einen Salat.",
+          "falsch": [
+            "Hvala. Ja sam piletina.",
+            "Gladan sam pet godina."
+          ],
+          "cyr": "Хвала. Желео бих пилетину и салату."
+        },
+        {
+          "wer": "a",
+          "sr": "A za piće?",
+          "de": "Und zu trinken?",
+          "cyr": "А за пиће?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Jedno pivo, molim.",
+          "de": "Ein Bier, bitte.",
+          "falsch": [
+            "Jedan pivo, molim.",
+            "Račun je ukusan."
+          ],
+          "cyr": "Једно пиво, молим."
+        },
+        {
+          "wer": "a",
+          "sr": "Prijatno!",
+          "de": "Guten Appetit!",
+          "cyr": "Пријатно!"
+        },
+        {
+          "wer": "ich",
+          "sr": "Hvala! Račun, molim.",
+          "de": "Danke! Die Rechnung, bitte.",
+          "falsch": [
+            "Živeli, laku noć.",
+            "Ne jedem račun."
+          ],
+          "cyr": "Хвала! Рачун, молим."
+        }
+      ]
+    },
+    {
+      "id": "e04-d2",
+      "titel": "Beim Kaffee",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Hoćeš li kafu?",
+          "de": "Möchtest du einen Kaffee?",
+          "cyr": "Хоћеш ли кафу?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Može, sa mlekom.",
+          "de": "Gern, mit Milch.",
+          "falsch": [
+            "Može, sa vodom.",
+            "Ne, gladan sam."
+          ],
+          "cyr": "Може, са млеком."
+        },
+        {
+          "wer": "a",
+          "sr": "Sa šećerom?",
+          "de": "Mit Zucker?",
+          "cyr": "Са шећером?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ne, hvala, ne volim slatko.",
+          "de": "Nein danke, ich mag es nicht süß.",
+          "falsch": [
+            "Da, ljuto, molim.",
+            "Ne razumem kafu."
+          ],
+          "cyr": "Не, хвала, не волим слатко."
+        }
+      ]
+    }
+  ]
+}

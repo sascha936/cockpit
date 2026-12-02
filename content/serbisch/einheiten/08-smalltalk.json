@@ -1,0 +1,527 @@
+{
+  "id": "e08",
+  "nr": 8,
+  "titel": "Gefühle und Smalltalk",
+  "beschreibung": "Wie es einem geht, Wetter, Vorlieben.",
+  "eintraege": [
+    {
+      "id": "e08-sta-ima",
+      "sr": "šta ima?",
+      "cyr": "шта има?",
+      "de": "was gibt’s?|was geht?",
+      "aussprache": "schta ima",
+      "bsp": {
+        "sr": "Ćao! Šta ima?",
+        "cyr": "Ћао! Шта има?",
+        "de": "Hallo! Was gibt’s?"
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Locker unter Freunden."
+    },
+    {
+      "id": "e08-nista-posebno",
+      "sr": "ništa posebno",
+      "cyr": "ништа посебно",
+      "de": "nichts Besonderes",
+      "aussprache": "nischta possebno",
+      "bsp": {
+        "sr": "Šta ima? – Ništa posebno.",
+        "cyr": "Шта има? – Ништа посебно.",
+        "de": "Was gibt’s? – Nichts Besonderes."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-sta-radis",
+      "sr": "šta radiš?",
+      "cyr": "шта радиш?",
+      "de": "was machst du?",
+      "aussprache": "schta radisch",
+      "bsp": {
+        "sr": "Šta radiš večeras?",
+        "cyr": "Шта радиш вечерас?",
+        "de": "Was machst du heute Abend?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e08-srecan",
+      "sr": "srećan sam",
+      "cyr": "срећан сам",
+      "de": "ich bin glücklich|ich freue mich",
+      "aussprache": "ssretjan ssam",
+      "bsp": {
+        "sr": "Srećan sam što si došla.",
+        "cyr": "Срећан сам што си дошла.",
+        "de": "Ich freue mich, dass du gekommen bist."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Smile",
+      "hinweis": "Frauen: srećna sam."
+    },
+    {
+      "id": "e08-tuzan",
+      "sr": "tužan sam",
+      "cyr": "тужан сам",
+      "de": "ich bin traurig",
+      "aussprache": "tuzhan ssam",
+      "bsp": {
+        "sr": "Malo sam tužan danas.",
+        "cyr": "Мало сам тужан данас.",
+        "de": "Heute bin ich ein bisschen traurig."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Frown",
+      "hinweis": "Frauen: tužna sam."
+    },
+    {
+      "id": "e08-ljut",
+      "sr": "ljut sam",
+      "cyr": "љут сам",
+      "de": "ich bin wütend|ich bin sauer",
+      "aussprache": "ljut ssam",
+      "bsp": {
+        "sr": "Nisam ljut, samo umoran.",
+        "cyr": "Нисам љут, само уморан.",
+        "de": "Ich bin nicht sauer, nur müde."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Angry",
+      "hinweis": "Frauen: ljuta sam."
+    },
+    {
+      "id": "e08-bolestan",
+      "sr": "bolestan sam",
+      "cyr": "болестан сам",
+      "de": "ich bin krank",
+      "aussprache": "bolesstan ssam",
+      "bsp": {
+        "sr": "Bolestan sam, ostajem kod kuće.",
+        "cyr": "Болестан сам, остајем код куће.",
+        "de": "Ich bin krank, ich bleibe zu Hause."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Thermometer",
+      "hinweis": "Frauen: bolesna sam."
+    },
+    {
+      "id": "e08-radujem-se",
+      "sr": "radujem se",
+      "cyr": "радујем се",
+      "de": "ich freue mich (auf)",
+      "aussprache": "radujem sse",
+      "bsp": {
+        "sr": "Radujem se vikendu.",
+        "cyr": "Радујем се викенду.",
+        "de": "Ich freue mich aufs Wochenende."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Worauf: Dativ – radujem se vikendu."
+    },
+    {
+      "id": "e08-dosadno",
+      "sr": "dosadno mi je",
+      "cyr": "досадно ми је",
+      "de": "mir ist langweilig",
+      "aussprache": "dossadno mi je",
+      "bsp": {
+        "sr": "Dosadno mi je kod kuće.",
+        "cyr": "Досадно ми је код куће.",
+        "de": "Zu Hause ist mir langweilig."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-hladno-mi",
+      "sr": "hladno mi je",
+      "cyr": "хладно ми је",
+      "de": "mir ist kalt",
+      "aussprache": "chladno mi je",
+      "bsp": {
+        "sr": "Hladno mi je, zatvori prozor.",
+        "cyr": "Хладно ми је, затвори прозор.",
+        "de": "Mir ist kalt, mach das Fenster zu."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Snowflake"
+    },
+    {
+      "id": "e08-vreme",
+      "sr": "kakvo je vreme?",
+      "cyr": "какво је време?",
+      "de": "wie ist das Wetter?",
+      "aussprache": "kakwo je wreme",
+      "bsp": {
+        "sr": "Kakvo je vreme u Beogradu?",
+        "cyr": "Какво је време у Београду?",
+        "de": "Wie ist das Wetter in Belgrad?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e08-suncano",
+      "sr": "sunčano je",
+      "cyr": "сунчано је",
+      "de": "es ist sonnig",
+      "aussprache": "ssuntschano je",
+      "bsp": {
+        "sr": "Danas je sunčano i toplo.",
+        "cyr": "Данас је сунчано и топло.",
+        "de": "Heute ist es sonnig und warm."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Sun"
+    },
+    {
+      "id": "e08-kisa",
+      "sr": "pada kiša",
+      "cyr": "пада киша",
+      "de": "es regnet",
+      "aussprache": "pada kischa",
+      "bsp": {
+        "sr": "Napolju pada kiša.",
+        "cyr": "Напољу пада киша.",
+        "de": "Draußen regnet es."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "CloudRain"
+    },
+    {
+      "id": "e08-toplo",
+      "sr": "toplo je",
+      "cyr": "топло је",
+      "de": "es ist warm",
+      "aussprache": "toplo je",
+      "bsp": {
+        "sr": "Leti je jako toplo.",
+        "cyr": "Лети је јако топло.",
+        "de": "Im Sommer ist es sehr warm."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-super",
+      "sr": "super",
+      "cyr": "супер",
+      "de": "super|toll",
+      "aussprache": "ssuper",
+      "bsp": {
+        "sr": "To je super!",
+        "cyr": "То је супер!",
+        "de": "Das ist toll!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e08-odlicno",
+      "sr": "odlično",
+      "cyr": "одлично",
+      "de": "ausgezeichnet|sehr gut",
+      "aussprache": "odlitschno",
+      "bsp": {
+        "sr": "Kako si? – Odlično!",
+        "cyr": "Како си? – Одлично!",
+        "de": "Wie geht’s? – Sehr gut!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e08-stvarno",
+      "sr": "stvarno?",
+      "cyr": "стварно?",
+      "de": "wirklich?",
+      "aussprache": "sstwarno",
+      "bsp": {
+        "sr": "Stvarno? Nisam znao.",
+        "cyr": "Стварно? Нисам знао.",
+        "de": "Wirklich? Das wusste ich nicht."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e08-nema-veze",
+      "sr": "nema veze",
+      "cyr": "нема везе",
+      "de": "macht nichts|egal",
+      "aussprache": "nema wese",
+      "bsp": {
+        "sr": "Izvini! – Nema veze.",
+        "cyr": "Извини! – Нема везе.",
+        "de": "Entschuldige! – Macht nichts."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-volim",
+      "sr": "volim",
+      "cyr": "волим",
+      "de": "ich mag|ich liebe",
+      "aussprache": "wolim",
+      "bsp": {
+        "sr": "Volim da putujem.",
+        "cyr": "Волим да путујем.",
+        "de": "Ich reise gern."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Volim + da + Verb: etwas gern tun."
+    },
+    {
+      "id": "e08-svidja-mi-se",
+      "sr": "sviđa mi se",
+      "cyr": "свиђа ми се",
+      "de": "es gefällt mir",
+      "aussprache": "sswidja mi sse",
+      "bsp": {
+        "sr": "Sviđa mi se Beograd.",
+        "cyr": "Свиђа ми се Београд.",
+        "de": "Belgrad gefällt mir."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Wer gefällt, steht im Nominativ: Sviđa mi se grad."
+    },
+    {
+      "id": "e08-ne-svidja",
+      "sr": "ne sviđa mi se",
+      "cyr": "не свиђа ми се",
+      "de": "es gefällt mir nicht",
+      "aussprache": "ne sswidja mi sse",
+      "bsp": {
+        "sr": "Ne sviđa mi se ova muzika.",
+        "cyr": "Не свиђа ми се ова музика.",
+        "de": "Diese Musik gefällt mir nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-muzika",
+      "sr": "muzika",
+      "cyr": "музика",
+      "de": "Musik",
+      "aussprache": "musika",
+      "bsp": {
+        "sr": "Kakvu muziku slušaš?",
+        "cyr": "Какву музику слушаш?",
+        "de": "Welche Musik hörst du?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Music"
+    },
+    {
+      "id": "e08-sport",
+      "sr": "sport",
+      "cyr": "спорт",
+      "de": "Sport",
+      "aussprache": "ssport",
+      "bsp": {
+        "sr": "Da li se baviš sportom?",
+        "cyr": "Да ли се бавиш спортом?",
+        "de": "Treibst du Sport?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Dumbbell"
+    },
+    {
+      "id": "e08-putovanje",
+      "sr": "putovanje",
+      "cyr": "путовање",
+      "de": "Reise",
+      "aussprache": "putowanje",
+      "bsp": {
+        "sr": "Kako je bilo putovanje?",
+        "cyr": "Како је било путовање?",
+        "de": "Wie war die Reise?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Plane"
+    },
+    {
+      "id": "e08-zao-mi-je",
+      "sr": "žao mi je",
+      "cyr": "жао ми је",
+      "de": "es tut mir leid",
+      "aussprache": "zhao mi je",
+      "bsp": {
+        "sr": "Žao mi je, nisam mogao da dođem.",
+        "cyr": "Жао ми је, нисам могао да дођем.",
+        "de": "Es tut mir leid, ich konnte nicht kommen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e08-cestitam",
+      "sr": "čestitam!",
+      "cyr": "честитам!",
+      "de": "herzlichen Glückwunsch!",
+      "aussprache": "tschesstitam",
+      "bsp": {
+        "sr": "Čestitam na novom poslu!",
+        "cyr": "Честитам на новом послу!",
+        "de": "Glückwunsch zum neuen Job!"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Gift"
+    },
+    {
+      "id": "e08-bas",
+      "sr": "baš",
+      "cyr": "баш",
+      "de": "wirklich|echt",
+      "aussprache": "basch",
+      "bsp": {
+        "sr": "Baš je lepo ovde.",
+        "cyr": "Баш је лепо овде.",
+        "de": "Es ist echt schön hier."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e08-polako-sve",
+      "sr": "polako",
+      "cyr": "полако",
+      "de": "langsam|immer mit der Ruhe",
+      "aussprache": "polako",
+      "bsp": {
+        "sr": "Kako ide? – Polako.",
+        "cyr": "Како иде? – Полако.",
+        "de": "Wie läuft’s? – Gemächlich."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Als Antwort auf „Wie läuft’s?“: es geht so, ohne Eile.",
+      "needs_review": true
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e08-l1",
+      "titel": "Locker ins Gespräch",
+      "eintraege": [
+        "e08-sta-ima",
+        "e08-nista-posebno",
+        "e08-sta-radis",
+        "e08-super",
+        "e08-odlicno",
+        "e08-polako-sve"
+      ]
+    },
+    {
+      "id": "e08-l2",
+      "titel": "Gefühle",
+      "eintraege": [
+        "e08-srecan",
+        "e08-tuzan",
+        "e08-ljut",
+        "e08-bolestan",
+        "e08-radujem-se"
+      ]
+    },
+    {
+      "id": "e08-l3",
+      "titel": "Wetter",
+      "eintraege": [
+        "e08-dosadno",
+        "e08-hladno-mi",
+        "e08-vreme",
+        "e08-suncano",
+        "e08-kisa",
+        "e08-toplo"
+      ]
+    },
+    {
+      "id": "e08-l4",
+      "titel": "Reaktionen",
+      "eintraege": [
+        "e08-stvarno",
+        "e08-nema-veze",
+        "e08-zao-mi-je",
+        "e08-cestitam",
+        "e08-bas"
+      ]
+    },
+    {
+      "id": "e08-l5",
+      "titel": "Vorlieben",
+      "eintraege": [
+        "e08-volim",
+        "e08-svidja-mi-se",
+        "e08-ne-svidja",
+        "e08-muzika",
+        "e08-sport",
+        "e08-putovanje"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e08-d1",
+      "titel": "Unter Freunden",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Ćao! Šta ima?",
+          "de": "Hallo! Was gibt’s?",
+          "cyr": "Ћао! Шта има?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ništa posebno. Malo sam umoran. A kod tebe?",
+          "de": "Nichts Besonderes. Ich bin etwas müde. Und bei dir?",
+          "falsch": [
+            "Ništa posebno. Pada kiša sto dinara.",
+            "Čestitam, laku noć."
+          ],
+          "cyr": "Ништа посебно. Мало сам уморан. А код тебе?"
+        },
+        {
+          "wer": "a",
+          "sr": "Super! Sutra idemo na more.",
+          "de": "Super! Morgen fahren wir ans Meer.",
+          "cyr": "Супер! Сутра идемо на море."
+        },
+        {
+          "wer": "ich",
+          "sr": "Stvarno? Baš lepo!",
+          "de": "Wirklich? Echt schön!",
+          "falsch": [
+            "Stvarno? Žao mi je, gladan sam.",
+            "Ne sviđa mi se more, hvala."
+          ],
+          "cyr": "Стварно? Баш лепо!"
+        },
+        {
+          "wer": "a",
+          "sr": "Jedva čekam!",
+          "de": "Ich kann es kaum erwarten!",
+          "cyr": "Једва чекам!"
+        }
+      ]
+    }
+  ]
+}

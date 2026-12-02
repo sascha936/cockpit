@@ -1,0 +1,427 @@
+{
+  "id": "e10",
+  "nr": 10,
+  "titel": "Telefonieren",
+  "beschreibung": "Anrufe, Nachrichten und schlechte Verbindungen.",
+  "eintraege": [
+    {
+      "id": "e10-halo",
+      "sr": "halo",
+      "cyr": "хало",
+      "de": "hallo (am Telefon)",
+      "aussprache": "chalo",
+      "bsp": {
+        "sr": "Halo, ko je to?",
+        "cyr": "Хало, ко је то?",
+        "de": "Hallo, wer ist da?"
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Phone"
+    },
+    {
+      "id": "e10-ovde-je",
+      "sr": "ovde je…",
+      "cyr": "овде је…",
+      "de": "hier ist …",
+      "aussprache": "owde je",
+      "bsp": {
+        "sr": "Halo, ovde je Jan.",
+        "cyr": "Хало, овде је Јан.",
+        "de": "Hallo, hier ist Jan."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Umgangssprachlich auch: Ćao, Jan je.",
+      "needs_review": true
+    },
+    {
+      "id": "e10-mogu-razgovaram",
+      "sr": "mogu li da razgovaram sa…?",
+      "cyr": "могу ли да разговарам са…?",
+      "de": "kann ich mit … sprechen?",
+      "aussprache": "mogu li da rasgowaram ssa",
+      "bsp": {
+        "sr": "Mogu li da razgovaram sa Markom?",
+        "cyr": "Могу ли да разговарам са Марком?",
+        "de": "Kann ich mit Marko sprechen?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "sa + Instrumental: sa Markom, sa Anom."
+    },
+    {
+      "id": "e10-trenutak",
+      "sr": "samo trenutak",
+      "cyr": "само тренутак",
+      "de": "einen Moment",
+      "aussprache": "ssamo trenutak",
+      "bsp": {
+        "sr": "Samo trenutak, molim.",
+        "cyr": "Само тренутак, молим.",
+        "de": "Einen Moment, bitte."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Hourglass"
+    },
+    {
+      "id": "e10-nije-tu",
+      "sr": "nije tu",
+      "cyr": "није ту",
+      "de": "er/sie ist nicht da",
+      "aussprache": "nije tu",
+      "bsp": {
+        "sr": "Nažalost, nije tu.",
+        "cyr": "Нажалост, није ту.",
+        "de": "Leider ist er nicht da."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-pozovi",
+      "sr": "pozovi me",
+      "cyr": "позови ме",
+      "de": "ruf mich an",
+      "aussprache": "posowi me",
+      "bsp": {
+        "sr": "Pozovi me kad stigneš.",
+        "cyr": "Позови ме кад стигнеш.",
+        "de": "Ruf mich an, wenn du ankommst."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-pozvacu",
+      "sr": "pozvaću te kasnije",
+      "cyr": "позваћу те касније",
+      "de": "ich rufe dich später an",
+      "aussprache": "poswatju te kassnije",
+      "bsp": {
+        "sr": "Sad ne mogu, pozvaću te kasnije.",
+        "cyr": "Сад не могу, позваћу те касније.",
+        "de": "Jetzt kann ich nicht, ich rufe dich später an."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e10-poruka",
+      "sr": "poruka",
+      "cyr": "порука",
+      "de": "Nachricht",
+      "aussprache": "poruka",
+      "bsp": {
+        "sr": "Dobio sam tvoju poruku.",
+        "cyr": "Добио сам твоју поруку.",
+        "de": "Ich habe deine Nachricht bekommen."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Mail"
+    },
+    {
+      "id": "e10-posalji-poruku",
+      "sr": "pošalji mi poruku",
+      "cyr": "пошаљи ми поруку",
+      "de": "schick mir eine Nachricht",
+      "aussprache": "poschalji mi poruku",
+      "bsp": {
+        "sr": "Pošalji mi poruku sa adresom.",
+        "cyr": "Пошаљи ми поруку са адресом.",
+        "de": "Schick mir eine Nachricht mit der Adresse."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-ne-cujem",
+      "sr": "ne čujem te dobro",
+      "cyr": "не чујем те добро",
+      "de": "ich höre dich schlecht",
+      "aussprache": "ne tschujem te dobro",
+      "bsp": {
+        "sr": "Izvini, ne čujem te dobro.",
+        "cyr": "Извини, не чујем те добро.",
+        "de": "Entschuldige, ich höre dich schlecht."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e10-veza",
+      "sr": "veza je loša",
+      "cyr": "веза је лоша",
+      "de": "die Verbindung ist schlecht",
+      "aussprache": "wesa je loscha",
+      "bsp": {
+        "sr": "Veza je loša, javiću ti se.",
+        "cyr": "Веза је лоша, јавићу ти се.",
+        "de": "Die Verbindung ist schlecht, ich melde mich."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Wifi"
+    },
+    {
+      "id": "e10-prekinulo",
+      "sr": "prekinulo se",
+      "cyr": "прекинуло се",
+      "de": "die Verbindung ist abgebrochen",
+      "aussprache": "prekinulo sse",
+      "bsp": {
+        "sr": "Izvini, prekinulo se.",
+        "cyr": "Извини, прекинуло се.",
+        "de": "Entschuldige, die Verbindung ist abgebrochen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "needs_review": true
+    },
+    {
+      "id": "e10-pogresan-broj",
+      "sr": "pogrešan broj",
+      "cyr": "погрешан број",
+      "de": "falsche Nummer",
+      "aussprache": "pogreschan broj",
+      "bsp": {
+        "sr": "Izvinite, pogrešan broj.",
+        "cyr": "Извините, погрешан број.",
+        "de": "Entschuldigung, falsch verbunden."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-javi-se",
+      "sr": "javi se",
+      "cyr": "јави се",
+      "de": "melde dich",
+      "aussprache": "jawi sse",
+      "bsp": {
+        "sr": "Javi se kad budeš slobodan.",
+        "cyr": "Јави се кад будеш слободан.",
+        "de": "Melde dich, wenn du frei bist."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-javicu-se",
+      "sr": "javiću se",
+      "cyr": "јавићу се",
+      "de": "ich melde mich",
+      "aussprache": "jawitju sse",
+      "bsp": {
+        "sr": "Javiću se sutra.",
+        "cyr": "Јавићу се сутра.",
+        "de": "Ich melde mich morgen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-cujemo-se",
+      "sr": "čujemo se",
+      "cyr": "чујемо се",
+      "de": "wir hören voneinander",
+      "aussprache": "tschujemo sse",
+      "bsp": {
+        "sr": "Ajde, čujemo se!",
+        "cyr": "Ајде, чујемо се!",
+        "de": "Also, wir hören voneinander!"
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e10-baterija",
+      "sr": "baterija mi je prazna",
+      "cyr": "батерија ми је празна",
+      "de": "mein Akku ist leer",
+      "aussprache": "baterija mi je prasna",
+      "bsp": {
+        "sr": "Moram da prekinem, baterija mi je prazna.",
+        "cyr": "Морам да прекинем, батерија ми је празна.",
+        "de": "Ich muss auflegen, mein Akku ist leer."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Smartphone"
+    },
+    {
+      "id": "e10-glasovna",
+      "sr": "glasovna poruka",
+      "cyr": "гласовна порука",
+      "de": "Sprachnachricht",
+      "aussprache": "glassowna poruka",
+      "bsp": {
+        "sr": "Poslao sam ti glasovnu poruku.",
+        "cyr": "Послао сам ти гласовну поруку.",
+        "de": "Ich habe dir eine Sprachnachricht geschickt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "bild": "Mic"
+    },
+    {
+      "id": "e10-ponovite-broj",
+      "sr": "ponovite broj, molim",
+      "cyr": "поновите број, молим",
+      "de": "wiederholen Sie die Nummer bitte",
+      "aussprache": "ponowite broj molim",
+      "bsp": {
+        "sr": "Izvinite, ponovite broj, molim vas.",
+        "cyr": "Извините, поновите број, молим вас.",
+        "de": "Entschuldigung, wiederholen Sie bitte die Nummer."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e10-ko-zove",
+      "sr": "ko zove?",
+      "cyr": "ко зове?",
+      "de": "wer ruft an?",
+      "aussprache": "ko sowe",
+      "bsp": {
+        "sr": "Telefon zvoni. Ko zove?",
+        "cyr": "Телефон звони. Ко зове?",
+        "de": "Das Telefon klingelt. Wer ruft an?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e10-zauzet",
+      "sr": "zauzet sam",
+      "cyr": "заузет сам",
+      "de": "ich bin beschäftigt",
+      "aussprache": "sauset ssam",
+      "bsp": {
+        "sr": "Sad sam zauzet, javiću se.",
+        "cyr": "Сад сам заузет, јавићу се.",
+        "de": "Ich bin gerade beschäftigt, ich melde mich."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: zauzeta sam."
+    },
+    {
+      "id": "e10-vidimo-se-uskoro",
+      "sr": "vidimo se uskoro",
+      "cyr": "видимо се ускоро",
+      "de": "bis bald",
+      "aussprache": "widimo sse usskoro",
+      "bsp": {
+        "sr": "Hvala na pozivu, vidimo se uskoro.",
+        "cyr": "Хвала на позиву, видимо се ускоро.",
+        "de": "Danke für den Anruf, bis bald."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e10-l1",
+      "titel": "Anruf beginnen",
+      "eintraege": [
+        "e10-halo",
+        "e10-ovde-je",
+        "e10-mogu-razgovaram",
+        "e10-trenutak",
+        "e10-nije-tu"
+      ]
+    },
+    {
+      "id": "e10-l2",
+      "titel": "Zurückrufen",
+      "eintraege": [
+        "e10-pozovi",
+        "e10-pozvacu",
+        "e10-ko-zove",
+        "e10-zauzet"
+      ]
+    },
+    {
+      "id": "e10-l3",
+      "titel": "Nachrichten",
+      "eintraege": [
+        "e10-poruka",
+        "e10-posalji-poruku",
+        "e10-glasovna",
+        "e10-javi-se",
+        "e10-javicu-se"
+      ]
+    },
+    {
+      "id": "e10-l4",
+      "titel": "Technik",
+      "eintraege": [
+        "e10-ne-cujem",
+        "e10-veza",
+        "e10-prekinulo",
+        "e10-baterija"
+      ]
+    },
+    {
+      "id": "e10-l5",
+      "titel": "Nummern und Abschied",
+      "eintraege": [
+        "e10-pogresan-broj",
+        "e10-ponovite-broj",
+        "e10-cujemo-se",
+        "e10-vidimo-se-uskoro"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e10-d1",
+      "titel": "Ein Anruf",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Halo?",
+          "de": "Hallo?",
+          "cyr": "Хало?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Halo, ovde je Jan. Mogu li da razgovaram sa Anom?",
+          "de": "Hallo, hier ist Jan. Kann ich mit Ana sprechen?",
+          "falsch": [
+            "Halo, ovde je Ana. Ko si ti?",
+            "Halo, baterija je Jan."
+          ],
+          "cyr": "Хало, овде је Јан. Могу ли да разговарам са Аном?"
+        },
+        {
+          "wer": "a",
+          "sr": "Samo trenutak… Nažalost, nije tu.",
+          "de": "Einen Moment … Leider ist sie nicht da.",
+          "cyr": "Само тренутак… Нажалост, није ту."
+        },
+        {
+          "wer": "ich",
+          "sr": "U redu, pozvaću je kasnije.",
+          "de": "In Ordnung, ich rufe sie später an.",
+          "falsch": [
+            "U redu, pozovi me juče.",
+            "Pogrešan broj, hvala."
+          ],
+          "cyr": "У реду, позваћу је касније."
+        },
+        {
+          "wer": "a",
+          "sr": "Važi, preneću joj.",
+          "de": "Gut, ich richte es ihr aus.",
+          "cyr": "Важи, пренећу јој."
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-/* global FileManager, Keychain, Request, Calendar, CalendarEvent, Color, Font, Alert, SFSymbol, Size */
+/* global FileManager, Keychain, Request, Calendar, CalendarEvent, Color, Font, Alert, SFSymbol, Size, Notification */
 /**
  * Scriptable-spezifische Hilfen + die geteilte Logik aus shared/src.
  * Wird von tools/build-scriptable.mjs zu scriptable/lib.js gebündelt.
@@ -198,6 +198,28 @@ export async function getActionItems(config, now) {
 
 export function deadlineText(iso, now) {
   return formatDeadline(new Date(iso), now || new Date());
+}
+
+// ---------- Lern-Erinnerung (Serbisch) ----------
+
+export const LERN_ID = 'cockpit-lernen';
+
+/** Tägliche Erinnerung zur gewählten Uhrzeit planen bzw. entfernen. Rückgabe: geplant ja/nein */
+export async function lernErinnerungPlanen(config) {
+  const zeit = config.lernen && config.lernen.erinnerung;
+  Notification.removePending([LERN_ID]);
+  if (!zeit) return false;
+  const [h, m] = zeit.split(':').map(Number);
+  const n = new Notification();
+  n.identifier = LERN_ID;
+  n.threadIdentifier = LERN_ID;
+  n.title = 'Serbisch üben';
+  n.body = 'Eine Lektion oder kurz wiederholen.';
+  n.sound = 'default';
+  n.openURL = config.lernen.url || undefined;
+  n.setDailyTrigger(h, m, true);
+  await n.schedule();
+  return true;
 }
 
 // ---------- Widget-Optik ----------

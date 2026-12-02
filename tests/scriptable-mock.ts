@@ -41,6 +41,7 @@ export interface MockNotification {
   body?: string;
   triggerDate?: Date;
   scriptName?: string;
+  daily?: string;
 }
 
 class Node {
@@ -183,6 +184,10 @@ export async function runScript(name: string, opts: MockOptions = {}): Promise<R
     sound?: string;
     setTriggerDate(d: Date) {
       this.triggerDate = d;
+    }
+    daily?: string;
+    setDailyTrigger(h: number, m: number) {
+      this.daily = `${h}:${String(m).padStart(2, '0')}`;
     }
     async schedule() {
       const i = pending.findIndex((p) => p.identifier === this.identifier);

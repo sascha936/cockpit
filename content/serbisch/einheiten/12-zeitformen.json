@@ -1,0 +1,474 @@
+{
+  "id": "e12",
+  "nr": 12,
+  "titel": "Vergangenheit und Zukunft",
+  "beschreibung": "Erzählen, was war, und sagen, was kommt.",
+  "eintraege": [
+    {
+      "id": "e12-bio-sam",
+      "sr": "bio sam",
+      "cyr": "био сам",
+      "de": "ich war",
+      "aussprache": "bio ssam",
+      "bsp": {
+        "sr": "Bio sam u Beogradu prošle godine.",
+        "cyr": "Био сам у Београду прошле године.",
+        "de": "Ich war letztes Jahr in Belgrad."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: bila sam."
+    },
+    {
+      "id": "e12-juce-radio",
+      "sr": "juče sam radio",
+      "cyr": "јуче сам радио",
+      "de": "gestern habe ich gearbeitet",
+      "aussprache": "jutsche ssam radio",
+      "bsp": {
+        "sr": "Juče sam radio do kasno.",
+        "cyr": "Јуче сам радио до касно.",
+        "de": "Gestern habe ich bis spät gearbeitet."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Frauen: radila sam."
+    },
+    {
+      "id": "e12-sta-si-radio",
+      "sr": "šta si radio za vikend?",
+      "cyr": "шта си радио за викенд?",
+      "de": "was hast du am Wochenende gemacht?",
+      "aussprache": "schta ssi radio sa wikend",
+      "bsp": {
+        "sr": "Šta si radio za vikend?",
+        "cyr": "Шта си радио за викенд?",
+        "de": "Was hast du am Wochenende gemacht?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "An eine Frau: šta si radila?"
+    },
+    {
+      "id": "e12-gledao",
+      "sr": "gledao sam film",
+      "cyr": "гледао сам филм",
+      "de": "ich habe einen Film gesehen",
+      "aussprache": "gledao ssam film",
+      "bsp": {
+        "sr": "Sinoć sam gledao dobar film.",
+        "cyr": "Синоћ сам гледао добар филм.",
+        "de": "Gestern Abend habe ich einen guten Film gesehen."
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "bild": "Film",
+      "hinweis": "Frauen: gledala sam."
+    },
+    {
+      "id": "e12-isao",
+      "sr": "išao sam",
+      "cyr": "ишао сам",
+      "de": "ich bin gegangen",
+      "aussprache": "ischao ssam",
+      "bsp": {
+        "sr": "Išao sam na utakmicu.",
+        "cyr": "Ишао сам на утакмицу.",
+        "de": "Ich bin zum Spiel gegangen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: išla sam."
+    },
+    {
+      "id": "e12-jeo",
+      "sr": "jeo sam",
+      "cyr": "јео сам",
+      "de": "ich habe gegessen",
+      "aussprache": "jeo ssam",
+      "bsp": {
+        "sr": "Već sam jeo, hvala.",
+        "cyr": "Већ сам јео, хвала.",
+        "de": "Ich habe schon gegessen, danke."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: jela sam."
+    },
+    {
+      "id": "e12-video",
+      "sr": "video sam",
+      "cyr": "видео сам",
+      "de": "ich habe gesehen",
+      "aussprache": "wideo ssam",
+      "bsp": {
+        "sr": "Video sam tvoju poruku.",
+        "cyr": "Видео сам твоју поруку.",
+        "de": "Ich habe deine Nachricht gesehen."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: videla sam."
+    },
+    {
+      "id": "e12-rekao",
+      "sr": "rekao sam",
+      "cyr": "рекао сам",
+      "de": "ich habe gesagt",
+      "aussprache": "rekao ssam",
+      "bsp": {
+        "sr": "Rekao sam ti da kasnim.",
+        "cyr": "Рекао сам ти да касним.",
+        "de": "Ich habe dir gesagt, dass ich später komme."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: rekla sam."
+    },
+    {
+      "id": "e12-pre-dva-dana",
+      "sr": "pre dva dana",
+      "cyr": "пре два дана",
+      "de": "vor zwei Tagen",
+      "aussprache": "pre dwa dana",
+      "bsp": {
+        "sr": "Stigao sam pre dva dana.",
+        "cyr": "Стигао сам пре два дана.",
+        "de": "Ich bin vor zwei Tagen angekommen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-prosle-godine",
+      "sr": "prošle godine",
+      "cyr": "прошле године",
+      "de": "letztes Jahr",
+      "aussprache": "proschle godine",
+      "bsp": {
+        "sr": "Prošle godine sam bio na moru.",
+        "cyr": "Прошле године сам био на мору.",
+        "de": "Letztes Jahr war ich am Meer."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-nikad-nisam",
+      "sr": "nikad nisam bio…",
+      "cyr": "никад нисам био…",
+      "de": "ich war noch nie …",
+      "aussprache": "nikad nissam bio",
+      "bsp": {
+        "sr": "Nikad nisam bio u Nišu.",
+        "cyr": "Никад нисам био у Нишу.",
+        "de": "Ich war noch nie in Niš."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Doppelte Verneinung ist im Serbischen richtig."
+    },
+    {
+      "id": "e12-vec",
+      "sr": "već",
+      "cyr": "већ",
+      "de": "schon",
+      "aussprache": "wetj",
+      "bsp": {
+        "sr": "Već sam bio ovde.",
+        "cyr": "Већ сам био овде.",
+        "de": "Ich war schon einmal hier."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e12-jos-nisam",
+      "sr": "još nisam",
+      "cyr": "још нисам",
+      "de": "noch nicht",
+      "aussprache": "josch nissam",
+      "bsp": {
+        "sr": "Još nisam probao ćevape.",
+        "cyr": "Још нисам пробао ћевапе.",
+        "de": "Ich habe noch keine Ćevapi probiert."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-sutra-cu",
+      "sr": "sutra ću…",
+      "cyr": "сутра ћу…",
+      "de": "morgen werde ich …",
+      "aussprache": "ssutra tju",
+      "bsp": {
+        "sr": "Sutra ću ti poslati slike.",
+        "cyr": "Сутра ћу ти послати слике.",
+        "de": "Morgen schicke ich dir die Fotos."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-ici-cu",
+      "sr": "ići ću",
+      "cyr": "ићи ћу",
+      "de": "ich werde gehen",
+      "aussprache": "itji tju",
+      "bsp": {
+        "sr": "Ići ću na pijacu ujutru.",
+        "cyr": "Ићи ћу на пијацу ујутру.",
+        "de": "Ich gehe morgens auf den Markt."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-videcemo-se",
+      "sr": "videćemo se",
+      "cyr": "видећемо се",
+      "de": "wir werden uns sehen",
+      "aussprache": "widetjemo sse",
+      "bsp": {
+        "sr": "Videćemo se sledeće nedelje.",
+        "cyr": "Видећемо се следеће недеље.",
+        "de": "Wir sehen uns nächste Woche."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-sledece-nedelje",
+      "sr": "sledeće nedelje",
+      "cyr": "следеће недеље",
+      "de": "nächste Woche",
+      "aussprache": "ssledetje nedelje",
+      "bsp": {
+        "sr": "Sledeće nedelje putujem.",
+        "cyr": "Следеће недеље путујем.",
+        "de": "Nächste Woche verreise ich."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-za-mesec",
+      "sr": "za mesec dana",
+      "cyr": "за месец дана",
+      "de": "in einem Monat",
+      "aussprache": "sa messez dana",
+      "bsp": {
+        "sr": "Vraćam se za mesec dana.",
+        "cyr": "Враћам се за месец дана.",
+        "de": "Ich komme in einem Monat zurück."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-planiram",
+      "sr": "planiram da…",
+      "cyr": "планирам да…",
+      "de": "ich habe vor zu …",
+      "aussprache": "planiram da",
+      "bsp": {
+        "sr": "Planiram da naučim srpski.",
+        "cyr": "Планирам да научим српски.",
+        "de": "Ich habe vor, Serbisch zu lernen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-hoces-li-doci",
+      "sr": "hoćeš li doći?",
+      "cyr": "хоћеш ли доћи?",
+      "de": "kommst du?|wirst du kommen?",
+      "aussprache": "chotjesch li dotji",
+      "bsp": {
+        "sr": "Hoćeš li doći na slavu?",
+        "cyr": "Хоћеш ли доћи на славу?",
+        "de": "Kommst du zur Slava?"
+      },
+      "audio": "tts",
+      "typ": "satz",
+      "hinweis": "Slava: Familienfest zum Namenstag des Hausheiligen."
+    },
+    {
+      "id": "e12-doci-cu",
+      "sr": "doći ću",
+      "cyr": "доћи ћу",
+      "de": "ich komme|ich werde kommen",
+      "aussprache": "dotji tju",
+      "bsp": {
+        "sr": "Naravno, doći ću.",
+        "cyr": "Наравно, доћи ћу.",
+        "de": "Natürlich komme ich."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-bice-lepo",
+      "sr": "biće lepo",
+      "cyr": "биће лепо",
+      "de": "es wird schön",
+      "aussprache": "bitje lepo",
+      "bsp": {
+        "sr": "Biće lepo, videćeš.",
+        "cyr": "Биће лепо, видећеш.",
+        "de": "Es wird schön, du wirst sehen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e12-uskoro",
+      "sr": "uskoro",
+      "cyr": "ускоро",
+      "de": "bald",
+      "aussprache": "usskoro",
+      "bsp": {
+        "sr": "Uskoro idem u Srbiju.",
+        "cyr": "Ускоро идем у Србију.",
+        "de": "Bald fahre ich nach Serbien."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e12-kasnije",
+      "sr": "kasnije",
+      "cyr": "касније",
+      "de": "später",
+      "aussprache": "kassnije",
+      "bsp": {
+        "sr": "Pričaćemo kasnije.",
+        "cyr": "Причаћемо касније.",
+        "de": "Wir reden später."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e12-nekad",
+      "sr": "nekad",
+      "cyr": "некад",
+      "de": "früher|manchmal",
+      "aussprache": "nekad",
+      "bsp": {
+        "sr": "Nekad sam živeo u Beču.",
+        "cyr": "Некад сам живео у Бечу.",
+        "de": "Früher habe ich in Wien gelebt."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "hinweis": "Frauen: živela sam. „Manchmal“ meist: ponekad.",
+      "needs_review": true
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e12-l1",
+      "titel": "Was war",
+      "eintraege": [
+        "e12-bio-sam",
+        "e12-juce-radio",
+        "e12-sta-si-radio",
+        "e12-prosle-godine",
+        "e12-pre-dva-dana"
+      ]
+    },
+    {
+      "id": "e12-l2",
+      "titel": "Erzählen",
+      "eintraege": [
+        "e12-gledao",
+        "e12-isao",
+        "e12-jeo",
+        "e12-video",
+        "e12-rekao"
+      ]
+    },
+    {
+      "id": "e12-l3",
+      "titel": "Erfahrungen",
+      "eintraege": [
+        "e12-nikad-nisam",
+        "e12-vec",
+        "e12-jos-nisam",
+        "e12-nekad"
+      ]
+    },
+    {
+      "id": "e12-l4",
+      "titel": "Was kommt",
+      "eintraege": [
+        "e12-sutra-cu",
+        "e12-ici-cu",
+        "e12-videcemo-se",
+        "e12-sledece-nedelje",
+        "e12-za-mesec",
+        "e12-planiram"
+      ]
+    },
+    {
+      "id": "e12-l5",
+      "titel": "Einladen und zusagen",
+      "eintraege": [
+        "e12-hoces-li-doci",
+        "e12-doci-cu",
+        "e12-bice-lepo",
+        "e12-uskoro",
+        "e12-kasnije"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e12-d1",
+      "titel": "Nach dem Wochenende",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Ćao! Šta si radio za vikend?",
+          "de": "Hallo! Was hast du am Wochenende gemacht?",
+          "cyr": "Ћао! Шта си радио за викенд?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Bio sam kod prijatelja, gledali smo film.",
+          "de": "Ich war bei Freunden, wir haben einen Film gesehen.",
+          "falsch": [
+            "Biću kod prijatelja juče.",
+            "Gledaću film prošle godine."
+          ],
+          "cyr": "Био сам код пријатеља, гледали смо филм."
+        },
+        {
+          "wer": "a",
+          "sr": "Lepo! A šta planiraš za sledeći vikend?",
+          "de": "Schön! Und was hast du nächstes Wochenende vor?",
+          "cyr": "Лепо! А шта планираш за следећи викенд?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Ići ću na selo kod bake.",
+          "de": "Ich fahre aufs Land zu Oma.",
+          "falsch": [
+            "Išao sam sutra kod bake.",
+            "Nikad nisam baka."
+          ],
+          "cyr": "Ићи ћу на село код баке."
+        },
+        {
+          "wer": "a",
+          "sr": "Super, javi se kad se vratiš!",
+          "de": "Super, meld dich, wenn du zurück bist!",
+          "cyr": "Супер, јави се кад се вратиш!"
+        }
+      ]
+    }
+  ]
+}

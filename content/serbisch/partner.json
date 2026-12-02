@@ -1,0 +1,466 @@
+{
+  "fragen": [
+    {
+      "id": "p01",
+      "thema": "Kennenlernen",
+      "frage": {
+        "sr": "Odakle si tačno?",
+        "cyr": "Одакле си тачно?",
+        "de": "Woher kommst du genau?"
+      },
+      "antworten": [
+        {
+          "sr": "Iz Beograda, sa Vračara.",
+          "cyr": "Из Београда, са Врачара.",
+          "de": "Aus Belgrad, aus Vračar."
+        },
+        {
+          "sr": "Rođen sam u Nišu, ali živim u Novom Sadu.",
+          "cyr": "Рођен сам у Нишу, али живим у Новом Саду.",
+          "de": "Ich bin in Niš geboren, wohne aber in Novi Sad."
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "thema": "Kennenlernen",
+      "frage": {
+        "sr": "Koliko dugo živiš ovde?",
+        "cyr": "Колико дуго живиш овде?",
+        "de": "Wie lange wohnst du schon hier?"
+      },
+      "antworten": [
+        {
+          "sr": "Već deset godina.",
+          "cyr": "Већ десет година.",
+          "de": "Schon zehn Jahre."
+        },
+        {
+          "sr": "Tek godinu dana.",
+          "cyr": "Тек годину дана.",
+          "de": "Erst ein Jahr."
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "thema": "Kennenlernen",
+      "frage": {
+        "sr": "Koje jezike govoriš?",
+        "cyr": "Које језике говориш?",
+        "de": "Welche Sprachen sprichst du?"
+      },
+      "antworten": [
+        {
+          "sr": "Srpski, engleski i malo nemački.",
+          "cyr": "Српски, енглески и мало немачки.",
+          "de": "Serbisch, Englisch und etwas Deutsch."
+        },
+        {
+          "sr": "Samo srpski i engleski.",
+          "cyr": "Само српски и енглески.",
+          "de": "Nur Serbisch und Englisch."
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "thema": "Familie",
+      "frage": {
+        "sr": "Imaš li braću ili sestre?",
+        "cyr": "Имаш ли браћу или сестре?",
+        "de": "Hast du Geschwister?"
+      },
+      "antworten": [
+        {
+          "sr": "Imam mlađu sestru.",
+          "cyr": "Имам млађу сестру.",
+          "de": "Ich habe eine jüngere Schwester."
+        },
+        {
+          "sr": "Ne, jedinac sam.",
+          "cyr": "Не, јединац сам.",
+          "de": "Nein, ich bin Einzelkind."
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "thema": "Familie",
+      "frage": {
+        "sr": "Gde žive tvoji roditelji?",
+        "cyr": "Где живе твоји родитељи?",
+        "de": "Wo wohnen deine Eltern?"
+      },
+      "antworten": [
+        {
+          "sr": "Na selu, blizu Čačka.",
+          "cyr": "На селу, близу Чачка.",
+          "de": "Auf dem Land, in der Nähe von Čačak."
+        },
+        {
+          "sr": "U istom gradu kao ja.",
+          "cyr": "У истом граду као ја.",
+          "de": "In derselben Stadt wie ich."
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "thema": "Familie",
+      "frage": {
+        "sr": "Kako slavite praznike kod vas?",
+        "cyr": "Како славите празнике код вас?",
+        "de": "Wie feiert ihr bei euch die Feiertage?"
+      },
+      "antworten": [
+        {
+          "sr": "Cela porodica se okupi kod bake.",
+          "cyr": "Цела породица се окупи код баке.",
+          "de": "Die ganze Familie trifft sich bei Oma."
+        },
+        {
+          "sr": "Mirno, kod kuće.",
+          "cyr": "Мирно, код куће.",
+          "de": "Ruhig, zu Hause."
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "thema": "Essen",
+      "frage": {
+        "sr": "Koje je tvoje omiljeno jelo?",
+        "cyr": "Које је твоје омиљено јело?",
+        "de": "Was ist dein Lieblingsessen?"
+      },
+      "antworten": [
+        {
+          "sr": "Sarma, kao kod mame.",
+          "cyr": "Сарма, као код маме.",
+          "de": "Sarma, wie bei Mama."
+        },
+        {
+          "sr": "Volim roštilj, pogotovo pljeskavicu.",
+          "cyr": "Волим роштиљ, поготово пљескавицу.",
+          "de": "Ich mag Gegrilltes, vor allem Pljeskavica."
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "thema": "Essen",
+      "frage": {
+        "sr": "Gde se najbolje jede u gradu?",
+        "cyr": "Где се најбоље једе у граду?",
+        "de": "Wo isst man in der Stadt am besten?"
+      },
+      "antworten": [
+        {
+          "sr": "U jednoj kafani blizu reke.",
+          "cyr": "У једној кафани близу реке.",
+          "de": "In einer Kafana in der Nähe des Flusses."
+        },
+        {
+          "sr": "Kod nas kod kuće!",
+          "cyr": "Код нас код куће!",
+          "de": "Bei uns zu Hause!"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "thema": "Essen",
+      "frage": {
+        "sr": "Kuvaš li često?",
+        "cyr": "Куваш ли често?",
+        "de": "Kochst du oft?"
+      },
+      "antworten": [
+        {
+          "sr": "Da, skoro svaki dan.",
+          "cyr": "Да, скоро сваки дан.",
+          "de": "Ja, fast jeden Tag."
+        },
+        {
+          "sr": "Retko, nemam vremena.",
+          "cyr": "Ретко, немам времена.",
+          "de": "Selten, ich habe keine Zeit."
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "thema": "Alltag",
+      "frage": {
+        "sr": "Kako izgleda tvoj običan dan?",
+        "cyr": "Како изгледа твој обичан дан?",
+        "de": "Wie sieht dein normaler Tag aus?"
+      },
+      "antworten": [
+        {
+          "sr": "Ustajem u sedam, radim do četiri.",
+          "cyr": "Устајем у седам, радим до четири.",
+          "de": "Ich stehe um sieben auf und arbeite bis vier."
+        },
+        {
+          "sr": "Zavisi od dana.",
+          "cyr": "Зависи од дана.",
+          "de": "Das hängt vom Tag ab."
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "thema": "Alltag",
+      "frage": {
+        "sr": "Šta radiš u slobodno vreme?",
+        "cyr": "Шта радиш у слободно време?",
+        "de": "Was machst du in deiner Freizeit?"
+      },
+      "antworten": [
+        {
+          "sr": "Igram fudbal i čitam.",
+          "cyr": "Играм фудбал и читам.",
+          "de": "Ich spiele Fußball und lese."
+        },
+        {
+          "sr": "Izlazim sa prijateljima.",
+          "cyr": "Излазим са пријатељима.",
+          "de": "Ich gehe mit Freunden aus."
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "thema": "Alltag",
+      "frage": {
+        "sr": "Kako ideš na posao?",
+        "cyr": "Како идеш на посао?",
+        "de": "Wie kommst du zur Arbeit?"
+      },
+      "antworten": [
+        {
+          "sr": "Autobusom, oko pola sata.",
+          "cyr": "Аутобусом, око пола сата.",
+          "de": "Mit dem Bus, etwa eine halbe Stunde."
+        },
+        {
+          "sr": "Peške, blizu je.",
+          "cyr": "Пешке, близу је.",
+          "de": "Zu Fuß, es ist nah."
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "thema": "Arbeit",
+      "frage": {
+        "sr": "Da li ti se sviđa tvoj posao?",
+        "cyr": "Да ли ти се свиђа твој посао?",
+        "de": "Gefällt dir deine Arbeit?"
+      },
+      "antworten": [
+        {
+          "sr": "Da, kolege su super.",
+          "cyr": "Да, колеге су супер.",
+          "de": "Ja, die Kollegen sind super."
+        },
+        {
+          "sr": "Uglavnom da, ali ima puno stresa.",
+          "cyr": "Углавном да, али има пуно стреса.",
+          "de": "Meistens ja, aber es gibt viel Stress."
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "thema": "Arbeit",
+      "frage": {
+        "sr": "Šta si studirao?",
+        "cyr": "Шта си студирао?",
+        "de": "Was hast du studiert?"
+      },
+      "antworten": [
+        {
+          "sr": "Ekonomiju u Beogradu.",
+          "cyr": "Економију у Београду.",
+          "de": "Wirtschaft in Belgrad."
+        },
+        {
+          "sr": "Nisam studirao, odmah sam počeo da radim.",
+          "cyr": "Нисам студирао, одмах сам почео да радим.",
+          "de": "Ich habe nicht studiert, ich habe direkt angefangen zu arbeiten."
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "thema": "Reisen",
+      "frage": {
+        "sr": "Gde voliš da putuješ?",
+        "cyr": "Где волиш да путујеш?",
+        "de": "Wohin reist du gern?"
+      },
+      "antworten": [
+        {
+          "sr": "Na more, u Grčku.",
+          "cyr": "На море, у Грчку.",
+          "de": "Ans Meer, nach Griechenland."
+        },
+        {
+          "sr": "Volim planine, Zlatibor i Taru.",
+          "cyr": "Волим планине, Златибор и Тару.",
+          "de": "Ich mag die Berge, Zlatibor und Tara."
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "thema": "Reisen",
+      "frage": {
+        "sr": "Šta da obavezno vidim u Srbiji?",
+        "cyr": "Шта да обавезно видим у Србији?",
+        "de": "Was muss ich in Serbien unbedingt sehen?"
+      },
+      "antworten": [
+        {
+          "sr": "Kalemegdan i Novi Sad.",
+          "cyr": "Калемегдан и Нови Сад.",
+          "de": "Kalemegdan und Novi Sad."
+        },
+        {
+          "sr": "Manastire i Đerdap.",
+          "cyr": "Манастире и Ђердап.",
+          "de": "Die Klöster und die Đerdap-Schlucht."
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "thema": "Reisen",
+      "frage": {
+        "sr": "Da li si bio u Nemačkoj?",
+        "cyr": "Да ли си био у Немачкој?",
+        "de": "Warst du schon in Deutschland?"
+      },
+      "antworten": [
+        {
+          "sr": "Jesam, u Berlinu.",
+          "cyr": "Јесам, у Берлину.",
+          "de": "Ja, in Berlin."
+        },
+        {
+          "sr": "Nisam još, ali bih voleo.",
+          "cyr": "Нисам још, али бих волео.",
+          "de": "Noch nicht, aber ich würde gern."
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "thema": "Meinung",
+      "frage": {
+        "sr": "Šta misliš o životu u velikom gradu?",
+        "cyr": "Шта мислиш о животу у великом граду?",
+        "de": "Was hältst du vom Leben in einer Großstadt?"
+      },
+      "antworten": [
+        {
+          "sr": "Volim gužvu i dešavanja.",
+          "cyr": "Волим гужву и дешавања.",
+          "de": "Ich mag den Trubel und dass viel los ist."
+        },
+        {
+          "sr": "Više volim mir na selu.",
+          "cyr": "Више волим мир на селу.",
+          "de": "Ich mag lieber die Ruhe auf dem Land."
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "thema": "Meinung",
+      "frage": {
+        "sr": "Koja je najbolja srpska pesma?",
+        "cyr": "Која је најбоља српска песма?",
+        "de": "Welches ist das beste serbische Lied?"
+      },
+      "antworten": [
+        {
+          "sr": "Teško pitanje! Možda nešto od Balaševića.",
+          "cyr": "Тешко питање! Можда нешто од Балашевића.",
+          "de": "Schwierige Frage! Vielleicht etwas von Balašević."
+        },
+        {
+          "sr": "Zavisi od raspoloženja.",
+          "cyr": "Зависи од расположења.",
+          "de": "Kommt auf die Stimmung an."
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "thema": "Meinung",
+      "frage": {
+        "sr": "Kako ti se čini moj srpski?",
+        "cyr": "Како ти се чини мој српски?",
+        "de": "Wie findest du mein Serbisch?"
+      },
+      "antworten": [
+        {
+          "sr": "Odlično napreduješ!",
+          "cyr": "Одлично напредујеш!",
+          "de": "Du machst tolle Fortschritte!"
+        },
+        {
+          "sr": "Dobro je, samo pričaj više.",
+          "cyr": "Добро је, само причај више.",
+          "de": "Es ist gut, sprich einfach mehr."
+        }
+      ]
+    },
+    {
+      "id": "p21",
+      "thema": "Pläne",
+      "frage": {
+        "sr": "Šta planiraš za leto?",
+        "cyr": "Шта планираш за лето?",
+        "de": "Was hast du für den Sommer vor?"
+      },
+      "antworten": [
+        {
+          "sr": "Idemo na more u julu.",
+          "cyr": "Идемо на море у јулу.",
+          "de": "Wir fahren im Juli ans Meer."
+        },
+        {
+          "sr": "Još ne znam.",
+          "cyr": "Још не знам.",
+          "de": "Ich weiß es noch nicht."
+        }
+      ]
+    },
+    {
+      "id": "p22",
+      "thema": "Pläne",
+      "frage": {
+        "sr": "Hoćemo li na kafu ove nedelje?",
+        "cyr": "Хоћемо ли на кафу ове недеље?",
+        "de": "Gehen wir diese Woche einen Kaffee trinken?"
+      },
+      "antworten": [
+        {
+          "sr": "Može, u četvrtak?",
+          "cyr": "Може, у четвртак?",
+          "de": "Gern, am Donnerstag?"
+        },
+        {
+          "sr": "Ove nedelje ne mogu, sledeće može.",
+          "cyr": "Ове недеље не могу, следеће може.",
+          "de": "Diese Woche kann ich nicht, nächste geht."
+        }
+      ]
+    }
+  ]
+}

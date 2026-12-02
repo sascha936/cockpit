@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "id": "m1",
+      "titel": "Nach 1 Monat",
+      "nachTagen": 30,
+      "aufgaben": [
+        {
+          "de": "Begrüße jemanden und stell dich vor.",
+          "sr": "Zdravo, ja sam Jan. Drago mi je.",
+          "cyr": "Здраво, ја сам Јан. Драго ми је."
+        },
+        {
+          "de": "Sag, woher du kommst und wo du wohnst.",
+          "sr": "Ja sam iz Nemačke, živim u Minhenu.",
+          "cyr": "Ја сам из Немачке, живим у Минхену."
+        },
+        {
+          "de": "Frag, wie es der Person geht.",
+          "sr": "Kako si?",
+          "cyr": "Како си?"
+        },
+        {
+          "de": "Sag, dass du nicht verstehst und bitte um Wiederholung.",
+          "sr": "Ne razumem. Možeš li da ponoviš?",
+          "cyr": "Не разумем. Можеш ли да поновиш?"
+        },
+        {
+          "de": "Bestell einen Kaffee mit Milch.",
+          "sr": "Jednu kafu sa mlekom, molim.",
+          "cyr": "Једну кафу са млеком, молим."
+        },
+        {
+          "de": "Frag, was das kostet.",
+          "sr": "Koliko košta?",
+          "cyr": "Колико кошта?"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "titel": "Nach 3 Monaten",
+      "nachTagen": 91,
+      "aufgaben": [
+        {
+          "de": "Erzähl, dass du einen Bruder und eine Schwester hast.",
+          "sr": "Imam jednog brata i jednu sestru.",
+          "cyr": "Имам једног брата и једну сестру."
+        },
+        {
+          "de": "Frag nach dem Weg zum Zentrum.",
+          "sr": "Izvinite, kako da stignem do centra?",
+          "cyr": "Извините, како да стигнем до центра?"
+        },
+        {
+          "de": "Mach ein Treffen am Samstag um fünf aus.",
+          "sr": "Imaš li vremena u subotu u pet?",
+          "cyr": "Имаш ли времена у суботу у пет?"
+        },
+        {
+          "de": "Sag, dass es dir gefällt, aber zu teuer ist.",
+          "sr": "Sviđa mi se, ali je previše skupo.",
+          "hinweis": "Auch richtig: Sviđa mi se, ali skupo je.",
+          "cyr": "Свиђа ми се, али је превише скупо."
+        },
+        {
+          "de": "Sag, dass du Hunger hast und was du bestellst.",
+          "sr": "Gladan sam. Uzeću piletinu i salatu.",
+          "cyr": "Гладан сам. Узећу пилетину и салату."
+        },
+        {
+          "de": "Frag nach dem Wetter.",
+          "sr": "Kakvo je vreme danas?",
+          "cyr": "Какво је време данас?"
+        },
+        {
+          "de": "Entschuldige dich, du kommst zehn Minuten später.",
+          "sr": "Izvini, kasnim deset minuta.",
+          "cyr": "Извини, касним десет минута."
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "titel": "Nach 6 Monaten",
+      "nachTagen": 182,
+      "aufgaben": [
+        {
+          "de": "Erzähl, was du am Wochenende gemacht hast.",
+          "sr": "Za vikend sam bio kod prijatelja i gledali smo film.",
+          "cyr": "За викенд сам био код пријатеља и гледали смо филм."
+        },
+        {
+          "de": "Sag, was du nächste Woche vorhast.",
+          "sr": "Sledeće nedelje ću ići na more.",
+          "cyr": "Следеће недеље ћу ићи на море."
+        },
+        {
+          "de": "Sag deine Meinung: Du findest die Idee gut, bist aber unsicher wegen der Zeit.",
+          "sr": "Mislim da je to dobra ideja, ali nisam siguran zbog vremena.",
+          "cyr": "Мислим да је то добра идеја, али нисам сигуран због времена."
+        },
+        {
+          "de": "Erklär am Telefon, dass die Verbindung schlecht ist und du später anrufst.",
+          "sr": "Veza je loša, pozvaću te kasnije.",
+          "cyr": "Веза је лоша, позваћу те касније."
+        },
+        {
+          "de": "Beschreib deinen Beruf.",
+          "sr": "Radim kao inženjer u jednoj firmi.",
+          "hinweis": "Mit dem eigenen Beruf beantworten.",
+          "cyr": "Радим као инжењер у једној фирми."
+        },
+        {
+          "de": "Bedanke dich für die Einladung und sag, dass alles ausgezeichnet war.",
+          "sr": "Hvala na pozivu, sve je bilo odlično.",
+          "cyr": "Хвала на позиву, све је било одлично."
+        },
+        {
+          "de": "Frag dein Gegenüber, was es von deinem Serbisch hält.",
+          "sr": "Kako ti se čini moj srpski?",
+          "cyr": "Како ти се чини мој српски?"
+        },
+        {
+          "de": "Sag, dass du schon einmal in Novi Sad warst, aber noch nie in Niš.",
+          "sr": "Već sam bio u Novom Sadu, ali nikad nisam bio u Nišu.",
+          "cyr": "Већ сам био у Новом Саду, али никад нисам био у Нишу."
+        }
+      ]
+    }
+  ]
+}

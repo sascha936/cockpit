@@ -1,0 +1,419 @@
+{
+  "id": "e11",
+  "nr": 11,
+  "titel": "Meinungen äußern",
+  "beschreibung": "Zustimmen, widersprechen, eigene Ansicht sagen.",
+  "eintraege": [
+    {
+      "id": "e11-mislim-da",
+      "sr": "mislim da…",
+      "cyr": "мислим да…",
+      "de": "ich denke, dass …",
+      "aussprache": "misslim da",
+      "bsp": {
+        "sr": "Mislim da je to dobra ideja.",
+        "cyr": "Мислим да је то добра идеја.",
+        "de": "Ich denke, dass das eine gute Idee ist."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-sta-mislis",
+      "sr": "šta misliš?",
+      "cyr": "шта мислиш?",
+      "de": "was meinst du?",
+      "aussprache": "schta misslisch",
+      "bsp": {
+        "sr": "Šta misliš o tome?",
+        "cyr": "Шта мислиш о томе?",
+        "de": "Was hältst du davon?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e11-slazem-se",
+      "sr": "slažem se",
+      "cyr": "слажем се",
+      "de": "ich stimme zu|einverstanden",
+      "aussprache": "sslazhem sse",
+      "bsp": {
+        "sr": "Slažem se s tobom.",
+        "cyr": "Слажем се с тобом.",
+        "de": "Ich stimme dir zu."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-ne-slazem",
+      "sr": "ne slažem se",
+      "cyr": "не слажем се",
+      "de": "ich bin anderer Meinung",
+      "aussprache": "ne sslazhem sse",
+      "bsp": {
+        "sr": "Izvini, ne slažem se.",
+        "cyr": "Извини, не слажем се.",
+        "de": "Entschuldige, ich sehe das anders."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-u-pravu-si",
+      "sr": "u pravu si",
+      "cyr": "у праву си",
+      "de": "du hast recht",
+      "aussprache": "u prawu ssi",
+      "bsp": {
+        "sr": "U pravu si, bolje je tako.",
+        "cyr": "У праву си, боље је тако.",
+        "de": "Du hast recht, so ist es besser."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-nisam-siguran",
+      "sr": "nisam siguran",
+      "cyr": "нисам сигуран",
+      "de": "ich bin nicht sicher",
+      "aussprache": "nissam ssiguran",
+      "bsp": {
+        "sr": "Nisam siguran da je to tačno.",
+        "cyr": "Нисам сигуран да је то тачно.",
+        "de": "Ich bin nicht sicher, dass das stimmt."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Frauen: nisam sigurna."
+    },
+    {
+      "id": "e11-mozda",
+      "sr": "možda",
+      "cyr": "можда",
+      "de": "vielleicht",
+      "aussprache": "mozhda",
+      "bsp": {
+        "sr": "Možda dođem kasnije.",
+        "cyr": "Можда дођем касније.",
+        "de": "Vielleicht komme ich später."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-verovatno",
+      "sr": "verovatno",
+      "cyr": "вероватно",
+      "de": "wahrscheinlich",
+      "aussprache": "werowatno",
+      "bsp": {
+        "sr": "Verovatno će padati kiša.",
+        "cyr": "Вероватно ће падати киша.",
+        "de": "Wahrscheinlich wird es regnen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-zavisi",
+      "sr": "zavisi",
+      "cyr": "зависи",
+      "de": "kommt darauf an",
+      "aussprache": "sawissi",
+      "bsp": {
+        "sr": "Da li ideš? – Zavisi od vremena.",
+        "cyr": "Да ли идеш? – Зависи од времена.",
+        "de": "Gehst du? – Kommt aufs Wetter an."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-dobra-ideja",
+      "sr": "to je dobra ideja",
+      "cyr": "то је добра идеја",
+      "de": "das ist eine gute Idee",
+      "aussprache": "to je dobra ideja",
+      "bsp": {
+        "sr": "Idemo na pijacu? To je dobra ideja.",
+        "cyr": "Идемо на пијацу? То је добра идеја.",
+        "de": "Gehen wir auf den Markt? Das ist eine gute Idee."
+      },
+      "audio": "tts",
+      "typ": "satz"
+    },
+    {
+      "id": "e11-vise-volim",
+      "sr": "više volim…",
+      "cyr": "више волим…",
+      "de": "ich mag lieber …",
+      "aussprache": "wische wolim",
+      "bsp": {
+        "sr": "Više volim čaj nego kafu.",
+        "cyr": "Више волим чај него кафу.",
+        "de": "Ich mag lieber Tee als Kaffee."
+      },
+      "audio": "tts",
+      "typ": "phrase",
+      "hinweis": "Vergleich mit nego: als."
+    },
+    {
+      "id": "e11-svejedno",
+      "sr": "svejedno mi je",
+      "cyr": "свеједно ми је",
+      "de": "es ist mir egal",
+      "aussprache": "sswejedno mi je",
+      "bsp": {
+        "sr": "Pica ili pasta? – Svejedno mi je.",
+        "cyr": "Пица или паста? – Свеједно ми је.",
+        "de": "Pizza oder Pasta? – Ist mir egal."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-iskreno",
+      "sr": "iskreno",
+      "cyr": "искрено",
+      "de": "ehrlich gesagt",
+      "aussprache": "isskreno",
+      "bsp": {
+        "sr": "Iskreno, nije mi se svidelo.",
+        "cyr": "Искрено, није ми се свидело.",
+        "de": "Ehrlich gesagt hat es mir nicht gefallen."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-zanimljivo",
+      "sr": "zanimljivo",
+      "cyr": "занимљиво",
+      "de": "interessant",
+      "aussprache": "sanimljiwo",
+      "bsp": {
+        "sr": "To je baš zanimljivo.",
+        "cyr": "То је баш занимљиво.",
+        "de": "Das ist wirklich interessant."
+      },
+      "audio": "tts",
+      "typ": "wort",
+      "bild": "Brain"
+    },
+    {
+      "id": "e11-vazno",
+      "sr": "važno",
+      "cyr": "важно",
+      "de": "wichtig",
+      "aussprache": "wazhno",
+      "bsp": {
+        "sr": "To mi je jako važno.",
+        "cyr": "То ми је јако важно.",
+        "de": "Das ist mir sehr wichtig."
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-tacno",
+      "sr": "tačno",
+      "cyr": "тачно",
+      "de": "genau|stimmt",
+      "aussprache": "tatschno",
+      "bsp": {
+        "sr": "Tačno tako!",
+        "cyr": "Тачно тако!",
+        "de": "Genau so!"
+      },
+      "audio": "tts",
+      "typ": "wort"
+    },
+    {
+      "id": "e11-nemam-pojma",
+      "sr": "nemam pojma",
+      "cyr": "немам појма",
+      "de": "keine Ahnung",
+      "aussprache": "nemam pojma",
+      "bsp": {
+        "sr": "Gde je ključ? – Nemam pojma.",
+        "cyr": "Где је кључ? – Немам појма.",
+        "de": "Wo ist der Schlüssel? – Keine Ahnung."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-ne-znam",
+      "sr": "ne znam",
+      "cyr": "не знам",
+      "de": "ich weiß nicht",
+      "aussprache": "ne snam",
+      "bsp": {
+        "sr": "Ne znam, moram da razmislim.",
+        "cyr": "Не знам, морам да размислим.",
+        "de": "Ich weiß nicht, ich muss nachdenken."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-po-meni",
+      "sr": "po meni",
+      "cyr": "по мени",
+      "de": "meiner Meinung nach",
+      "aussprache": "po meni",
+      "bsp": {
+        "sr": "Po meni, to je preskupo.",
+        "cyr": "По мени, то је прескупо.",
+        "de": "Meiner Meinung nach ist das zu teuer."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-bolje",
+      "sr": "bolje je",
+      "cyr": "боље је",
+      "de": "es ist besser",
+      "aussprache": "bolje je",
+      "bsp": {
+        "sr": "Bolje je da idemo ranije.",
+        "cyr": "Боље је да идемо раније.",
+        "de": "Es ist besser, wenn wir früher gehen."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-naravno-da",
+      "sr": "naravno da ne",
+      "cyr": "наравно да не",
+      "de": "natürlich nicht",
+      "aussprache": "narawno da ne",
+      "bsp": {
+        "sr": "Ljut si? – Naravno da ne.",
+        "cyr": "Љут си? – Наравно да не.",
+        "de": "Bist du sauer? – Natürlich nicht."
+      },
+      "audio": "tts",
+      "typ": "phrase"
+    },
+    {
+      "id": "e11-stvarno-mislis",
+      "sr": "stvarno tako misliš?",
+      "cyr": "стварно тако мислиш?",
+      "de": "meinst du das wirklich?",
+      "aussprache": "sstwarno tako misslisch",
+      "bsp": {
+        "sr": "Stvarno tako misliš?",
+        "cyr": "Стварно тако мислиш?",
+        "de": "Meinst du das wirklich?"
+      },
+      "audio": "tts",
+      "typ": "satz"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "e11-l1",
+      "titel": "Meinung sagen",
+      "eintraege": [
+        "e11-mislim-da",
+        "e11-sta-mislis",
+        "e11-po-meni",
+        "e11-iskreno"
+      ]
+    },
+    {
+      "id": "e11-l2",
+      "titel": "Zustimmen",
+      "eintraege": [
+        "e11-slazem-se",
+        "e11-u-pravu-si",
+        "e11-tacno",
+        "e11-dobra-ideja"
+      ]
+    },
+    {
+      "id": "e11-l3",
+      "titel": "Widersprechen",
+      "eintraege": [
+        "e11-ne-slazem",
+        "e11-naravno-da",
+        "e11-stvarno-mislis",
+        "e11-bolje"
+      ]
+    },
+    {
+      "id": "e11-l4",
+      "titel": "Unsicherheit",
+      "eintraege": [
+        "e11-nisam-siguran",
+        "e11-mozda",
+        "e11-verovatno",
+        "e11-zavisi",
+        "e11-ne-znam",
+        "e11-nemam-pojma"
+      ]
+    },
+    {
+      "id": "e11-l5",
+      "titel": "Bewerten",
+      "eintraege": [
+        "e11-vise-volim",
+        "e11-svejedno",
+        "e11-zanimljivo",
+        "e11-vazno"
+      ]
+    }
+  ],
+  "dialoge": [
+    {
+      "id": "e11-d1",
+      "titel": "Pläne fürs Wochenende",
+      "zeilen": [
+        {
+          "wer": "a",
+          "sr": "Šta misliš, da idemo na Zlatibor za vikend?",
+          "de": "Was meinst du, fahren wir am Wochenende auf den Zlatibor?",
+          "cyr": "Шта мислиш, да идемо на Златибор за викенд?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Mislim da je to dobra ideja.",
+          "de": "Ich denke, das ist eine gute Idee.",
+          "falsch": [
+            "Mislim da je to dobra ideja juče.",
+            "Nemam pojma, ja sam Nemac."
+          ],
+          "cyr": "Мислим да је то добра идеја."
+        },
+        {
+          "wer": "a",
+          "sr": "Autom ili autobusom?",
+          "de": "Mit dem Auto oder dem Bus?",
+          "cyr": "Аутом или аутобусом?"
+        },
+        {
+          "wer": "ich",
+          "sr": "Svejedno mi je. Možda autom?",
+          "de": "Ist mir egal. Vielleicht mit dem Auto?",
+          "falsch": [
+            "Svejedno mi je, pola kile.",
+            "Ne slažem se, ja sam gladan."
+          ],
+          "cyr": "Свеједно ми је. Можда аутом?"
+        },
+        {
+          "wer": "a",
+          "sr": "Slažem se!",
+          "de": "Einverstanden!",
+          "cyr": "Слажем се!"
+        }
+      ]
+    }
+  ]
+}

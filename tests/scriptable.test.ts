@@ -93,7 +93,8 @@ describe('aufgaben.js', () => {
       config: { runsInApp: false, runsFromShortcut: true },
       pending: [{ identifier: 'alt', threadIdentifier: 'cockpit-aufgaben' }, { identifier: 'fremd', threadIdentifier: 'andere' }],
     });
-    expect(r.removed).toEqual(['alt']);
+    expect(r.removed).toContain('alt');
+    expect(r.removed).not.toContain('fremd');
     const ours = r.notifications.filter((n) => n.threadIdentifier === 'cockpit-aufgaben');
     // Fußball 22.11. 19:00 → Frist 20.11. 19:00 → Erinnerungen 19.11. 19:00 (1 Tag) und 20.11. 16:00 (3 Std.); 2 Tage vorher ist vorbei
     const fb = ours.filter((n) => n.title!.includes('Fußball'));
@@ -125,6 +126,17 @@ describe('aufgaben.js', () => {
     c.tasks = [{ id: 't1', title: 'Kündigung abschicken', deadline: '2026-11-25T12:00:00+01:00' }];
     const r = await runScript('aufgaben', { files: configFile(c), events: [], config: { runsInApp: false, runsFromShortcut: true } });
     expect(r.notifications.filter((n) => n.title!.includes('Kündigung'))).toHaveLength(3);
+  });
+  it('plant die tägliche Lern-Erinnerung und entfernt sie wieder', async () => {
+    const c = testConfig();
+    c.lernen = { erinnerung: '19:30' };
+    const r = await runScript('aufgaben', { files: configFile(c), events: [], config: { runsInApp: false, runsFromShortcut: true } });
+    const n = r.notifications.find((x) => x.identifier === 'cockpit-lernen')!;
+    expect(n.daily).toBe('19:30');
+    expect(n.title).toBe('Serbisch üben');
+    c.lernen = { erinnerung: null };
+    const r2 = await runScript('aufgaben', { files: configFile(c), events: [], config: { runsInApp: false, runsFromShortcut: true }, pending: r.notifications });
+    expect(r2.notifications.some((x) => x.identifier === 'cockpit-lernen')).toBe(false);
   });
   it('ohne Kalenderzugriff: keine Termin-Erinnerungen', async () => {
     const r = await runScript('aufgaben', { files: configFile(), calendarDenied: true, config: { runsInApp: false, runsFromShortcut: true } });

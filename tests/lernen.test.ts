@@ -194,3 +194,45 @@ describe('Aufgaben', () => {
     for (const x of a) if (x.art === 'kyr-auswahl') expect(x.optionen).toContain(x.loesung);
   });
 });
+
+describe('Zusatzinhalte', () => {
+  const lade = (n: string) => JSON.parse(readFileSync(join(DIR, n), 'utf8'));
+  it('alle Bilder existieren im Icon-Set', async () => {
+    const { BILDER } = await import('../web/src/lernen/icons');
+    for (const u of einheiten) for (const e of u.eintraege) if (e.bild) expect(BILDER[e.bild], `${e.id}: ${e.bild}`).toBeTruthy();
+  });
+  it('Phrasenpakete, Partnerfragen, Checks vollständig und kyrillisch ergänzt', () => {
+    const g = lade('gespraech.json');
+    expect(g.pakete.length).toBeGreaterThanOrEqual(4);
+    for (const p of g.pakete) for (const x of p.phrasen) {
+      expect(x.cyr).toBe(latinToCyrillic(x.sr));
+      expect(x.aussprache).toBeTruthy();
+    }
+    const pf = lade('partner.json');
+    expect(pf.fragen.length).toBeGreaterThanOrEqual(20);
+    for (const f of pf.fragen) {
+      expect(f.frage.cyr).toBe(latinToCyrillic(f.frage.sr));
+      expect(f.antworten.length).toBeGreaterThanOrEqual(2);
+    }
+    const c = lade('checks.json');
+    expect(c.checks.map((x: { id: string }) => x.id)).toEqual(['m1', 'm3', 'm6']);
+    for (const x of c.checks) for (const a of x.aufgaben) expect(a.cyr).toBe(latinToCyrillic(a.sr));
+  });
+  it('12 Einheiten in der gewünschten Reihenfolge', () => {
+    expect(einheiten.map((u) => u.titel)).toEqual([
+      'Begrüßung und Vorstellen', 'Zahlen', 'Familie', 'Essen und Trinken', 'Einkaufen', 'Weg und Verkehr',
+      'Zeit und Termine', 'Gefühle und Smalltalk', 'Arbeit', 'Telefonieren', 'Meinungen äußern', 'Vergangenheit und Zukunft',
+    ]);
+  });
+  it('alle Lektionen aller Einheiten lassen sich erzeugen', () => {
+    for (const u of einheiten) {
+      const pool = poolBis(einheiten, u.nr);
+      for (const l of u.lektionen) {
+        const a = lektionAufgaben(u, l, pool, [], seededRng(u.nr * 100 + l.eintraege.length));
+        expect(a.length).toBeGreaterThan(l.eintraege.length * 3);
+        for (const x of a) if (x.art === 'auswahl') expect(new Set(x.optionen.map((o) => o.text)).size).toBe(4);
+      }
+      expect(testAufgaben(u, pool, seededRng(u.nr)).length).toBeGreaterThanOrEqual(16);
+    }
+  });
+});
