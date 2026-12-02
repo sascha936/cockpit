@@ -358,3 +358,41 @@ export function toScriptableConfig(
 export function configToText(c: CockpitConfig): string {
   return JSON.stringify(c, null, 2);
 }
+
+/**
+ * Liste von Aktien aus freiem Text lesen, z. B. aus einer Notiz oder Nachricht:
+ * "1. Nvidia (NVDA)", "TSLA", "AAPL: Apple", "Apple - AAPL", auch durch Komma getrennt.
+ * Doppelte Kürzel werden zusammengefasst.
+ */
+export function parseSymbolList(text: string): { symbol: string; name: string }[] {
+  const out: { symbol: string; name: string }[] = [];
+  const seen = new Set<string>();
+  const TICK = '([A-Za-z][A-Za-z0-9]{0,5}(?:[.:-][A-Za-z0-9]{1,4})?)';
+  const parts = text
+    .split(/\r?\n|;|,(?![^(]*\))/)
+    .map((p) => p.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+    .filter(Boolean);
+  for (const p of parts) {
+    let symbol = '';
+    let name = '';
+    let m: RegExpMatchArray | null;
+    if ((m = p.match(new RegExp(`^(.*?)\\s*\\(\\s*${TICK}\\s*\\)`)))) {
+      // "Name (KÜRZEL)" – Text danach wird ignoriert
+      name = m[1];
+      symbol = m[2];
+    } else if ((m = p.match(new RegExp(`^${TICK}\\s*[:–-]\\s*(.+)$`))) && m[1] === m[1].toUpperCase()) {
+      symbol = m[1];
+      name = m[2];
+    } else if ((m = p.match(new RegExp(`^(.+?)\\s*[:–-]\\s*${TICK}$`))) && m[2] === m[2].toUpperCase()) {
+      name = m[1];
+      symbol = m[2];
+    } else if ((m = p.match(new RegExp(`^${TICK}$`))) && (p === p.toUpperCase() || p === p.toLowerCase())) {
+      symbol = m[1];
+    } else continue;
+    symbol = symbol.toUpperCase();
+    if (seen.has(symbol)) continue;
+    seen.add(symbol);
+    out.push({ symbol, name: name.trim() || symbol });
+  }
+  return out;
+}

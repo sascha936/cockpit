@@ -20,6 +20,7 @@ import {
   DEFAULT_KEYWORDS,
   formatOffset,
   parseConfigText,
+  parseSymbolList,
   slugId,
   toScriptableConfig,
   type CockpitConfig,
@@ -142,7 +143,17 @@ function WatchlistPage({ openData }: { openData: () => void }) {
   const [edit, setEdit] = useState<string | null>(null);
   const [sym, setSym] = useState('');
   const [symName, setSymName] = useState('');
+  const [list, setList] = useState('');
   const wl = s.config.watchlist;
+  const parsed = parseSymbolList(list);
+  const addMany = () => {
+    const known = new Set(wl.map((w) => w.symbol));
+    const fresh = parsed.filter((p) => !known.has(p.symbol));
+    if (fresh.length) updateConfig((c) => ({ ...c, watchlist: [...c.watchlist, ...fresh.map((p) => ({ symbol: p.symbol, name: p.name, important: false }))] }));
+    const skipped = parsed.length - fresh.length;
+    snack(`${fresh.length === 1 ? '1 Aktie' : `${fresh.length} Aktien`} hinzugefügt${skipped ? `, ${skipped} schon vorhanden` : ''}`);
+    setList('');
+  };
   const hasKey = !!s.secrets.apiKey;
 
   const add = (symbol: string, name: string): boolean => {
@@ -226,6 +237,20 @@ function WatchlistPage({ openData }: { openData: () => void }) {
             </button>
           </Empty>
         )}
+      </Section>
+
+      <Section title="Liste einfügen" foot="Eine Aktie pro Zeile oder mit Komma getrennt, z. B. „Nvidia (NVDA)“ oder nur „NVDA“.">
+        <Field label="Liste">
+          <textarea value={list} onChange={(e) => setList(e.target.value)} aria-label="Liste von Aktien" style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-body)', lineHeight: 'var(--lh-body)' }} />
+        </Field>
+        <div className="row">
+          <span className="row-main row-sub" style={{ marginTop: 0 }}>
+            {parsed.length ? `Erkannt: ${parsed.map((p) => p.symbol).join(', ')}` : list.trim() ? 'Keine Kürzel erkannt' : ''}
+          </span>
+          <button className="btn primary" disabled={!parsed.length} onClick={addMany}>
+            {parsed.length > 1 ? `${parsed.length} hinzufügen` : 'Liste übernehmen'}
+          </button>
+        </div>
       </Section>
 
       <Section title="Kürzel direkt hinzufügen" foot="Börsenkürzel wie AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), SAP (SAP).">

@@ -116,6 +116,7 @@ __export(lib_entry_exports, {
   parseIcs: () => parseIcs,
   parseNumber: () => parseNumber,
   parseRows: () => parseRows,
+  parseSymbolList: () => parseSymbolList,
   planReminders: () => planReminders,
   rangeStart: () => rangeStart,
   readJson: () => readJson,
@@ -364,6 +365,34 @@ function toScriptableConfig(c, opts = {}) {
 }
 function configToText(c) {
   return JSON.stringify(c, null, 2);
+}
+function parseSymbolList(text) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const TICK = "([A-Za-z][A-Za-z0-9]{0,5}(?:[.:-][A-Za-z0-9]{1,4})?)";
+  const parts = text.split(/\r?\n|;|,(?![^(]*\))/).map((p) => p.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim()).filter(Boolean);
+  for (const p of parts) {
+    let symbol = "";
+    let name = "";
+    let m;
+    if (m = p.match(new RegExp(`^(.*?)\\s*\\(\\s*${TICK}\\s*\\)`))) {
+      name = m[1];
+      symbol = m[2];
+    } else if ((m = p.match(new RegExp(`^${TICK}\\s*[:–-]\\s*(.+)$`))) && m[1] === m[1].toUpperCase()) {
+      symbol = m[1];
+      name = m[2];
+    } else if ((m = p.match(new RegExp(`^(.+?)\\s*[:–-]\\s*${TICK}$`))) && m[2] === m[2].toUpperCase()) {
+      name = m[1];
+      symbol = m[2];
+    } else if ((m = p.match(new RegExp(`^${TICK}$`))) && (p === p.toUpperCase() || p === p.toLowerCase())) {
+      symbol = m[1];
+    } else continue;
+    symbol = symbol.toUpperCase();
+    if (seen.has(symbol)) continue;
+    seen.add(symbol);
+    out.push({ symbol, name: name.trim() || symbol });
+  }
+  return out;
 }
 
 // shared/src/events.ts

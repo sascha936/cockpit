@@ -104,3 +104,28 @@ describe('Konfiguration', () => {
     expect(parseConfigText('﻿{"format":"cockpit-config","config":{"version":1,"keywords":["A"]}}').config.keywords).toEqual(['A']);
   });
 });
+
+describe('Aktienliste aus Text', async () => {
+  const { parseSymbolList } = await import('../shared/src/config');
+  it('nummerierte Liste mit Name (Kürzel)', () => {
+    const r = parseSymbolList('1. Nvidia (NVDA)\n2. Tesla (TSLA)\n10. Super Micro Computer (SMCI)\n15. UiPath (PATH) pushe diese aktien in die app');
+    expect(r).toEqual([
+      { symbol: 'NVDA', name: 'Nvidia' },
+      { symbol: 'TSLA', name: 'Tesla' },
+      { symbol: 'SMCI', name: 'Super Micro Computer' },
+      { symbol: 'PATH', name: 'UiPath' },
+    ]);
+  });
+  it('Kürzel allein, mit Komma, mit Doppelpunkt, doppelt', () => {
+    expect(parseSymbolList('AAPL, msft; GOOG: Alphabet\nIntel - INTC\nAAPL\nSAP.DE')).toEqual([
+      { symbol: 'AAPL', name: 'AAPL' },
+      { symbol: 'MSFT', name: 'MSFT' },
+      { symbol: 'GOOG', name: 'Alphabet' },
+      { symbol: 'INTC', name: 'Intel' },
+      { symbol: 'SAP.DE', name: 'SAP.DE' },
+    ]);
+  });
+  it('ignoriert Fließtext', () => {
+    expect(parseSymbolList('Hallo, bitte hinzufügen')).toEqual([]);
+  });
+});

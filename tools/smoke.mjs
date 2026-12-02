@@ -97,6 +97,11 @@ await step('Aktie ohne Key direkt hinzufügen', async () => {
   await page.getByRole('button', { name: 'Hinzufügen', exact: true }).click();
   await page.getByText('MSFT hinzugefügt').waitFor();
   await page.getByText('Watchlist · 1').waitFor();
+  await page.getByLabel('Liste von Aktien').fill('1. Nvidia (NVDA)\n2. Tesla (TSLA)\nMSFT');
+  await page.getByText('Erkannt: NVDA, TSLA, MSFT').waitFor();
+  await page.getByRole('button', { name: '3 hinzufügen' }).click();
+  await page.getByText('2 Aktien hinzugefügt, 1 schon vorhanden').waitFor();
+  await page.getByText('Watchlist · 3').waitFor();
   await page.getByRole('navigation').getByRole('button', { name: 'Aktien' }).click();
   await page.getByText('API-Key fehlt').waitFor();
 });
