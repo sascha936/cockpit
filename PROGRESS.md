@@ -1,5 +1,17 @@
 # Fortschritt
 
+## Redesign – Stand 02.12.2026
+- Recherche und Muster: `DESIGN_NOTES.md`.
+- **Tests:** 143 Unit-Tests grün (`npm test`), Typprüfung ohne Fehler, Produktions-Build ok.
+- **Rauchtest** (`tools/smoke.mjs`, iPhone 13, Kursdaten als Test-Fixtures): 10/10 Schritte. Geprüft werden Leerzustand, Termine einfügen, Regel anlegen, Abhaken mit Snackbar und Rückgängig, Aktien ohne Key, Suche und Watchlist, Detail-Sheet mit Chart, Fadenkreuz und Kennzahlen, Export für Scriptable ohne Keys, Dunkelmodus, Manifest und Service Worker. Dazu die Prüfung, dass nirgends Emojis vorkommen.
+- **Vorschau:** https://claude.ai/artifact/Prd9iviAhtBteFnE4jiNHf (Beispieldaten nur dort, Mitteilung von Scriptable als Nachbildung).
+- **Offen:** Redesign auf GitHub pushen, damit https://sascha936.github.io/cockpit/ aktualisiert wird. Twelve-Data-Key anlegen (TODO_FUER_MICH.md, Schritt 4b).
+- **Nicht live geprüft:** Twelve Data und Finnhub mit echtem Key (Netz in der Build-Umgebung gesperrt), Scriptable-Skripte auf einem echten iPhone.
+
+---
+
+## Erste Version
+
 **Stand: 19.11.2026 – alle Etappen (a–i) erledigt.** Alles läuft lokal mit Demo-Daten; veröffentlicht wurde nichts.
 
 ## Zusammenfassung

@@ -1,6 +1,6 @@
 # ✅ Was du selbst tun musst
 
-Alles ist vorbereitet und läuft schon mit Demo-Daten. Diese Schritte kann nur ich nicht für dich erledigen. Alles ist **kostenlos**, du musst **nirgends Zahlungsdaten** eingeben.
+Alles ist vorbereitet. Die App startet leer und zeigt auf jeder Seite, was noch fehlt. Diese Schritte kann nur ich nicht für dich erledigen. Alles ist **kostenlos**, du musst **nirgends Zahlungsdaten** eingeben.
 
 Reihenfolge: 1 → 2 → 3 sind wichtig. 4 und 5 sind optional.
 
@@ -37,17 +37,27 @@ Reihenfolge: 1 → 2 → 3 sind wichtig. 4 und 5 sind optional.
 
 Genaue Schritte: README, Abschnitt 5. Kurz: **Kurzbefehle → Automation → + → Tageszeit 08:00, täglich → Sofort ausführen → Aktion „Scriptable: Run Script“ → Skript `aufgaben`, „Run In App“ aus → Fertig.**
 
-## 4. Kostenloser Aktien-API-Key (Finnhub, ca. 3 Minuten) – optional
+## 4. Kostenlose Aktien-Keys (Finnhub und Twelve Data, je ca. 3 Minuten)
 
-Ohne Key siehst du Demo-Kurse.
+Ohne Key zeigt die Aktienseite „API-Key fehlt“.
+
+### 4a. Finnhub (Kurse, Nachrichten, Kennzahlen)
 
 1. **finnhub.io** öffnen → **Get free API key**.
 2. Mit E-Mail und Passwort registrieren (keine Kreditkarte nötig) und die E-Mail bestätigen.
 3. Im **Dashboard** steht dein **API Key** → kopieren.
-4. Web-App → **Einstellungen → 💹 Aktien-Daten** → Datenquelle **Finnhub** → Key einfügen → **Verbindung testen**.
+4. Web-App → **Einstellungen → Datenquellen** → bei „Kurse und Nachrichten“ Datenquelle **Finnhub** → Key einfügen → **Verbindung testen**.
 5. Web-App → **Für Scriptable kopieren** → Scriptable **setup → Aus Zwischenablage übernehmen** → **API-Key eintragen** → Key einfügen.
 
 Wissenswert (Stand der Recherche): kostenloser Tarif mit **60 Abrufen pro Minute**, nur für **private Nutzung**, Kurse vor allem für **US-Börsen**, Firmen-News und Suche inklusive. Gib den Key nicht weiter und lade ihn nirgends hoch.
+
+### 4b. Twelve Data (Kursverlauf/Chart)
+
+1. **twelvedata.com** öffnen → **Get your free API key** (bzw. „Sign up“), Tarif **Basic (kostenlos)**. Keine Zahlungsdaten eingeben.
+2. Nach dem Bestätigen der E-Mail im Dashboard unter **API Keys** den Key kopieren.
+3. Web-App → **Einstellungen → Datenquellen** → bei „Kursverlauf (Chart)“ Datenquelle **Twelve Data** → Key einfügen → **Verbindung testen**.
+
+Kostenloser Tarif: 800 Abrufe pro Tag, 8 pro Minute, US-Börsen. Ein Chart-Zeitraum kostet einen Abruf und wird zwischengespeichert.
 
 *Alternative:* **Alpha Vantage** (alphavantage.co → „Get free API key“). Kostenlos, aber nur ca. **25 Abrufe pro Tag** – reicht nur für 2–3 Aktien.
 

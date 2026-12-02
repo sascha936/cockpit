@@ -26,3 +26,16 @@ Format: Entscheidung – Begründung.
 22. **Kauf/Verkauf-Erkennung im CSV**: „Verkauf“ wird vor „Kauf“ geprüft (sonst würde „Verkauf“ als Kauf zählen – Fehler im Test gefunden und behoben). Dividenden/Gebühren werden ignoriert.
 23. **Rauchtest** (`tools/smoke.mjs`) nutzt das vorinstallierte Playwright und läuft nicht im GitHub-Workflow (dort nur Unit-Tests + Build), damit der Workflow schlank und kostenlos bleibt.
 24. **GitHub Pages braucht ein öffentliches Repository** im kostenlosen Tarif. Das Repo enthält nur Code. Alternative ohne Veröffentlichung: `npm run build` und `dist/` auf einem anderen kostenlosen Static-Host – nicht vorbereitet, weil nicht verlangt.
+
+## Redesign (Version 2)
+25. **Design nach etablierten Mustern** (Recherche in DESIGN_NOTES.md): gruppierte iOS-Listen, eine Akzentfarbe, Grün/Rot nur semantisch, Systemschrift, 4/8-pt-Raster. Alle Werte zentral in `web/src/theme.css`.
+26. **Icons:** Lucide (gebündelt, keine CDN-Abhängigkeit) in der Web-App, SF Symbols in Scriptable. Keine Emojis in Texten oder Mitteilungen.
+27. **Keine Demo-Daten mehr:** Mock-Datenquelle, Demo-Termine, Beispiel-Watchlist und Beispielregel entfernt. Ohne Daten zeigt jede Seite einen sachlichen Leerzustand. Die Standard-Schlüsselwörter bleiben, weil sie Teil der ursprünglichen Anforderung sind (Konfiguration, keine Beispieldaten). Testdaten gibt es nur noch in `tests/` (Fixtures und Test-Doppel).
+28. **Kursverlauf über Twelve Data:** Finnhub liefert im Gratis-Tarif keine historischen Kurse (Kerzen sind Bezahlfunktion). Twelve Data ist kostenlos (800 Abrufe/Tag) und liefert Zeitreihen. Datenquelle für Kurse und für Charts sind getrennt wählbar. Ob Twelve Data CORS erlaubt, konnte ich nicht prüfen (Netz gesperrt); bei Fehler zeigt das Sheet eine sachliche Meldung.
+29. **Chart selbst gebaut** (SVG, ohne Bibliothek): Linienchart, gestrichelte Vortageslinie bei 1T, Fadenkreuz per Pointer-Events. Farbe nach Performance im gewählten Zeitraum.
+30. **Bottom Sheet** mit Grabber, Wischen nach unten (Abstand > 120 px oder schnelle Bewegung) schließt; Escape und Tippen auf den Hintergrund schließen ebenfalls. Animationen 150–350 ms, bei „Bewegung reduzieren“ aus.
+31. **Rückmeldungen:** einzeilige Snackbar unten (2,5 s, mit Aktion 4 s), immer nur eine. Abhaken: Haken, Durchstreichen, nach 0,8 s in „Erledigt“, Snackbar mit „Rückgängig“.
+32. **Einstellungen als Liste mit Unterseiten** (wie iOS-Einstellungen) statt aufklappbarer Kästen.
+33. **Konfiguration Version 2** (neues Feld `stocks.chartProvider`, Datenquelle `mock` entfällt). Ältere Konfigurationen werden automatisch migriert.
+34. **Vorschau auf claude.ai** wird außerhalb des Repos gebaut (Scratchpad), damit die Beispieldaten nicht im Projekt landen.
+35. **Nicht gepusht:** Das Redesign liegt als lokaler Commit vor. Die Live-Seite auf GitHub Pages wird erst nach einem Push aktualisiert.

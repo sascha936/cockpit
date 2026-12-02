@@ -1,4 +1,4 @@
-# 📱 Cockpit – Termine, Aufgaben und Aktien fürs iPhone
+# Cockpit – Termine, Aufgaben und Aktien fürs iPhone
 
 Ein kostenloses System aus zwei Teilen:
 
@@ -11,7 +11,7 @@ Beide Teile nutzen dieselbe Konfiguration. Du änderst alles in der Web-App und 
 
 **Kosten: keine.** Du brauchst keinen Mac, kein Xcode, kein Apple-Entwicklerkonto und keinen bezahlten Server.
 
-> ℹ️ Kurse können verzögert sein und sind **keine Anlageberatung**.
+> Kurse können verzögert sein und sind **keine Anlageberatung**.
 
 ---
 
@@ -42,7 +42,7 @@ Voraussetzung: Die Web-App ist veröffentlicht (siehe `TODO_FUER_MICH.md`, Schri
 5. Ab jetzt immer über das Symbol auf dem Home-Bildschirm öffnen.
    Wichtig: Die App auf dem Home-Bildschirm hat **eigene, getrennte Daten** als die Seite in Safari.
 
-Die App funktioniert sofort mit **Demo-Daten**. Sobald du echte Termine oder einen API-Key einträgst, verschwinden die Demo-Daten.
+Die App startet leer. Jede Seite sagt, was fehlt und wie du es hinzufügst (Termine einfügen, Aktie hinzufügen, API-Key eintragen).
 
 ## 2. Skripte in Scriptable bringen
 
@@ -59,7 +59,7 @@ Du brauchst **alle 7 Skripte**, und die Namen müssen **genau** stimmen:
 | `export-termine` | `scriptable/export-termine.js` |
 
 **Weg A – über die Web-App (am einfachsten, nur iPhone):**
-1. Web-App → **Einstellungen → 🧩 Scriptable-Skripte holen**.
+1. Web-App → **Einstellungen → Scriptable → Skripte**.
 2. Bei jedem Skript auf **Öffnen** tippen → **Teilen** → **In Dateien sichern** → Ordner **iCloud Drive › Scriptable** wählen.
 3. In der Dateien-App die Endung von `.txt` auf `.js` ändern (lange tippen → Umbenennen). Falls die Endung nicht sichtbar ist: Dateien-App → oben „…“ → *Darstellungsoptionen* → *Alle Dateiendungen einblenden*.
 
@@ -70,13 +70,13 @@ Du brauchst **alle 7 Skripte**, und die Namen müssen **genau** stimmen:
 
 **Weg C – mit Computer:** Den Ordner `scriptable/` (nur die `.js`-Dateien, nicht `src/`) in **iCloud Drive/Scriptable** kopieren.
 
-Danach in Scriptable **`setup`** einmal antippen. Beim ersten Start werden Beispielwerte gespeichert. Erlaube Scriptable den Zugriff auf **Kalender** und **Mitteilungen**, wenn iOS fragt.
+Danach in Scriptable **`setup`** einmal antippen. Beim ersten Start wird eine leere Konfiguration angelegt. Erlaube Scriptable den Zugriff auf **Kalender** und **Mitteilungen**, wenn iOS fragt.
 
 ## 3. Konfiguration übertragen
 
 Alles, was du in der Web-App einstellst (Watchlist, wichtige Aktien, Regeln, Schlüsselwörter, Erinnerungszeiten), überträgst du so:
 
-1. Web-App → **Einstellungen → 📲 Für Scriptable kopieren** → Knopf **Für Scriptable kopieren**.
+1. Web-App → **Einstellungen → Scriptable** → **Für Scriptable kopieren**.
    (Optional: Häkchen „Offene eigene Aufgaben mitkopieren“, damit Scriptable auch dafür erinnert.)
 2. Scriptable öffnen → **setup** → **Aus Zwischenablage übernehmen**.
 3. Fertig. Gespeichert wird in `iCloud Drive/Scriptable/Cockpit/config.json`.
@@ -141,11 +141,18 @@ Tipp: `export-termine` kannst du auch in die tägliche Automation aufnehmen – 
 
 ## 7. Aktien-API-Key später eintragen
 
-Ohne Key läuft alles mit **Demo-Daten** (gekennzeichnet mit „Demo“). Für echte Kurse und Schlagzeilen:
+Ohne Key zeigen Aktienseite und Widgets „API-Key fehlt“. Es gibt zwei kostenlose Keys:
 
-1. Kostenlosen Key bei **Finnhub** holen (Anleitung in `TODO_FUER_MICH.md`).
-2. **Web-App:** Einstellungen → 💹 Aktien-Daten → Datenquelle **Finnhub** → Key einfügen → **Verbindung testen**.
-3. **Scriptable:** Konfiguration neu übertragen (Abschnitt 3), dann `setup` → **API-Key eintragen**. Der Key liegt dort in der **Keychain** des iPhones.
+| Key | Wofür | Kostenlos |
+|---|---|---|
+| **Finnhub** | Kurse, Nachrichten, Kennzahlen, Suche | 60 Abrufe/Minute |
+| **Twelve Data** | Kursverlauf (Chart 1T/1W/1M/1J/Max) | 800 Abrufe/Tag, 8/Minute |
+
+Finnhub liefert im Gratis-Tarif keinen Kursverlauf, deshalb kommt der Chart von Twelve Data. Ohne Twelve-Data-Key funktioniert alles außer dem Chart.
+
+1. Keys holen (Anleitung in `TODO_FUER_MICH.md`).
+2. **Web-App:** Einstellungen → Datenquellen → Key bei „Kurse und Nachrichten“ und bei „Kursverlauf“ einfügen → jeweils **Verbindung testen**.
+3. **Scriptable:** Konfiguration neu übertragen (Abschnitt 3), dann `setup` → **API-Key eintragen** (nur der Finnhub-Key; Widgets zeigen keinen Chart). Der Key liegt dort in der **Keychain** des iPhones.
 
 Wichtig zum kostenlosen Finnhub-Tarif: 60 Abrufe pro Minute, im Wesentlichen **US-Börsen**. Für europäische Aktien das US-Kürzel (ADR) nehmen, z. B. `SAP`, `ASML`, `NVO`. Wird das Limit erreicht oder ist kein Netz da, zeigen App und Widgets freundlich einen Hinweis und die zuletzt gespeicherten Kurse.
 
@@ -164,7 +171,7 @@ US-Kurse in Dollar werden mit dem Wechselkurs aus den Einstellungen in Euro umge
 
 ## 9. Was die Skripte tun
 
-- **setup** – Konfiguration aus der Zwischenablage übernehmen, Beispielwerte, API-Key in der Keychain speichern oder löschen.
+- **setup** – Konfiguration aus der Zwischenablage übernehmen, zurücksetzen, API-Key in der Keychain speichern oder löschen.
 - **termine-widget** – nächste Termine; oben rot, wenn bei einem Termin etwas zu tun ist. In der App: Liste aller Termine.
 - **aufgaben** – findet Termine mit Schlüsselwörtern („Anmeldung“, „RSVP“, „Frist“ …) und Regeln („Fußball → 2 Tage vorher anmelden“), plant Erinnerungen, Liste zum Abhaken, auch als Widget.
 - **aktien-widget** – Kurs, %-Änderung und Top-Schlagzeile der wichtigen Aktien. Rot hinterlegt, wenn die eigene Schwelle überschritten ist.
